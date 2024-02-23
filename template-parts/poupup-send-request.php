@@ -1,0 +1,47 @@
+    <div class="box-poupup">
+        <div class="flex items-center gap-5 pt-4 pb-7 close-box cursor-pointer a-md:pb-5">
+            <i class='icon-close-box1 text-[20px] text-[#f23248]'></i>
+            <span class='text-[17px] text-[#233564] font-bold'>فرم ثبت درخواست سریع</span>
+        </div>
+        <div class="flex items-stretch gap-6 mb-8 a-md:mb-4 a-md:flex-col">
+            <div class="min-w-[362px] flex flex-col gap-4 a-md:min-w-full a-md:gap-2">
+                <input type="text" placeholder="نام و نام خانوادگی" class="drop-shadow-send-request-input text-[13px] text-[#839f9f] font-bold border border-[#d6e7e7] px-[24px] py-[21px] rounded-[10px] focus:outline-none w-full a-md:py-3 a-md:px-4">
+                <input type="text" placeholder="شماره تماس" class="drop-shadow-send-request-input text-[13px] text-[#839f9f] font-bold border border-[#d6e7e7] px-[24px] py-[21px] rounded-[10px] focus:outline-none w-full a-md:py-3 a-md:px-4">
+                <textarea type="text" placeholder="در هر خط یک درخواست خود را وارد کنید ..." class="drop-shadow-send-request-input text-[13px] text-[#839f9f] font-bold border border-[#d6e7e7] px-[24px] py-[27px] rounded-[10px] focus:outline-none w-full min-h-[190px] a-md:min-h-[120px] a-md:py-3 a-md:px-4">
+                </textarea>
+            </div>
+            <div class="flex flex-col grow">
+                <div class="flex items-center justify-between mb-5 a-md:mb-2">
+                    <span class='text-[12px] text-[#233564] font-bold'>فایل لیست درخواست</span>
+                    <i class="icon-document text-[15px] text-[#233564]"></i>
+                </div>
+                <div class="relative bg-[#f4f9f9] border border-[#f4f9f9] rounded-[10px] grow px-10 py-3 flex flex-col items-center justify-center gap-3 cursor-pointer overflow-hidden a-md:gap-1">
+                    <input type="file" class="absolute left-0 right-0 bottom-0 top-0 opacity-0 cursor-pointer">
+                    <svg width="45" height="36" class="mb-5 a-md:mb-0">
+                        <use xlink:href="#upload-ic"></use>
+                    </svg>
+                    <span class='text-[13px] text-[#7d9b9b] font-bold'>فایل بکشید و اینجا رها کنید</span>
+                    <span class='text-[13px] text-[#7d9b9b] font-bold'>و یـــا فایــل<span class="text-[#233564] mx-1">انتخاب</span> را کنـــید</span>
+                    <img src="<?= THEME_URL ?>/assets/img/file-type-uplad.jpg" alt="" class="max-h-[25px] object-contain mix-blend-darken mt-5 a-md:mt-0">
+                </div>
+            </div>
+        </div>
+        <div class="py-4 mb-11 border-y border-[#e7f0f0] flex items-center gap-6 a-md:mb-3 a-md:py-2 a-md:gap-4">
+            <span class='text-[13px] text-[#6c8c8c] font-bold'>دریافت اعلانات از طریق :</span>
+            <div class="">
+                <input type="checkbox" id="producer_1646" class="hidden" value="1646">
+                <label for="producer_1646" class="item-special-fillter line-clamp-1 flex items-center" rel="nofollow">
+                    <span class="line-clamp-1 text-[13px] text-[#435c5c]">تلگرام</span>
+                </label>
+            </div>
+            <div class="">
+                <input type="checkbox" id="producer_1642" class="hidden" value="1646">
+                <label for="producer_1642" class="item-special-fillter line-clamp-1 flex items-center" rel="nofollow">
+                    <span class="line-clamp-1 text-[13px] text-[#435c5c]">واتساپ</span>
+                </label>
+            </div>
+        </div>
+        <button class='drop-shadow-send-request-button text-[15px] text-[#ffffff] font-bold rounded-[10px] bg-[#0ac17b] px-10 py-5 a-md:w-full a-md:py-3'>
+            ارسال درخواست
+        </button>
+    </div>

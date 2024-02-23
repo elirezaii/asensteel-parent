@@ -1,0 +1,269 @@
+<?php
+define('VERIFICATION_CODE', 'verification_code');
+define('MOBILE_SEND_CODE', 'mobile_send_code_login');
+define('VERIFICATION_CODE_TIME', 'verification_code_time');
+define('USER_PHONE_NUMBER', 'user_phone_number');
+
+
+//function
+function send_code_mobile($mobile) {
+    if (API_KAVEH_NEGAR === null) {
+        return [
+            "success" => false,
+            "msg" => "API_KAVEH_NEGAR خالی است ",
+        ];
+    }
+    $code = rand(1000, 9999);
+    $kavenegarApi = new KavenegarApi(API_KAVEH_NEGAR);
+    $result = $kavenegarApi->VerifyLookup($mobile, $code, null, null, 'loginverify');
+    if ($result) {
+        $_SESSION[VERIFICATION_CODE] = $code;
+        $_SESSION[MOBILE_SEND_CODE] = $mobile;
+        $_SESSION[VERIFICATION_CODE_TIME] = time() + (2 * 60);
+
+        return [
+            "success" => true,
+            "msg" => "کد تایید برای شما ارسال شد ",
+        ];
+    } else {
+        return [
+            "success" => false,
+            "msg" => "مشکلی در ارسال کد تایید برای شما به وجود آمده است. لطفا بعدا تلاش فرمائید ",
+        ];
+    }
+}
+
+function login_user_by_code($code) {
+    $mobile = $_SESSION[MOBILE_SEND_CODE];
+    $result = [
+        "success" => true,
+    ];
+    if (empty($mobile)) {
+        $result = [
+            "success" => false,
+            "msg" => "شماره موبایل وارد نشده است",
+        ];
+    }
+    $expiration_time = $_SESSION[VERIFICATION_CODE_TIME];
+    $current_time = time();
+    if ($current_time >= $expiration_time) {
+        $result = [
+            "success" => false,
+            "msg" => "کد تایید منقضی شده است. لطفاً دوباره اقدام کنید",
+        ];
+    }
+
+    if (intval($code) !== $_SESSION[VERIFICATION_CODE]) {
+        $result = [
+            "success" => false,
+            "msg" => "کد وارد شده اشتباه است",
+        ];
+    }
+
+    if ($result['success'] == true) {
+        $user_name = "user_" . $mobile;
+        $args = array(
+            'meta_key'     => USER_PHONE_NUMBER,
+            'meta_value'   => $mobile,
+            'meta_compare' => '=',
+        );
+        $user_query = new WP_User_Query($args);
+        if (isset($user_query->get_results()[0]->data->ID)) {
+            $user_id = $user_query->get_results()[0]->data->ID;
+            wp_set_current_user($user_id);
+            wp_set_auth_cookie($user_id);
+
+            $result = [
+                "success" => true,
+                "msg" => "خوش آمدید",
+            ];
+        } else {
+            $user_id = wp_insert_user([
+                'user_login' => apply_filters('pre_user_login', $user_name),
+                'user_pass' => apply_filters('pre_user_pass', wp_generate_password()),
+                'first_name' => apply_filters('pre_user_first_name', "نام "),
+                'last_name' => apply_filters('pre_user_last_name', "نام خانوادگی"),
+                'display_name' => apply_filters('pre_user_display_name', "نام نمایشی شما"),
+            ]);
+            if (is_wp_error($user_id)) {
+                $result = [
+                    "success" => false,
+                    "msg" => "مشکلی در ثبت نام وجود دارد",
+                ];
+            } else {
+                update_user_meta($user_id, USER_PHONE_NUMBER, $mobile);
+                wp_set_current_user($user_id);
+                wp_set_auth_cookie($user_id);
+                $result = [
+                    "success" => true,
+                    "msg" => "خوش آمدید",
+                ];
+            }
+        }
+    }
+    return $result;
+}
+
+function login_user_by_password($password) {
+    $mobile = $_SESSION[MOBILE_SEND_CODE];
+    $result = [
+        "success" => true,
+    ];
+    if (empty($mobile)) {
+        $result = [
+            "success" => false,
+            "msg" => "شماره موبایل وارد نشده است",
+        ];
+    }
+    if ($result['success'] == true) {
+        $user_name = "user_" . $mobile;
+        $args = array(
+            'meta_key'     => USER_PHONE_NUMBER,
+            'meta_value'   => $mobile,
+            'meta_compare' => '=',
+        );
+        $user_query = new WP_User_Query($args);
+        if (isset($user_query->get_results()[0]->data->ID)) {
+            $user = $user_query->get_results()[0]->data;
+        }
+    }
+
+    if (!isset($user) && empty($user)) {
+        $result = [
+            "success" => false,
+            "msg" => "کاربری با این مشخصات در سیستم یافت نشد ",
+        ];
+    }
+    if ($result['success'] == true) {
+        $user = wp_authenticate_username_password(null, $user->user_login, $password);
+        if (is_wp_error($user)) {
+            $result =  [
+                "success" => false,
+                "msg" => "شماره موبایل یا رمز عبور اشتباه است ",
+            ];
+        } else {
+            $login_resault = wp_signon([
+                'user_login' => $user->user_login,
+                'user_password' => $password,
+                'remember' => false,
+            ]);
+            if (is_wp_error($login_resault)) {
+                $result =  [
+                    'success' => false,
+                    'msg' => 'در حال حاضر امکان ورود به سایت وجود ندارد',
+                ];
+            } else {
+                $result =  [
+                    'success' => true,
+                    'msg' => 'عملیات ورود با موفقیت انجام شد',
+                ];
+            }
+        }
+    }
+    return $result;
+}
+
+
+
+//ajax
+$send_code_mobile = "send_code_mobile";
+$verification_code = "verification_code";
+$verification_pass = "verification_pass";
+$send_code_again = "send_code_again";
+function send_code_mobile_action() {
+    $mobile = sanitize_text_field($_POST['data']['mobile']);
+    $result =  [
+        "success" => true,
+        "msg" => "کد تایید با موفقیت ارسال شد",
+    ];
+    if (!isset($mobile) && empty($mobile)) {
+        $result =  [
+            "success" => false,
+            "msg" => "شماره موبایل نمی تواند خالی باشد",
+        ];
+    } else {
+        if (!validatePhoneNumber($mobile)) {
+            $result =  [
+                "success" => false,
+                "msg" => "فرمت شماره موبایل اشتباه است",
+            ];
+        }
+    }
+
+    if ($result['success']) {
+        $result = send_code_mobile($mobile);
+    }
+
+
+    wp_send_json($result, 200);
+}
+add_action("wp_ajax_nopriv_{$send_code_mobile}", 'send_code_mobile_action');
+
+
+function verification_code_action() {
+    $code = $_POST['data']['code'] ?? null;
+    $result = [
+        'success' => true
+    ];
+    if (!empty($_SESSION[MOBILE_SEND_CODE]) && !empty($code)) {
+        $result = login_user_by_code($code);
+    }
+    wp_send_json($result, 200);
+}
+add_action("wp_ajax_nopriv_{$verification_code}", 'verification_code_action');
+
+function verification_pass() {
+    $password = $_POST['data']['password'] ?? null;
+    if (!empty($password)) {
+        $result = login_user_by_password($password);
+    } else {
+        $result = [
+            'success' => false,
+            'msg' => 'پسورد خالی است',
+        ];
+    }
+    wp_send_json($result, 200);
+}
+add_action("wp_ajax_nopriv_{$verification_pass}", 'verification_pass');
+
+
+function send_code_again() {
+    $expiration_time = $_SESSION[VERIFICATION_CODE_TIME];
+    $mobile = $_SESSION[MOBILE_SEND_CODE];
+    $current_time = time();
+    if ($current_time >= $expiration_time) {
+        $result = send_code_mobile($mobile);
+    } else {
+        $result = [
+            "success" => false,
+            "msg" => "لطفا صبر کنید تا تایم مد نظر تمام شود",
+        ];
+    }
+    wp_send_json($result, 200);
+}
+add_action("wp_ajax_nopriv_{$send_code_again}", 'send_code_again');
+
+
+
+//filter & action
+function restrict_wp_admin() {
+    if (is_admin() && is_user_logged_in() && !current_user_can('administrator') && !(defined('DOING_AJAX') && DOING_AJAX)) {
+        wp_redirect(home_url() . "/my-account");
+        exit;
+    }
+}
+add_action('init', 'restrict_wp_admin');
+
+
+add_filter('show_admin_bar', 'hide_admin_bar_for_subscribers');
+
+function hide_admin_bar_for_subscribers($show) {
+    if (is_user_logged_in()) {
+        $user = wp_get_current_user();
+        if (in_array('subscriber', $user->roles)) {
+            return false;
+        }
+    }
+
+    return $show;
+}

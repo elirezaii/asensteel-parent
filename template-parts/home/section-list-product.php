@@ -1,0 +1,199 @@
+<?php
+$title = get_sub_field("title");
+$des = get_sub_field("des");
+$link = get_sub_field("link");
+$list = get_sub_field("list_tab");
+?>
+<?php if (isset($list) && !empty($list)) { ?>
+    <section class="section-base section-tab-product" data-tabindex-o="list_tab_product">
+        <div class="flex items-center gap-x-6 gap-y-4 mb-8 a-lg:flex-wrap ">
+            <?php if (isset($title) && !empty($title)) { ?>
+                <span class='text-[18px] text-[#233564] font-bold flex items-center gap-5 a-md:gap-3 a-md:text-[15px]'>
+                    <i class="icon-menu text-[16px]"></i>
+                    <?= @esc_attr($title) ?>
+                </span>
+            <?php } ?>
+            <?php if (isset($des) && !empty($des)) { ?>
+                <p class='text-[12px] text-[#839f9f] font-bold a-lg:order-3 a-lg:w-full'>
+                    <?= @esc_attr($des) ?>
+                </p>
+            <?php } ?>
+            <?php if (!empty($link['url']) && !empty($link['title'])) { ?>
+                <a href="<?= @esc_attr($link['url']) ?>" target="<?= @esc_attr($link['target']) ?>" class='text-[13px] text-[#233564] font-bold flex items-center gap-5 mr-auto a-lg:order-2'>
+                    <span><?= @esc_attr($link['title']) ?></span>
+                    <svg width="26" height="15">
+                        <use xlink:href="#arrow-ic"></use>
+                    </svg>
+                </a>
+            <?php } ?>
+        </div>
+        <div class="gap-5 grid 2xl:grid-cols-12 container-list-tab-p-index">
+            <div class="col-shadow bg-white rounded-[20px] px-6 py-4 pb-9 2xl:col-span-3 a-lg:col-span-12">
+                <form action="" class="flex items-center border-b border-[#e9f3f3]">
+                    <input type="text" placeholder="دسته بندی را جستجو نمایید ..." class='search-input text-[12px] text-[#839f9f] font-bold grow focus:outline-none py-4 mb-4'>
+                    <button class='text-[13px] text-[#839f9f]'><i class="icon-search"></i></button>
+                </form>
+                <ul class="tab-title-o list-item-tab-product-index a-lg:grid a-lg:grid-cols-4 a-lg:gap-x-7 a-sm:grid-cols-2">
+                    <?php foreach ($list as $key => $value) { ?>
+                        <li data-tab-o="list_tab_product_<?= @esc_attr($key) ?>" data-parent-o="list_tab_product" class="tab-o <?= $key == 0 ? "active" : '' ?> text-[13px] text-[#233564] font-bold flex items-center gap-4 py-[10px] border-b border-[#e9f3f3]">
+                            <?= @wp_get_attachment_image($value['pic'], 'full', false, ['class' => 'w-3 h-3 object-contain']) ?>
+                            <?= @esc_attr($value['title']) ?>
+                            <i class="icon-arrrow-left text-[7px] text-[#b8cece] mr-auto"></i>
+                        </li>
+                    <?php $i++;
+                    } ?>
+                </ul>
+            </div>
+            <div class="col-shadow col-list-product-tab-index bg-white rounded-[20px] p-[2px] 2xl:col-span-9 a-lg:col-span-12">
+                <div class="tab-content-o overflow-hidden">
+                    <?php foreach ($list as $key => $value) {
+                        $query_post = query_product_generator_home("product", 5, $value);
+                        $post_first = $query_post->posts[0]->ID;
+                        $list_tax_head_table = get_terms_except_product($post_first, ['product_producer', 'product_category']);
+                    ?>
+                        <div class="items-tab-content opacity-0 invisible" data-name="<?= @esc_attr($value['title']) ?>" data-tabc-o="list_tab_product_<?= @esc_attr($key) ?>" data-parent-o="list_tab_product">
+                            <div class="flex items-center justify-between mx-9 py-7 border-b border-[#ebf5f5] a-md:mx-3">
+                                <span class='text-[12px] text-[#708e8e] font-bold flex items-center gap-2'>
+                                    بروزرسانی های قیمت
+                                    <span class='text-[16px] text-[#233564] font-bold'><?= @esc_attr($value['title']) ?></span>
+                                </span>
+                                <div>
+                                    <i class="icon-full text-[16px] text-[#233564] cursor-pointer pr-[10px] full-screen"></i>
+                                    <i class="icon-download text-[16px] text-[#233564] cursor-pointer px-[10px] excel-export-index"></i>
+                                </div>
+                            </div>
+                            <table class="table-product-index product-list w-full" style="width: 100%;">
+                                <thead>
+                                    <tr class="text-[12px] text-[#708e8e] text-center whitespace-nowrap">
+                                        <th class="py-7">عنوان محصول</th>
+                                        <?php foreach ($list_tax_head_table as $key => $value) { ?>
+                                            <th class=""><?= get_post_by_slug($value['taxonomy']) ?></th>
+                                        <?php } ?>
+                                        <th class="">تاریخ بروزرسانی</th>
+                                        <th class="">قیمت</th>
+                                        <th class="">میزان نوسان</th>
+                                        <th class="">خرید و چارت</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php while ($query_post->have_posts()) {
+                                        $query_post->the_post();
+                                        $list_tax_content_table = get_terms_except_product(get_the_ID(), ['product_producer', 'product_category']);
+                                        $get_price_change_info = get_price_change_info(get_the_ID());
+                                    ?>
+                                        <tr class="text-[13px] text-[#233564] font-bold text-center row-product item-navasan <?= @$get_price_change_info->price_change ?>">
+                                            <td class="py-[19px] text-right">
+                                                <a href="<?php the_permalink() ?>" class="line-clamp-1 text-[13px] min-w-[140px] flex items-center gap-2 whitespace-nowrap">
+                                                    <?= title_generator(get_the_title(), 'text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[2px] pb-[1px] leading-[0.7]') ?>
+                                                </a>
+                                            </td>
+                                            <?php foreach ($list_tax_head_table as $key => $value) {
+                                                $found_key = array_search($value['taxonomy'], array_column($list_tax_content_table, 'taxonomy'));
+                                            ?>
+                                                <td class="" data-title="<?= get_post_by_slug($value['taxonomy']) ?> : ">
+                                                    <span class="whitespace-nowrap">
+                                                        <?= $found_key !== false ? $list_tax_content_table[$found_key]['name'] : '--' ?>
+                                                    </span>
+                                                </td>
+                                            <?php } ?>
+                                            <td class="">
+                                                <div class="flex items-center justify-center gap-3">
+                                                    <?php if (isset($get_price_change_info->latest_date) && !empty($get_price_change_info->latest_date)) { ?>
+                                                        <span> <?= $get_price_change_info->latest_date ? @get_persian_post_date('H:i', $get_price_change_info->latest_date) : "" ?></span>
+                                                        <span> <?= $get_price_change_info->latest_date ? @get_persian_post_date('Y/m/d', $get_price_change_info->latest_date) : "" ?></span>
+                                                    <?php } else { ?>
+                                                        <span>___</span>
+                                                    <?php } ?>
+                                                </div>
+                                            </td>
+                                            <td class="">
+                                                <div class="flex items-center justify-center gap-1">
+                                                    <?php if ($get_price_change_info->latest_price != 0) { ?>
+                                                        <span class="text-[15px] text-[#1f4983] price"><?= @number_format($get_price_change_info->latest_price) ?></span>
+                                                        <span class="text-[11px] text-[#7f92ab]">تـــومـان</span>
+                                                    <?php } else { ?>
+                                                        <span class='text-[13px] text-[#7f92ab] whitespace-nowrap'>تماس بگیرید</span>
+                                                    <?php } ?>
+                                                </div>
+                                            </td>
+                                            <td class="">
+                                                <div class="flex items-center justify-center gap-3">
+                                                    <?php if ($get_price_change_info->percentage_change != 0) { ?>
+                                                        <div class="flex items-center gap-[2px] color">
+                                                            <i class="icon-arrow-top-s text-[6px]"></i>
+                                                            <span class="text-[17px]"><?= @$get_price_change_info->percentage_change ?></span>
+                                                            <span class="text-[10px]">%</span>
+                                                        </div>
+                                                        <div class="flex items-center gap-1 price_difference color">
+                                                            <span class="text-[17px]"> <?= @$get_price_change_info->price_difference ?></span>
+                                                            <span class="text-[11px]">تـــومـان</span>
+                                                        </div>
+                                                    <?php } else { ?>
+                                                        <span class="text-[13px] text-[#acb6bd]">ثابت</span>
+                                                    <?php } ?>
+                                                </div>
+                                            </td>
+                                            <td class="">
+                                                <div class="flex items-center justify-center gap-4">
+                                                    <span class='text-[12px] text-[#233564] font-bold flex items-center gap-2 cursor-pointer whitespace-nowrap'>
+                                                        ثبت سفارش
+                                                        <i class="icon-cart1 text-[17px] text-[#0de692]"></i>
+                                                    </span>
+                                                    <i class="chart-icon  icon-chart1 text-[17px] text-[#87a5a5] cursor-pointer transition-3s hover:text-[#f23248]"></i>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    <?php }
+                                    wp_reset_query();
+                                    wp_reset_postdata();
+                                    ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    <?php } ?>
+                </div>
+            </div>
+            <div class="col-shadow flex flex-col bg-white rounded-[20px] p-[2px] px-7 py-9 2xl:col-span-12">
+                <span class='text-[12px] text-[#839f9f] font-bold flex mb-2'>نمودار تغییر قیمت</span>
+                <div class="flex items-center justify-between mb-9">
+                    <span class='text-[13px] text-[#233564] font-bold flex items-center gap-2'>
+                        میلگرد آجدار
+                        <span class='text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[2px] pb-[1px] leading-[0.7]'>12</span>
+                        میانه
+                    </span>
+                    <i class="icon-full text-[14px] text-[#233564]"></i>
+                </div>
+                <div class="grow"></div>
+                <ul class="flex flex-col gap-3 mb-7 2xl:grid 2xl:grid-cols-4 2xl:gap-x-16 lx:grid-cols-2 a-md:grid-cols-1">
+                    <li class='text-[12px] text-[#233564] font-bold flex items-center gap-3 mb-2'>
+                        <span class="rounded-[2px] w-2 h-1 bg-[#f23248] inline-block"></span>
+                        فولاد مبارکه نیشابور
+                        <span class='text-[12px] text-[#ffffff] font-bold bg-[#233564] rounded-[3px] px-1'>ارزان
+                            ترین</span>
+                        <ins class='text-[13px] text-[#233564] font-bold no-underline mr-auto'>85,530</ins>
+                    </li>
+                    <li class='text-[12px] text-[#233564] font-bold flex items-center gap-4'>
+                        <span class="rounded-[2px] w-2 h-1 bg-[#edbb4e] inline-block"></span>
+                        فولاد کاوه آریــــا
+                        <ins class='text-[13px] text-[#233564] font-bold no-underline mr-auto'>85,530</ins>
+                    </li>
+                    <li class='text-[12px] text-[#233564] font-bold flex items-center gap-4'>
+                        <span class="rounded-[2px] w-2 h-1 bg-[#54cd5c] inline-block"></span>
+                        مجتمع فولاد خراسان
+                        <ins class='text-[13px] text-[#233564] font-bold no-underline mr-auto'>85,530</ins>
+                    </li>
+                    <li class='text-[12px] text-[#233564] font-bold flex items-center gap-4'>
+                        <span class="rounded-[2px] w-2 h-1 bg-[#8fbbbb] inline-block"></span>
+                        جهان فولاد سیرجان
+                        <ins class='text-[13px] text-[#233564] font-bold no-underline mr-auto'>85,530</ins>
+                    </li>
+                </ul>
+                <a href="#" class='text-[12px] text-[#233564] font-bold flex items-center gap-3'>
+                    <i class="icon-menu3 text-[10px] text-[#233564]"></i>
+                    مشاهده محصول
+                    <i class="icon-arrrow-left text-[7px] text-[#233564] mr-auto"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+<?php } ?>

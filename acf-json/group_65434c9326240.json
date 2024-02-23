@@ -1,0 +1,85 @@
+{
+    "key": "group_65434c9326240",
+    "title": "تنظیمات فرم تماس",
+    "fields": [
+        {
+            "key": "field_65434c939f67b",
+            "label": "نام و نام خانوادگی",
+            "name": "name",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "نام و نام خانوادگی",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_65434ca89f67c",
+            "label": "شماره همراه را  وارد کنید",
+            "name": "mobile",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "شماره همراه را  وارد کنید",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_65434cd69f67d",
+            "label": "پست الکترونیکی",
+            "name": "email",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "پست الکترونیکی",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "contact"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1708674120
+}

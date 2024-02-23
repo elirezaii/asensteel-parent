@@ -1,0 +1,8 @@
+<?php
+/* template name: درباره ما */
+get_header();
+?>
+<main class="container 2xl m-auto py-12">
+	<?php echo ahan_layouts_page_builder(); ?>
+</main>
+<?php get_footer(); ?>

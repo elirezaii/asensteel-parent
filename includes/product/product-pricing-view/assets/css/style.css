@@ -1,0 +1,21 @@
+.bg-seashell{
+    background: seashell !important;
+}
+
+.blur-1{
+    filter: blur(2px);
+}
+
+.color-red{
+    color: red !important;
+}
+
+.form_import_xlsx input[type=file]{
+    display: none;
+}
+
+
+
+.ml-10{
+    margin-right: 3px;
+}

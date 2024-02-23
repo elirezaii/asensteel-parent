@@ -1,0 +1,155 @@
+{
+    "key": "group_653cdc5a69ec4",
+    "title": "تنظیمات کارشناس",
+    "fields": [
+        {
+            "key": "field_653cdc94a1699",
+            "label": "شماره داخلی",
+            "name": "internal_number",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        },
+        {
+            "key": "field_653cdcb6a169a",
+            "label": "شماره تماس",
+            "name": "phone_number",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "tel:03138031003",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        },
+        {
+            "key": "field_653cdcd1a169b",
+            "label": "شماره تماس دکمه ای",
+            "name": "button_call_number",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "tel:09136849865",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        },
+        {
+            "key": "field_653cdcf0a169c",
+            "label": "راه ارتباطی اول (telegram)",
+            "name": "first_communication",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "https:\/\/t.me\/+989136849865",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        },
+        {
+            "key": "field_653cdd03a169d",
+            "label": "راه ارتباطی دوم (whatsapp)",
+            "name": "two_communication",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "https:\/\/wa.me\/9136849865",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        },
+        {
+            "key": "field_653cdd77993ef",
+            "label": "تصویر",
+            "name": "pic",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_65411230487b1",
+            "label": "دسته ها",
+            "name": "categories",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "product_category",
+            "add_term": 1,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id",
+            "field_type": "multi_select",
+            "allow_null": 0,
+            "bidirectional": 0,
+            "multiple": 0,
+            "bidirectional_target": []
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "user_role",
+                "operator": "==",
+                "value": "sale_expert"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1708114012
+}
