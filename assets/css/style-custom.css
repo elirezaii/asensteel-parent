@@ -14,6 +14,10 @@ ins {
   text-decoration: none;
 }
 
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
 .container,
 .container-fluid {
   width: 100%;
@@ -2341,6 +2345,48 @@ input:checked + .item-special-fillter::before {
 
 #respond {
   flex-grow: 1;
+}
+
+.dataTables_paginate {
+  width: 100%;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 10px;
+  padding: 10px 0 0 !important;
+  border-radius: 15px;
+  color: #7f92ab !important;
+}
+.dataTables_paginate > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dataTables_paginate .paginate_button {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  border-radius: 6px !important;
+  padding: 0 !important;
+  min-width: 30px !important;
+  margin-left: 0 !important;
+  text-align: center;
+  text-decoration: none !important;
+  cursor: pointer;
+  font-weight: bold;
+}
+.dataTables_paginate .paginate_button.current {
+  color: #fff !important;
+  background-color: #233564;
+}
+.dataTables_paginate .paginate_button.next, .dataTables_paginate .paginate_button.previous {
+  font-size: 10px;
+  color: #414141;
+}
+.dataTables_paginate .paginate_button.next.disabled, .dataTables_paginate .paginate_button.previous.disabled {
+  opacity: 0.4;
 }
 
 @media (max-width: 1499.98px) {

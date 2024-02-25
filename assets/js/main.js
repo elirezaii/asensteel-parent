@@ -347,27 +347,52 @@ var tables = $('.table-product-index').DataTable({
     ],
 });
 
-var tables = $('.table-product-archive').DataTable({
-    // searching: false,
+var ArgsDataTable = {
+    destroy: true,
+    dom: 'Bfrtip',
+    buttons: [
+        'print'
+    ],
     lengthChange: false,
     info: false,
-    pageLength: 5,
-    "paging": false,
+    pageLength: 8,
     responsive: true,
-    columnDefs: [{
-        responsivePriority: 1,
-        targets: 0
-    },
-    {
-        responsivePriority: 2,
-        targets: -3
-    },
-    {
-        responsivePriority: 3,
-        targets: -1
-    }
+    columnDefs: [
+        {
+            responsivePriority: 1,
+            targets: -1
+        },
+        {
+            responsivePriority: 2,
+            targets: -2
+        },
+        {
+            responsivePriority: 3,
+            targets: -3
+        },
+        {
+            responsivePriority: 4,
+            targets: -4
+        },
+        {
+            responsivePriority: 1,
+            targets: 0
+        },
     ],
-});
+    language: {
+        "zeroRecords": "هیچ محصولی با این ویژگی یافت نشد",
+        'paginate': {
+            'previous': '<i class="icon-arrrow-right"></i>',
+            'next': '<span class="icon-arrrow-left"></span>'
+        },
+    },
+}
+
+if ($('.single-table').length) {
+    ArgsDataTable['paging'] = false;
+    ArgsDataTable['pageLength'] = 400;
+}
+$('.table-product-archive').DataTable(ArgsDataTable);
 
 var tables = $('.table-order-panel').DataTable({
     // searching: false,
@@ -562,7 +587,7 @@ $(".box-table-contents .box-head").click(function () {
     $(this).parent().find("ul").slideToggle();
 })
 
-$(".item-fillter-tax .widget-title").click(function () {
+$("body").on("click", ".item-fillter-tax .widget-title", function () {
     let element_show = $(this).siblings();
     let element_parent = $(this).parents(".item-fillter-tax");
     if (element_parent.hasClass("active")) {
@@ -694,7 +719,7 @@ $(".icon-open-access-box-table").click(function (e) {
 })
 
 $(".access-box-table .item").click(function (e) {
-    e.stopPropagation();
+    // e.stopPropagation();
     let item = $(this).parents(".access-box-table");
     item.toggleClass("active")
 })
@@ -990,7 +1015,6 @@ $(".favorites-event-post").click(function (e) {
     add_list_user_count(args);
 });
 
-
 $(".box-list-lahzei").ready(function () {
     var page = 1;
 
@@ -1033,4 +1057,408 @@ $(".box-list-lahzei").ready(function () {
             $(`.item-navasan:not(.${data_status})`).hide();
         }
     })
+});
+
+//login
+if ($(".login-info").length) {
+    function validatePhoneNumber(inputStr) {
+        const regex = /^((\+98|0)9\d{9})$/;
+
+        return regex.test(inputStr);
+    }
+
+    function validatePhoneNumber(inputStr) {
+        let regex = /^((\+98|0)9\d{9})$/;
+        return regex.test(inputStr);
+    }
+
+    //auth
+    function updateCountdown(startTime, duration, element, timer) {
+        const currentTime = Date.now();
+        const elapsed = currentTime - startTime;
+        const remaining = Math.max(0, duration - elapsed);
+
+        const minutes = Math.floor(remaining / (60 * 1000));
+        const seconds = Math.floor((remaining % (60 * 1000)) / 1000);
+
+        $(element).html(`${minutes} : ${seconds < 10 ? '0' : ''}${seconds}`)
+
+        if (remaining === 0) {
+            clearInterval(timer);
+        }
+    }
+
+    function send_code_mobile(args) {
+        let data_obj = args.data;
+        $.ajax(theme_data.ajax_url, {
+            dataType: 'json',
+            data: {
+                'action': 'send_code_mobile',
+                'data': data_obj
+            },
+            async: false,
+            method: "POST",
+            success: function (data, status, xhr) {
+                if (data.success == true) {
+                    const startTime = Date.now();
+                    const duration = 2 * 60 * 1000;
+                    let timer = null;
+                    updateCountdown(startTime, duration, '.countdown', timer);
+                    timer = setInterval(function () {
+                        updateCountdown(startTime, duration, '.countdown', timer);
+                    }, 1000);
+
+                    Toast.fire({
+                        icon: "success",
+                        title: data.msg,
+                    });
+                }
+            },
+            error: function (jqXhr, textStatus, errorMessage) { // error callback 
+            }
+        })
+    }
+
+    function verification_code(args, callback) {
+        let data_obj = args.data;
+        $.ajax(theme_data.ajax_url, {
+            dataType: 'json',
+            data: {
+                'action': 'verification_code',
+                'data': data_obj
+            },
+            method: "POST",
+            success: function (data, status, xhr) {
+                callback(data); // Pass data to the callback function
+            },
+            error: function (jqXhr, textStatus, errorMessage) {
+                // Handle error if needed
+            }
+        });
+    }
+
+    function verification_password(args) {
+        let data_obj = args.data;
+        $.ajax(theme_data.ajax_url, {
+            dataType: 'json',
+            data: {
+                'action': 'verification_pass',
+                'data': data_obj
+            },
+            async: false,
+            method: "POST",
+            success: function (data, status, xhr) {
+                if (data.success == true) {
+                    location.reload();
+                }
+                Toast.fire({
+                    icon: "success",
+                    title: data.msg,
+                });
+            },
+            error: function (jqXhr, textStatus, errorMessage) { // error callback 
+            }
+        })
+    }
+
+    function send_code_again() {
+        $.ajax(theme_data.ajax_url, {
+            dataType: 'json',
+            data: {
+                'action': 'send_code_again',
+            },
+            async: false,
+            method: "POST",
+            success: function (data, status, xhr) {
+                if (data.success == true) {
+                    const startTime = Date.now();
+                    const duration = 2 * 60 * 1000;
+                    let timer = null;
+                    updateCountdown(startTime, duration, '.countdown', timer);
+                    timer = setInterval(function () {
+                        updateCountdown(startTime, duration, '.countdown', timer);
+                    }, 1000);
+                }
+                Toast.fire({
+                    icon: "success",
+                    title: data.msg,
+                });
+            },
+            error: function (jqXhr, textStatus, errorMessage) { // error callback 
+            }
+        })
+    }
+
+    $(".login form").submit(function (e) {
+        e.preventDefault();
+        let mobile = $(this).find("input[name=mobile]").val()
+        if (!validatePhoneNumber(mobile)) {
+            Toast.fire({
+                icon: "success",
+                title: "فرمت شماره موبایل اشتباه است",
+            });
+            return;
+        }
+        $(".login").hide();
+        $(".login-password").show();
+    })
+
+    $(".login-password .send-code").click(function (e) {
+        e.preventDefault();
+        let mobile = $(".login").find("input[name=mobile]").val()
+        let args = {
+            'data': {
+                mobile
+            }
+        }
+        $(".login-code .mobile-number").html(mobile);
+        $(".login-password").hide();
+        $(".login-code").show();
+        send_code_mobile(args)
+    })
+
+    $(".login-code form").submit(function (e) {
+        e.preventDefault();
+        let code = '';
+        $(".list-code input").each(function () {
+            let item_code = $(this).val()
+            code = code + item_code
+        })
+        if (code.length == 4) {
+            let args = {
+                'data': {
+                    code
+                }
+            }
+
+            verification_code(args, function (data) {
+                if (data.success == true && !$(".cart-page").length) {
+                    location.reload();
+                }
+                if (data.success == true && $(".cart-page").length) {
+                    $(".submit_order button").click()
+                }
+                Toast.fire({
+                    icon: "success",
+                    title: data.msg,
+                });
+            });
+
+        }
+    })
+
+    $(".login-password form").submit(function (e) {
+        e.preventDefault();
+        let password = $(".login-password").find("input[name=password]").val()
+        if (password != 0) {
+            let args = {
+                'data': {
+                    password
+                }
+            }
+            verification_password(args)
+        }
+    })
+
+    $(".login-code .send_code_again").click(function (e) {
+        e.preventDefault();
+        send_code_again()
+    })
+
+    $(".login-cart form").submit(function (e) {
+        e.preventDefault();
+        let mobile = $(this).find("input[name=mobile]").val()
+        let name = $(this).find("input[name=name]").val()
+        if (!validatePhoneNumber(mobile)) {
+            Toast.fire({
+                icon: "success",
+                title: "فرمت شماره موبایل اشتباه است",
+            });
+            return;
+        }
+        $(".login-cart").hide();
+        $(".login-code .mobile-number").html(mobile);
+        $(".login-code").show();
+        setCookie('name_user_cart', name, 1)
+        let args = {
+            'data': {
+                mobile
+            }
+        }
+        send_code_mobile(args)
+    })
+
+    $(".shadow-back-login").click(function () {
+        $(".login").siblings().hide()
+        $(".login").show()
+        $(".logo-login").show()
+    })
+
+    if ($(".countdown").length) {
+        time = $(".countdown").attr("data-time");
+        if (time) {
+            const startTime = Date.now();
+            const duration = time * 1000;
+            let timer = null;
+            updateCountdown(startTime, duration, '.countdown', timer);
+            timer = setInterval(function () {
+                updateCountdown(startTime, duration, '.countdown', timer);
+            }, 1000);
+        }
+    }
+}
+
+$(".numeric-input").first().focus()
+$('.numeric-input').on('input', function (e) {
+    $(this).val(function (i, val) {
+        return val.replace(/[^0-9]/g, '');
+    });
+
+    var num = parseInt($(this).val());
+    if (isNaN(num) || num < 0 || num > 9) {
+        $(this).val('');
+    }
+
+    if ($(this).val().length === 1) {
+        $(this).next('.numeric-input').empty();
+        $(this).next('.numeric-input').focus();
+    }
+});
+
+
+
+$('input[name=ShowPriceTax]').on('change', function () {
+    let state_tax = $(".AllListPriceCatLevel").hasClass("tax");
+    $(".AllListPriceCatLevel").toggleClass("tax");
+    $('.table-product-archive').each(function () {
+        var table = $(this).DataTable();
+        table.rows().every(function (rowIdx, tableLoop, rowLoop) {
+            var data = this.data();
+            var column = data.length - 3;
+            var price = parseInt(data[column]['@data-order']);
+            if (!state_tax) {
+                var tax = parseInt((price * 0.09).toFixed(0));
+                price = price + tax;
+            }
+            var cell = table.cell(rowIdx, column);
+            var priceElement = cell.node().querySelector('.price');
+            if (priceElement) {
+                priceElement.textContent = (price.toLocaleString());
+            }
+        });
+    });
+
+});
+
+function extractColumnData() {
+    let count = $(".table-product-archive").first().find("thead th.tax-item").length;
+    if (count >= 5) {
+        count = 5;
+    }
+    for (let item_td = 2; item_td <= count + 1; item_td++) {
+        let allValues = [];
+        let columnName = $(".table-product-archive").first().find(`thead th:nth-child(${item_td})`).text();
+
+        $('.table-product-archive').each(function () {
+            let $table = $(this);
+            let columnIndex = $table.find('thead th:contains("' + columnName + '")').index();
+            $table.DataTable().rows().every(function () {
+                let $cell = this.cell({
+                    row: this.index(),
+                    column: columnIndex
+                });
+                if ($cell && $cell.node()) {
+                    let cellData = $cell.data();
+                    let cellText = $cell.node().textContent;
+                    if (columnIndex !== -1 && cellText && !allValues.includes(cellText)) {
+                        allValues.push(cellText);
+                    }
+                }
+            });
+        });
+
+        allValues.sort();
+        let select = `
+            <div data-item="${item_td}" class="item-fillter-tax item-fillter-tax-special rounded-[20px] bg-white border border-[#e8f1f1] mb-5 px-7 2xl:border-0 2xl:px-2 2xl:border-b 2xl:border-[#e0e0e0] 2xl:rounded-[0px] 2xl:mb-0 ">
+                            <div class="widget-title flex items-center justify-between cursor-pointer py-8 border-b border-[#eaf3f3] 2xl:py-5 2xl:border-0">
+                                <span class='text-[13px] text-[#6c8c8c] font-bold'>${columnName}</span>
+                                <i class="arrow-fillter icon-arrow-btn text-[#9cb5b5] text-[6px] transition-3s"></i>
+                            </div>
+                            <ul class="list-filter-item mb-7 mt-8 max-h-[195px] overflow-y-scroll hidden producer-fillter">`;
+        allValues.map(function (value, key) {
+            select += `<li>
+                            <input name="brand_filter_${item_td}" type="radio" id="producer_${value}" class="hidden" value="${value}">
+                            <label for="producer_${value}" class="item line-clamp-1 flex items-center">
+                                <span class="line-clamp-1 text-[12px] text-[#6c8c8c]">${value}</span>
+                            </label>
+                        </li>`;
+        })
+
+        select += `</ul>
+            </div>`;
+
+        $(".box-list-fillter").append(select);
+
+    }
+}
+
+if ($(".table-product-archive")) {
+    extractColumnData();
+}
+
+function filter_last_category(value, columnIndexBox) {
+    $(".ItemTableCatLevel").show()
+    if (value != 0) {
+        let columnName = $(".table-product-archive").first().find(`thead th:nth-child(${columnIndexBox})`).text().trim();
+        $('.table-product-archive').each(function () {
+            let table = $(this).DataTable();
+            let columnIndex = $(this).find(`thead th:contains('${columnName}')`).index();
+            table.column(columnIndex).search(value).draw();
+            let count = table.rows({ search: 'applied' }).count();
+            if (count == 0) {
+                $(this).parents(".ItemTableCatLevel").hide()
+            }
+        });
+    } else {
+        $("input[name='filter_last_res'][value='0']").prop('checked', true);
+        let columnName = $(".table-product-archive").first().find(`thead th:nth-child(${columnIndexBox})`).text().trim();
+        $('.table-product-archive').each(function () {
+            let table = $(this).DataTable();
+            let columnIndex = $(this).find(`thead th:contains('${columnName}')`).index();
+            table.column(columnIndex).search('').draw();
+        });
+    }
+}
+
+$("body").on('change', '.item-fillter-tax-special input', function (e) {
+    e.preventDefault();
+    let value = $(this).val().trim();
+    let columnIndexBox = $(this).parents(".item-fillter-tax-special").attr("data-item")
+    filter_last_category(value, columnIndexBox)
+});
+
+function show_hidden_item_table(selectedValue) {
+    let item = $(`.ItemTableCatLevel[data-producerid='${selectedValue}']`)
+    if (item.length) {
+        $(`.ItemTableCatLevel:not([data-producerid='${selectedValue}'])`).hide()
+        $(`.ItemTableCatLevel[data-producerid='${selectedValue}']`).show()
+        let item = $(`.ItemTableCatLevel[data-producerid='${selectedValue}']`)
+    } else {
+        $("input[name='brand_filter'][value='0']").prop('checked', true);
+        $(`.ItemTableCatLevel`).show()
+    }
+}
+
+$(".producer-fillter input").on('change', function (event) {
+    let selectedValue = $(this).val()
+    show_hidden_item_table(selectedValue)
+});
+
+$("body").on("click", ".excel-export", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    let ele = $(this).parents(".ItemTableCatLevel");
+    let sheetName = ele.attr("data-name");
+    let fileName = sheetName;
+    ele.find(".table-product-archive").table2excel({ exclude: ".exclude-export", name: sheetName, sheetName: sheetName, filename: fileName + ".xls", preserveColors: !0 });
 });

@@ -6,6 +6,16 @@ define('USER_PHONE_NUMBER', 'user_phone_number');
 
 
 //function
+function get_user_ip() {
+    if (isset($_SERVER['REMOTE_ADDR'])) {
+        $user_ip = sanitize_text_field($_SERVER['REMOTE_ADDR']);
+        return $user_ip;
+    } else {
+        return;
+    }
+}
+
+
 function send_code_mobile($mobile) {
     if (API_KAVEH_NEGAR === null) {
         return [
@@ -13,22 +23,31 @@ function send_code_mobile($mobile) {
             "msg" => "API_KAVEH_NEGAR خالی است ",
         ];
     }
-    $code = rand(1000, 9999);
-    $kavenegarApi = new KavenegarApi(API_KAVEH_NEGAR);
-    $result = $kavenegarApi->VerifyLookup($mobile, $code, null, null, 'loginverify');
-    if ($result) {
-        $_SESSION[VERIFICATION_CODE] = $code;
-        $_SESSION[MOBILE_SEND_CODE] = $mobile;
-        $_SESSION[VERIFICATION_CODE_TIME] = time() + (2 * 60);
+    $key = "transient_login_" . get_user_ip();
+    $get_transient = get_transient($key);
+    if (false === $get_transient) {
+        $code = rand(1000, 9999);
+        $kavenegarApi = new KavenegarApi(API_KAVEH_NEGAR);
+        $result = $kavenegarApi->VerifyLookup($mobile, $code, null, null, 'loginverify');
+        if ($result) {
+            $_SESSION[VERIFICATION_CODE] = $code;
+            $_SESSION[MOBILE_SEND_CODE] = $mobile;
+            set_transient($key, true, 60 * 2);
 
-        return [
-            "success" => true,
-            "msg" => "کد تایید برای شما ارسال شد ",
-        ];
+            return [
+                "success" => true,
+                "msg" => "کد تایید برای شما ارسال شد ",
+            ];
+        } else {
+            return [
+                "success" => false,
+                "msg" => "مشکلی در ارسال کد تایید برای شما به وجود آمده است. لطفا بعدا تلاش فرمائید ",
+            ];
+        }
     } else {
         return [
             "success" => false,
-            "msg" => "مشکلی در ارسال کد تایید برای شما به وجود آمده است. لطفا بعدا تلاش فرمائید ",
+            "msg" => "شما قبلاً کد تایید درخواست کرده‌اید. لطفاً " . get_remaining_time($key) . " ثانیه دیگر منتظر بمانید.",
         ];
     }
 }
@@ -44,9 +63,9 @@ function login_user_by_code($code) {
             "msg" => "شماره موبایل وارد نشده است",
         ];
     }
-    $expiration_time = $_SESSION[VERIFICATION_CODE_TIME];
-    $current_time = time();
-    if ($current_time >= $expiration_time) {
+    $key = "transient_login_" . get_user_ip();
+    $get_transient = get_transient($key);
+    if (false === $get_transient) {
         $result = [
             "success" => false,
             "msg" => "کد تایید منقضی شده است. لطفاً دوباره اقدام کنید",
@@ -228,15 +247,15 @@ add_action("wp_ajax_nopriv_{$verification_pass}", 'verification_pass');
 
 
 function send_code_again() {
-    $expiration_time = $_SESSION[VERIFICATION_CODE_TIME];
     $mobile = $_SESSION[MOBILE_SEND_CODE];
-    $current_time = time();
-    if ($current_time >= $expiration_time) {
+    $key = "transient_login_" . get_user_ip();
+    $get_transient = get_transient($key);
+    if (false === $get_transient) {
         $result = send_code_mobile($mobile);
     } else {
         $result = [
             "success" => false,
-            "msg" => "لطفا صبر کنید تا تایم مد نظر تمام شود",
+            "msg" => "شما قبلاً کد تایید درخواست کرده‌اید. لطفاً " . get_remaining_time($key) . " ثانیه دیگر منتظر بمانید.",
         ];
     }
     wp_send_json($result, 200);
@@ -266,4 +285,18 @@ function hide_admin_bar_for_subscribers($show) {
     }
 
     return $show;
+}
+
+
+
+function get_remaining_time($key) {
+    $value = get_transient($key);
+    if (!$value) {
+        return false;
+    }
+    $expiration = get_option('_transient_timeout_' . $key);
+    $current_time = time();
+    $remaining_time = $expiration - $current_time;
+
+    return $remaining_time;
 }
