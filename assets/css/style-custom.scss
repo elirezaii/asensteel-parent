@@ -80,6 +80,110 @@ input[type="number"] {
     border: 6px solid #9cb5b5;
 }
 
+//print
+@media print {
+
+    html,
+    body {
+        height: initial !important;
+        overflow: initial !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    body {
+        position: relative;
+    }
+
+    body::before {
+        content: "آسن استیل";
+        position: fixed;
+        color: #233564;
+        font-size: 100px;
+        font-weight: bold;
+        top: 30%;
+        left: 50%;
+        z-index: 99999;
+        opacity: 0.3;
+        transform: translate(-50%, -50%);
+        rotate: 320deg;
+    }
+}
+
+@media all {
+    .page-break {
+        display: none;
+    }
+}
+
+@media print {
+    .page-break {
+        margin-top: 1rem;
+        display: block;
+        page-break-before: auto;
+    }
+}
+
+@page {
+    size: auto;
+    margin: 20mm;
+}
+
+@media print {
+    .dt-print-view {
+        padding: 10px;
+
+        h1 {
+            display: none;
+        }
+
+        table.dataTable {
+            box-shadow: 0 2px 2px 0 rgba(84, 101, 127, 0.07);
+            border-radius: 10px;
+            background: #fff;
+            width: 100%;
+            border: 1px solid #f9fafd;
+        }
+
+        table.dataTable tr {
+            font-size: 13px;
+            text-align: center;
+            white-space: nowrap;
+            font-weight: bold;
+
+            th {
+                padding: 15px 15px;
+            }
+
+            td {
+                font-size: 13px;
+                padding-right: 15px;
+                padding-left: 15px;
+                padding-top: 22px;
+                padding-bottom: 22px;
+
+                &:first-child {
+                    max-width: 170px;
+                    overflow: hidden;
+                    white-space: nowrap;
+                    text-overflow: ellipsis " [..]";
+                }
+            }
+        }
+
+        td,
+        th {
+
+            &:last-child {
+                display: none;
+            }
+        }
+
+        table.dataTable tbody tr:nth-child(even) {
+            background: #f4f7fb;
+        }
+    }
+}
 
 .item-slider-top-header {
 
@@ -95,7 +199,7 @@ input[type="number"] {
 }
 
 .list-menu-top {
-    .item {
+    s s .item {
         position: relative;
         transition: all 0.3s;
         padding: 1px 10px;

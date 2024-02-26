@@ -1325,8 +1325,6 @@ $('.numeric-input').on('input', function (e) {
     }
 });
 
-
-
 $('input[name=ShowPriceTax]').on('change', function () {
     let state_tax = $(".AllListPriceCatLevel").hasClass("tax");
     $(".AllListPriceCatLevel").toggleClass("tax");
@@ -1357,6 +1355,7 @@ function extractColumnData() {
     }
     for (let item_td = 2; item_td <= count + 1; item_td++) {
         let allValues = [];
+        allValues.push("همه");
         let columnName = $(".table-product-archive").first().find(`thead th:nth-child(${item_td})`).text();
 
         $('.table-product-archive').each(function () {
@@ -1377,7 +1376,6 @@ function extractColumnData() {
             });
         });
 
-        allValues.sort();
         let select = `
             <div data-item="${item_td}" class="item-fillter-tax item-fillter-tax-special rounded-[20px] bg-white border border-[#e8f1f1] mb-5 px-7 2xl:border-0 2xl:px-2 2xl:border-b 2xl:border-[#e0e0e0] 2xl:rounded-[0px] 2xl:mb-0 ">
                             <div class="widget-title flex items-center justify-between cursor-pointer py-8 border-b border-[#eaf3f3] 2xl:py-5 2xl:border-0">
@@ -1387,8 +1385,8 @@ function extractColumnData() {
                             <ul class="list-filter-item mb-7 mt-8 max-h-[195px] overflow-y-scroll hidden producer-fillter">`;
         allValues.map(function (value, key) {
             select += `<li>
-                            <input name="brand_filter_${item_td}" type="radio" id="producer_${value}" class="hidden" value="${value}">
-                            <label for="producer_${value}" class="item line-clamp-1 flex items-center">
+                            <input name="brand_filter_${item_td}" type="radio" id="producer_${item_td}_${value}" class="hidden" value="${key == 0 ? '0' : value}">
+                            <label for="producer_${item_td}_${value}" class="item line-clamp-1 flex items-center">
                                 <span class="line-clamp-1 text-[12px] text-[#6c8c8c]">${value}</span>
                             </label>
                         </li>`;
@@ -1461,4 +1459,47 @@ $("body").on("click", ".excel-export", function (e) {
     let sheetName = ele.attr("data-name");
     let fileName = sheetName;
     ele.find(".table-product-archive").table2excel({ exclude: ".exclude-export", name: sheetName, sheetName: sheetName, filename: fileName + ".xls", preserveColors: !0 });
+});
+
+$("body").on("click", '.ItemTableCatLevel .print-table', function (e) {
+    e.preventDefault();
+    $(this).parents(".ItemTableCatLevel").find(".dt-button.buttons-print").click()
+})
+
+
+function naiveRound(num, decimalPlaces = 0) {
+    let p = Math.pow(10, decimalPlaces);
+    return Math.round(num * p) / p;
+}
+
+function calc_weight(ele) {
+    let weight_table = ele;
+    let formula = weight_table.attr("data-formula");
+
+    let result = 1;
+    weight_table.find(".item-symbol[data-symbol]").each(function () {
+        let symbol = $(this).attr("data-symbol");
+        let val = parseFloat($(this).find("input").val());
+        formula = formula.replaceAll(symbol, val);
+        console.log(formula);
+
+    });
+    result = eval(formula);
+    result = naiveRound(result, 3);
+    weight_table.find(".weight-table__result-val").html(result);
+    console.log(result);
+}
+
+$(".weight-table__field-input").on("change", function () {
+    let ele = $(this).parents(".weight-table");
+    calc_weight(ele);
+});
+
+$(".weight-table__field-input").on("input", function () {
+    let ele = $(this).parents(".weight-table");
+    calc_weight(ele);
+});
+
+$(".weight-table").each(function () {
+    calc_weight($(this));
 });

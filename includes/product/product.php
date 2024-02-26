@@ -751,7 +751,19 @@ function ahan_get_page_permalink($page) {
     return $page ?? '#';
 }
 
-
+function get_info_shop_page($term_id, $meta_term = '', $meta_option = '') {
+    $parent = get_field("category_parent", "term_" . $term_id);
+    $list = get_field($meta_term, "term_" . $term_id);
+    if (empty($list) && !empty($parent)) {
+        $list = get_field($meta_term, "term_" . $parent);
+        if (empty($list)) {
+            $list = get_field($meta_option, "option");
+        }
+    } else if (empty($list) && empty($parent)) {
+        $list = get_field($meta_option, "option");
+    }
+    return $list;
+}
 
 
 $action_show_more_lahzei = "action_show_more_lahzei";

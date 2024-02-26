@@ -79,6 +79,91 @@ input[type=number] {
   border: 6px solid #9cb5b5;
 }
 
+@media print {
+  html,
+  body {
+    height: initial !important;
+    overflow: initial !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    position: relative;
+  }
+  body::before {
+    content: "آسن استیل";
+    position: fixed;
+    color: #233564;
+    font-size: 100px;
+    font-weight: bold;
+    top: 30%;
+    left: 50%;
+    z-index: 99999;
+    opacity: 0.3;
+    transform: translate(-50%, -50%);
+    rotate: 320deg;
+  }
+}
+@media all {
+  .page-break {
+    display: none;
+  }
+}
+@media print {
+  .page-break {
+    margin-top: 1rem;
+    display: block;
+    page-break-before: auto;
+  }
+}
+@page {
+  size: auto;
+  margin: 20mm;
+}
+@media print {
+  .dt-print-view {
+    padding: 10px;
+  }
+  .dt-print-view h1 {
+    display: none;
+  }
+  .dt-print-view table.dataTable {
+    box-shadow: 0 2px 2px 0 rgba(84, 101, 127, 0.07);
+    border-radius: 10px;
+    background: #fff;
+    width: 100%;
+    border: 1px solid #f9fafd;
+  }
+  .dt-print-view table.dataTable tr {
+    font-size: 13px;
+    text-align: center;
+    white-space: nowrap;
+    font-weight: bold;
+  }
+  .dt-print-view table.dataTable tr th {
+    padding: 15px 15px;
+  }
+  .dt-print-view table.dataTable tr td {
+    font-size: 13px;
+    padding-right: 15px;
+    padding-left: 15px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+  .dt-print-view table.dataTable tr td:first-child {
+    max-width: 170px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis " [..]";
+  }
+  .dt-print-view td:last-child,
+  .dt-print-view th:last-child {
+    display: none;
+  }
+  .dt-print-view table.dataTable tbody tr:nth-child(even) {
+    background: #f4f7fb;
+  }
+}
 .item-slider-top-header.increase {
   color: #29cd8d;
   box-shadow: 0px 2px 2px -1px #cfffec;
@@ -88,12 +173,12 @@ input[type=number] {
   box-shadow: 0px 2px 2px -1px #fcccd2;
 }
 
-.list-menu-top .item {
+.list-menu-top s s .item {
   position: relative;
   transition: all 0.3s;
   padding: 1px 10px;
 }
-.list-menu-top .item::before {
+.list-menu-top s s .item::before {
   content: "";
   width: 2px;
   height: 2px;
@@ -104,7 +189,7 @@ input[type=number] {
   left: 0;
   border-radius: 100%;
 }
-.list-menu-top .item:hover {
+.list-menu-top s s .item:hover {
   color: #233564;
 }
 .list-menu-top li:last-child .item::before {

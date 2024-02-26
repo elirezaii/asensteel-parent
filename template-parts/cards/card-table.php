@@ -44,7 +44,7 @@ if (empty($pic_producer)) {
     $pic_producer = get_field("pic_producer", "option");
 }
 ?>
-<div class="flex items-center gap-7 pb-8 border-b border-[#ebf5f5] mx-8 py-9 a-md:mx-4 a-md:gap-4 a-md:py-5">
+<div class="flex items-center gap-7 pb-8 border-b border-[#ebf5f5] mx-8 py-9 a-md:mx-4 a-md:gap-4 a-md:py-5" data-count="<?= @esc_attr($query_post->found_posts) ?>">
     <?= @wp_get_attachment_image($pic_producer, 'full', false, ['class' => 'w-11 h-11 object-contain ']) ?>
     <h2 class='text-[15px] text-[#233564] font-bold grow'><?= @esc_attr($item_producer->producer_name) ?></h2>
     <?php if (isset($time_last_table) && !empty($time_last_table)) { ?>
@@ -66,10 +66,10 @@ if (empty($pic_producer)) {
                 دانلود
                 <span class='text-[12px] text-[#ffffff] font-bold bg-[#f23248] rounded-[3px] px-[2px] leading-[1] flex pt-[3px]'>PDF</span>
             </span> -->
-            <span class='item excel-export text-[12px] text-[#819d9d] font-bold transition-3s hover:text-[#233564] px-2 cursor-pointer'>ذخیره
+            <span class='excel-export item text-[12px] text-[#819d9d] font-bold transition-3s hover:text-[#233564] px-2 cursor-pointer'>ذخیره
                 اکسل</span>
-            <span class='item text-[12px] text-[#819d9d] font-bold transition-3s hover:text-[#233564] px-2'>اشتراک</span>
-            <span class='item text-[12px] text-[#819d9d] font-bold transition-3s hover:text-[#233564] px-2'>چـــاپ</span>
+            <span class='item text-[12px] text-[#819d9d] font-bold transition-3s hover:text-[#233564] px-2 cursor-pointer'>اشتراک</span>
+            <span class='print-table item text-[12px] text-[#819d9d] font-bold transition-3s hover:text-[#233564] px-2 cursor-pointer'>چـــاپ</span>
         </div>
     </div>
 </div>
