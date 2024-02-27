@@ -100,6 +100,7 @@ function validatePassword($input_str) {
 function get_list_calculate_weight() {
     return [
         'rebar' => [
+            'title' => 'محاسبه وزن میلگرد',
             'formula' => '((((((a / 2)*(a / 2))*b)*3.14)*7.8)/1000)*c',
             'items' => [
                 'product_diameter' => [
@@ -123,6 +124,7 @@ function get_list_calculate_weight() {
             ]
         ],
         'profile' => [
+            'title' => 'محاسبه وزن پروفیل',
             'formula' => '((((((z+y)*2)*c)*b)*7.85)*d)/1000',
             'items' => [
                 'product_clip_length' => [
@@ -158,6 +160,7 @@ function get_list_calculate_weight() {
             ]
         ],
         'pipe' => [
+            'title' => 'محاسبه وزن لوله',
             'formula' => '(a*b*(c / 6)*147*d)/1000',
             'items' => [
                 'product_diameter' => [
@@ -187,6 +190,7 @@ function get_list_calculate_weight() {
             ]
         ],
         'sheet' => [
+            'title' => 'محاسبه وزن ورق',
             'formula' => '(a*b*c*7.85)*d',
             'items' => [
                 'product_length' => [
@@ -216,6 +220,7 @@ function get_list_calculate_weight() {
             ]
         ],
         'corner' => [
+            'title' => 'محاسبه وزن نبشی',
             'formula' => '((a*2*b*c*7.86)/1000)*d',
             'items' => [
                 'product_length' => [
@@ -245,6 +250,7 @@ function get_list_calculate_weight() {
             ]
         ],
         'girder' => [
+            'title' => 'محاسبه وزن تیرآهن',
             'formula' => 'a*b',
             'items' => [
                 'product_size' => [
@@ -267,4 +273,60 @@ function get_list_calculate_weight() {
             ]
         ],
     ];
+}
+
+if (is_user_logged_in()) {
+    if (isset($_POST['password']) && !empty($_POST['password'])) {
+        $password = $_POST['password'];
+        $user_id = get_current_user_id();
+
+        if (isset($_POST['displayname']) && !empty($_POST['displayname'])) {
+            $data = $_POST['displayname'];
+            $len = mb_strlen($data, 'utf-8');
+            if ($len > 2 && $len < 200) {
+                wp_update_user(array('ID' => $user_id, 'display_name' => $data));
+                wp_update_user(array('ID' => $user_id, 'display_name' => $data));
+                $success[] = ' نام نمایشی بروزرسانی شد ';
+            } else {
+                $errors[] = 'نام نمایشی شما باید بیشتر از 4 کاراکتر و کمتر از 100 کاراکتر باشد';
+            }
+        }
+
+        if (checkPasswordStrength($password)) {
+            wp_set_password($password, $user_id);
+            wp_set_current_user($user_id);
+            wp_set_auth_cookie($user_id);
+            header("Refresh:0");
+        }
+    }
+}
+
+function checkPasswordStrength($password) {
+    $lengthRegex = '/^.{8,100}$/';
+    $numberRegex = '/\d/';
+    $specialCharRegex = '/[!@#$%^&*()_+\-=\[\]{};\'":\\\\|,.<>\/?]/';
+    $lowercaseRegex = '/[a-z]/';
+    $uppercaseRegex = '/[A-Z]/';
+
+    $strength = 0;
+    $classList = array();
+
+    if (preg_match($lengthRegex, $password)) {
+        $strength++;
+        $classList[] = "lengthRegex";
+    }
+    if (preg_match($numberRegex, $password)) {
+        $strength++;
+        $classList[] = "numberRegex";
+    }
+    if (preg_match($lowercaseRegex, $password)) {
+        $strength++;
+        $classList[] = "lowercaseRegex";
+    }
+    if (preg_match($uppercaseRegex, $password)) {
+        $strength++;
+        $classList[] = "uppercaseRegex";
+    }
+
+    return $strength == 4;
 }

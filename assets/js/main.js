@@ -508,79 +508,76 @@ if ($("#mapcontact").length) {
 
 $(".select2").select2();
 
-$(document).ready(function () {
-    function checkPasswordStrengthLive() {
-        const password = $(".passwordInput").val();
+function checkPasswordStrengthLive() {
+    const password = $(".passwordInput").val();
 
-        const lengthRegex = /^.{8,100}$/;
-        const numberRegex = /\d/;
-        const specialCharRegex = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/;
-        const lowercaseRegex = /[a-z]/;
-        const uppercaseRegex = /[A-Z]/;
+    const lengthRegex = /^.{8,100}$/;
+    const numberRegex = /\d/;
+    const specialCharRegex = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/;
+    const lowercaseRegex = /[a-z]/;
+    const uppercaseRegex = /[A-Z]/;
 
-        let strength = 0;
-        $(".check-list-password li").removeClass("active");
-        if (lengthRegex.test(password)) {
-            strength++;
-            $(".lengthRegex").addClass('active');
-        }
-        if (numberRegex.test(password)) {
-            strength++;
-            $(".numberRegex").addClass('active');
-        }
-        if (lowercaseRegex.test(password)) {
-            strength++;
-            $(".lowercaseRegex").addClass('active');
-        }
-        if (uppercaseRegex.test(password)) {
-            strength++;
-            $(".uppercaseRegex").addClass('active');
-        }
-
-        let status_password = $(".status-password");
-
-        switch (strength) {
-            case 1:
-                status_password.html("خیلی ضعیف")
-                break;
-            case 2:
-                status_password.html("ضعیف")
-                break;
-            case 3:
-                status_password.html("متوسط")
-                break;
-            case 4:
-                status_password.html("قوی")
-                break;
-            default:
-                status_password.html("****")
-                break;
-        }
-
-
-        $(".color-status-password span").css("background-color", "#EEE");
-
-        $(".color-status-password span:lt(" + strength + ")").css("background-color", function (index) {
-            switch (index) {
-                case 0:
-                    return "#ff5555";
-                case 1:
-                    return "#d2b038";
-                case 2:
-                    return "#19d08a";
-                case 3:
-                    return "#1e9165";
-                default:
-                    return "#EEE";
-            }
-        });
-
-
+    let strength = 0;
+    $(".check-list-password li").removeClass("active");
+    if (lengthRegex.test(password)) {
+        strength++;
+        $(".lengthRegex").addClass('active');
+    }
+    if (numberRegex.test(password)) {
+        strength++;
+        $(".numberRegex").addClass('active');
+    }
+    if (lowercaseRegex.test(password)) {
+        strength++;
+        $(".lowercaseRegex").addClass('active');
+    }
+    if (uppercaseRegex.test(password)) {
+        strength++;
+        $(".uppercaseRegex").addClass('active');
     }
 
-    $(".passwordInput").on("input", checkPasswordStrengthLive);
-    checkPasswordStrengthLive();
-});
+    let status_password = $(".status-password");
+
+    switch (strength) {
+        case 1:
+            status_password.html("خیلی ضعیف")
+            break;
+        case 2:
+            status_password.html("ضعیف")
+            break;
+        case 3:
+            status_password.html("متوسط")
+            break;
+        case 4:
+            status_password.html("قوی")
+            break;
+        default:
+            status_password.html("****")
+            break;
+    }
+
+    $(".color-status-password span").css("background-color", "#EEE");
+
+    $(".color-status-password span:lt(" + strength + ")").css("background-color", function (index) {
+        switch (index) {
+            case 0:
+                return "#ff5555";
+            case 1:
+                return "#d2b038";
+            case 2:
+                return "#19d08a";
+            case 3:
+                return "#1e9165";
+            default:
+                return "#EEE";
+        }
+    });
+
+    return strength == 4;
+}
+
+$(".passwordInput").on("input", checkPasswordStrengthLive);
+checkPasswordStrengthLive();
 
 
 $(".box-table-contents .box-head").click(function () {
@@ -1199,19 +1196,31 @@ if ($(".login-info").length) {
             });
             return;
         }
+        $.ajax(theme_data.ajax_url, {
+            dataType: 'json',
+            data: {
+                'action': 'record_mobile_login',
+                'data': {
+                    mobile
+                }
+            },
+            async: false,
+            method: "POST",
+            success: function (data, status, xhr) {
+            },
+            error: function (jqXhr, textStatus, errorMessage) { // error callback 
+            }
+        })
+        $(".mobile-number").html(mobile)
         $(".login").hide();
         $(".login-password").show();
     })
 
     $(".login-password .send-code").click(function (e) {
         e.preventDefault();
-        let mobile = $(".login").find("input[name=mobile]").val()
         let args = {
-            'data': {
-                mobile
-            }
+            'data': {}
         }
-        $(".login-code .mobile-number").html(mobile);
         $(".login-password").hide();
         $(".login-code").show();
         send_code_mobile(args)
@@ -1233,7 +1242,13 @@ if ($(".login-info").length) {
 
             verification_code(args, function (data) {
                 if (data.success == true && !$(".cart-page").length) {
-                    location.reload();
+                    if (data.type == 'login') {
+                        location.reload();
+                    } else if (data.type == 'register') {
+                        $(".login").siblings().hide();
+                        $(".login-password-name").show();
+                        $(".logo-login").show();
+                    }
                 }
                 if (data.success == true && $(".cart-page").length) {
                     $(".submit_order button").click()
@@ -1253,7 +1268,7 @@ if ($(".login-info").length) {
         if (password != 0) {
             let args = {
                 'data': {
-                    password
+                    password,
                 }
             }
             verification_password(args)
@@ -1306,6 +1321,12 @@ if ($(".login-info").length) {
             }, 1000);
         }
     }
+
+    $(".login-password-name form").submit(function (e) {
+        if (!checkPasswordStrengthLive()) {
+            e.preventDefault();
+        }
+    })
 }
 
 $(".numeric-input").first().focus()
@@ -1481,13 +1502,10 @@ function calc_weight(ele) {
         let symbol = $(this).attr("data-symbol");
         let val = parseFloat($(this).find("input").val());
         formula = formula.replaceAll(symbol, val);
-        console.log(formula);
-
     });
     result = eval(formula);
     result = naiveRound(result, 3);
-    weight_table.find(".weight-table__result-val").html(result);
-    console.log(result);
+    weight_table.find(".weight-table__result-val").html(result ?? 0);
 }
 
 $(".weight-table__field-input").on("change", function () {
@@ -1503,3 +1521,31 @@ $(".weight-table__field-input").on("input", function () {
 $(".weight-table").each(function () {
     calc_weight($(this));
 });
+
+$(".share-single-event").click(function name(params) {
+    let url = $(this).data("url");
+    let title = $(this).data("title");
+    let homeurl = $(this).data("homeurl");
+    $(".box-poupup.social").remove()
+    $("#mask").fadeIn()
+    $("body").append(`
+        <div class="box-poupup social active">
+            <div class="flex items-center justify-between pb-8 cursor-pointer close-action-box-social">
+                <span class='text-[15px] text-[#143a6b] font-bold'>اشتراک با دیگران</span>
+                <i class="icon-close text-[8px] text-[#8b9caa] w-9 h-9 rounded-xl border border-[#d4dde6] bg-white icon-close-social-box flex items-center justify-center"></i>
+            </div>
+            <div class="list-social-pop-share">
+                <a class="whatsapp" href="whatsapp://send?text=${url}" data-action="share/whatsapp/share" title="whatsapp" rel="noreferrer nofollow noopener" target="_blank">واتساپ</a>
+                <a class="telegram" href="https://telegram.me/share/url?url=${url}&amp;text=${title}:${homeurl}" title="telegram" rel="noreferrer nofollow noopener" target="_blank">تلگرام</a>
+                <a class="facebook" href="https://www.facebook.com/sharer/sharer.php?u=${url}&amp;t=${title}" title="Share on Facebook" target="_blank" rel="noreferrer nofollow noopener">فیس بوک</a>
+                <a class="twitter" href="https://twitter.com/intent/tweet?source=${url}&amp;text=${title}:${homeurl}" target="_blank" title="Tweet" rel="noreferrer nofollow noopener">توییتر</a>
+                <a class="linkedin" href="http://www.linkedin.com/shareArticle?mini=true&url=${url}&title=${title}&source=${homeurl}" title="Share on linkedin" rel="noreferrer nofollow noopener" target="_blank">لینکدین</a>
+            </div>
+        </div>
+    `);
+})
+
+$("body").on("click", ".close-action-box-social", function () {
+    $("#mask").fadeOut()
+    $(".box-poupup.social").remove()
+})

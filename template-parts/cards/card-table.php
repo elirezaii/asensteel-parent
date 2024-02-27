@@ -61,14 +61,15 @@ if (empty($pic_producer)) {
         <svg width="10" height="20" fill="#233564" class="cursor-pointer icon-open-access-box-table hidden a-md:flex">
             <use xlink:href="#dots-ic"></use>
         </svg>
-        <div class="access-box-table pr-6 mr-2 border-r border-[#dae6e6] a-md:border-0 a-md:absolute a-md:pr-0 a-md:mr-0">
+        <div class="access-box-table pr-6 mr-2 a-md:border-0 a-md:absolute a-md:pr-0 a-md:mr-0">
+            <?php $producer_id = (int) $item_producer->producer_id; ?>
             <!-- <span class='item inline-flex items-center gap-1 text-[12px] text-[#819d9d] font-bold transition-3s hover:text-[#233564] px-2'>
                 دانلود
                 <span class='text-[12px] text-[#ffffff] font-bold bg-[#f23248] rounded-[3px] px-[2px] leading-[1] flex pt-[3px]'>PDF</span>
             </span> -->
             <span class='excel-export item text-[12px] text-[#819d9d] font-bold transition-3s hover:text-[#233564] px-2 cursor-pointer'>ذخیره
                 اکسل</span>
-            <span class='item text-[12px] text-[#819d9d] font-bold transition-3s hover:text-[#233564] px-2 cursor-pointer'>اشتراک</span>
+            <span class='share-single-event item text-[12px] text-[#819d9d] font-bold transition-3s hover:text-[#233564] px-2 cursor-pointer' data-title="<?= @$item_producer->producer_name ?>" data-url="<?= get_term_link($producer_id) ?>" data-homeurl="<?php home_url() ?>">اشتراک</span>
             <span class='print-table item text-[12px] text-[#819d9d] font-bold transition-3s hover:text-[#233564] px-2 cursor-pointer'>چـــاپ</span>
         </div>
     </div>

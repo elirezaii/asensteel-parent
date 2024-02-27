@@ -1,6 +1,6 @@
 <?php
 $login_logo = get_field("login_logo", 'option');
-$key = "transient_login_" . get_user_ip();
+$key = "transient_login_" . $_SESSION[MOBILE_SEND_CODE];
 ?>
 <?php get_template_part('template-parts/headers/header-head'); ?>
 <div class="min-h-[100vh] flex items-center justify-center login-info">
@@ -11,7 +11,7 @@ $key = "transient_login_" . get_user_ip();
             </a>
         <?php } ?>
         <div class="flex flex-col login w-full">
-            <p class='text-[13px] text-[#7d9898] font-bold mb-[43px] a-md:mb-4'>شماره همراه و یا ایمیل خود را وارد
+            <p class='text-[13px] text-[#7d9898] font-bold mb-[43px] a-md:mb-4'>شماره همراه خود را وارد
                 نمایید</p>
             <form action="" class="flex flex-col">
                 <div class="mb-10 flex flex-col gap-4 a-md:gap-2 a-md:mb-4">
@@ -46,9 +46,9 @@ $key = "transient_login_" . get_user_ip();
             <div class="flex items-center gap-5 mb-11 a-md:mb-6">
                 <span class="shadow-back-login w-8 h-8 cursor-pointer border border-[#eff7f7] flex items-center justify-center rounded-[13px] drop-shadow-back-login"><i class="icon-arrow-right text-[10px] text-[#1cc886]"></i></span>
                 <p class='text-[13px] text-[#7d9898] font-bold'>
-                    شماره
+                    کد تایید به شماره موبایل
                     <span class="mx-2 mobile-number"></span>
-                    در سیستم ثبت نشده است ، شما در حال ثبت نام هستید
+                    ارسال شده است
                 </p>
             </div>
             <form action="" class="flex flex-col">
@@ -69,7 +69,7 @@ $key = "transient_login_" . get_user_ip();
                 </div>
             </form>
         </div>
-        <div class="flex flex-col w-full hidden">
+        <div class="flex flex-col w-full login-password-name hidden">
             <div class="flex items-center gap-5 mb-11 a-md:mb-6">
                 <span class="shadow-back-login min-w-[32px] h-8 cursor-pointer border border-[#eff7f7] flex items-center justify-center rounded-[13px] drop-shadow-back-login"><i class="icon-arrow-right text-[10px] text-[#1cc886]"></i></span>
                 <p class='text-[13px] text-[#7d9898] font-bold'>
@@ -78,10 +78,10 @@ $key = "transient_login_" . get_user_ip();
                     در سیستم ثبت نشده است ، شما در حال ثبت نام هستید
                 </p>
             </div>
-            <form action="" class="flex flex-col">
+            <form action="" class="flex flex-col" method="post">
                 <div class="mb-10 flex flex-col gap-4 a-md:gap-2 a-md:mb-7">
-                    <input type="text" class='drop-shadow-input-login text-[15px] text-[#3c5858] font-bold rounded-[20px] b border border-[#e5f1f1] w-full px-6 py-5 focus:outline-none placeholder:text-[13px] placeholder:text-[#6c8c8c] tab:text-[13px]' placeholder="شماره همراه یا ایمیل">
-                    <input type="text" class='passwordInput drop-shadow-input-login text-[15px] text-[#3c5858] font-bold rounded-[20px] b border border-[#e5f1f1] w-full px-6 py-5 focus:outline-none placeholder:text-[13px] placeholder:text-[#6c8c8c] tab:text-[13px]' placeholder="پسورد دلخواهتان را وارد نمایید">
+                    <input name="displayname" type="text" class='drop-shadow-input-login text-[15px] text-[#3c5858] font-bold rounded-[20px] b border border-[#e5f1f1] w-full px-6 py-5 focus:outline-none placeholder:text-[13px] placeholder:text-[#6c8c8c] tab:text-[13px]' placeholder="نام و نام خانوادگی">
+                    <input name="password" type="text" class='passwordInput drop-shadow-input-login text-[15px] text-[#3c5858] font-bold rounded-[20px] b border border-[#e5f1f1] w-full px-6 py-5 focus:outline-none placeholder:text-[13px] placeholder:text-[#6c8c8c] tab:text-[13px]' placeholder="پسورد دلخواهتان را وارد نمایید">
                 </div>
                 <div class="mb-10 relative a-md:mb-4">
                     <div class="flex items-center justify-between mb-1">
@@ -113,7 +113,7 @@ $key = "transient_login_" . get_user_ip();
                         </li>
                     </ul>
                 </div>
-                <button class="text-[19px] text-[#ffffff] font-bold bg-[#19d08a] rounded-[20px] px-[49px] py-[22px] drop-shadow-button-cart self-end a-md:py-3 a-md:text-[17px] a-md:rounded-xl a-md:px-9">
+                <button type="submit" class="text-[19px] text-[#ffffff] font-bold bg-[#19d08a] rounded-[20px] px-[49px] py-[22px] drop-shadow-button-cart self-end a-md:py-3 a-md:text-[17px] a-md:rounded-xl a-md:px-9">
                     ادامه</button>
             </form>
         </div>

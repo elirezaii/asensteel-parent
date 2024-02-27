@@ -199,7 +199,7 @@ input[type="number"] {
 }
 
 .list-menu-top {
-    s s .item {
+    .item {
         position: relative;
         transition: all 0.3s;
         padding: 1px 10px;
@@ -2658,6 +2658,13 @@ table.product-list {
         opacity: 1;
         visibility: visible;
     }
+
+    &.social {
+        border-radius: 22px;
+        background-color: #ffffff;
+        padding: 33px 28px;
+        min-width: unset;
+    }
 }
 
 .drop-shadow-send-request-input {
@@ -2862,7 +2869,6 @@ input:checked+.item-special-fillter::before {
     }
 }
 
-
 .item-tab-menu {
     visibility: hidden;
     opacity: 0;
@@ -3002,6 +3008,53 @@ input:checked+.item-special-fillter::before {
                 opacity: .4;
             }
         }
+    }
+}
+
+.icon-close-social-box {
+    filter: drop-shadow(0px 2px 0px rgba(159, 175, 197, 0.39));
+}
+
+.list-social-pop-share {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+
+    a {
+        width: 96px;
+        height: 60px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        color: #ffffff;
+        font-weight: bold;
+    }
+
+    .facebook {
+        filter: drop-shadow(0px 2px 0px #122346);
+        background-color: #4867aa;
+    }
+
+    .twitter {
+        filter: drop-shadow(0px 2px 0px #000000);
+        background-color: #434343;
+    }
+
+    .telegram {
+        filter: drop-shadow(0px 2px 0px #066c95);
+        background-color: #00a0e1;
+    }
+
+    .whatsapp {
+        filter: drop-shadow(0px 2px 0px #0f8936);
+        background-color: #00cc42;
+    }
+
+    .linkedin {
+        filter: drop-shadow(0px 2px 0px #073c58);
+        background-color: #0077b5;
     }
 }
 
@@ -3292,6 +3345,33 @@ input:checked+.item-special-fillter::before {
         left: 0;
         bottom: 0;
         padding: 5px 15px 15px;
+
+        &.social {
+            border-radius: 22px;
+            background-color: #ffffff;
+            padding: 15px;
+            min-width: unset;
+            max-height: unset;
+            top: 50%;
+            transform: translateY(-50%);
+            height: max-content;
+            left: 15px;
+            right: 15px;
+            width: auto;
+
+            .list-social-pop-share {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+
+                a:last-child {
+                    grid-column: span 2 / span 2;
+                }
+
+                a {
+                    width: 100%;
+                }
+            }
+        }
     }
 
     .comments-wrap .comment>.children {

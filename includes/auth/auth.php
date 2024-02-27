@@ -23,7 +23,7 @@ function send_code_mobile($mobile) {
             "msg" => "API_KAVEH_NEGAR خالی است ",
         ];
     }
-    $key = "transient_login_" . get_user_ip();
+    $key = "transient_login_" . $mobile;
     $get_transient = get_transient($key);
     if (false === $get_transient) {
         $code = rand(1000, 9999);
@@ -37,6 +37,8 @@ function send_code_mobile($mobile) {
             return [
                 "success" => true,
                 "msg" => "کد تایید برای شما ارسال شد ",
+                "سسس" => $_SESSION[MOBILE_SEND_CODE],
+                "سسسس" => $_SESSION[VERIFICATION_CODE],
             ];
         } else {
             return [
@@ -63,7 +65,7 @@ function login_user_by_code($code) {
             "msg" => "شماره موبایل وارد نشده است",
         ];
     }
-    $key = "transient_login_" . get_user_ip();
+    $key = "transient_login_" . $_SESSION[MOBILE_SEND_CODE];
     $get_transient = get_transient($key);
     if (false === $get_transient) {
         $result = [
@@ -95,6 +97,7 @@ function login_user_by_code($code) {
             $result = [
                 "success" => true,
                 "msg" => "خوش آمدید",
+                "type" => "login",
             ];
         } else {
             $user_id = wp_insert_user([
@@ -116,6 +119,7 @@ function login_user_by_code($code) {
                 $result = [
                     "success" => true,
                     "msg" => "خوش آمدید",
+                    "type" => "register",
                 ];
             }
         }
@@ -183,18 +187,15 @@ function login_user_by_password($password) {
 }
 
 
-
 //ajax
 $send_code_mobile = "send_code_mobile";
 $verification_code = "verification_code";
 $verification_pass = "verification_pass";
 $send_code_again = "send_code_again";
-function send_code_mobile_action() {
+$record_mobile_login = "record_mobile_login";
+
+function record_mobile_login_action() {
     $mobile = sanitize_text_field($_POST['data']['mobile']);
-    $result =  [
-        "success" => true,
-        "msg" => "کد تایید با موفقیت ارسال شد",
-    ];
     if (!isset($mobile) && empty($mobile)) {
         $result =  [
             "success" => false,
@@ -206,13 +207,29 @@ function send_code_mobile_action() {
                 "success" => false,
                 "msg" => "فرمت شماره موبایل اشتباه است",
             ];
+        } else {
+            $_SESSION[MOBILE_SEND_CODE] = $mobile;
+            $result =  [
+                "success" => false,
+                "msg" => "شماره همراه ثبت شد",
+            ];
         }
     }
 
-    if ($result['success']) {
+    wp_send_json($result, 200);
+}
+add_action("wp_ajax_nopriv_{$record_mobile_login}", 'record_mobile_login_action');
+
+
+function send_code_mobile_action() {
+    $result =  [
+        "success" => true,
+        "msg" => "کد تایید با موفقیت ارسال شد",
+    ];
+    $mobile = $_SESSION[MOBILE_SEND_CODE];
+    if (!empty($mobile)) {
         $result = send_code_mobile($mobile);
     }
-
 
     wp_send_json($result, 200);
 }
@@ -248,7 +265,7 @@ add_action("wp_ajax_nopriv_{$verification_pass}", 'verification_pass');
 
 function send_code_again() {
     $mobile = $_SESSION[MOBILE_SEND_CODE];
-    $key = "transient_login_" . get_user_ip();
+    $key = "transient_login_" . $mobile;
     $get_transient = get_transient($key);
     if (false === $get_transient) {
         $result = send_code_mobile($mobile);

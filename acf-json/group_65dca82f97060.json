@@ -131,6 +131,36 @@
             "allow_null": 0,
             "bidirectional": 0,
             "bidirectional_target": []
+        },
+        {
+            "key": "field_65dd7dc728c04",
+            "label": "فرمول",
+            "name": "formula",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "none": "none",
+                "rebar": "rebar",
+                "profile": "profile",
+                "pipe": "pipe",
+                "sheet": "sheet",
+                "corner": "corner"
+            },
+            "default_value": false,
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
         }
     ],
     "location": [
@@ -165,5 +195,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1708960154
+    "modified": 1709014749
 }

@@ -1,16 +1,23 @@
 <?php
-// $current_term = $args['current_term'];
-// $formula = get_field("formula", "term_" . $current_term->term_id);
-// if (empty($formula))
-//     return;
+$current_term = $args['current_term'];
+$parent = get_field("category_parent", "term_" . $current_term->term_id);
+$formula = get_field('formula', "term_" . $current_term->term_id);
+if ((empty($formula) || $formula == 'none') && !empty($parent)) {
+    $formula = get_field('formula', "term_" . $parent);
+}
 
-$list_select = get_list_calculate_weight()['corner'];
+if (empty($formula))
+    return;
+
+$list_select = get_list_calculate_weight()[$formula];
 ?>
 <div class="pt-5 weight-table" data-formula="<?= @esc_attr($list_select['formula']) ?>">
-    <div class="flex items-center gap-4 mb-7">
-        <i class="icon-scan text-[18px] text-[#a4bebe]"></i>
-        <span class='text-[13px] text-[#6c8c8c] font-bold'>محاسبه وزن میلگرد آجدار</span>
-    </div>
+    <?php if (isset($list_select['title']) && !empty($list_select['title'])) { ?>
+        <div class="flex items-center gap-4 mb-7">
+            <i class="icon-scan text-[18px] text-[#a4bebe]"></i>
+            <span class='text-[13px] text-[#6c8c8c] font-bold'><?= @esc_attr($list_select['title']) ?></span>
+        </div>
+    <?php } ?>
     <div class="flex flex-col gap-2 mb-5">
         <?php foreach ($list_select['items'] as $key => $item) {
         ?>
@@ -18,7 +25,9 @@ $list_select = get_list_calculate_weight()['corner'];
                 <div class="border border-[#e8f1f1] rounded-[20px] px-6 flex items-center gap-5">
                     <span class='text-[13px] text-[#6c8c8c] font-bold'><?= @esc_attr($item['name']) ?></span>
                     <input placeholder="<?= @esc_attr($item['placeholder']) ?>" type="text" class="weight-table__field-input grow max-w-[40%] text-[18px] text-[#6c8c8c] font-bold bg-transparent py-[17px] text-left focus:outline-none mr-auto">
-                    <span class='text-[12px] text-[#94b4b4] font-bold'><?= @esc_attr($item['next']) ?></span>
+                    <?php if (isset($item['next']) && !empty($item['next'])) { ?>
+                        <span class='text-[12px] text-[#94b4b4] font-bold'><?= @esc_attr($item['next']) ?></span>
+                    <?php } ?>
                 </div>
             </div>
         <?php } ?>
