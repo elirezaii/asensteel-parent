@@ -1057,18 +1057,12 @@ $(".box-list-lahzei").ready(function () {
 });
 
 //login
+function validatePhoneNumber(inputStr) {
+    let regex = /^((\+98|0)9\d{9})$/;
+    return regex.test(inputStr);
+}
+
 if ($(".login-info").length) {
-    function validatePhoneNumber(inputStr) {
-        const regex = /^((\+98|0)9\d{9})$/;
-
-        return regex.test(inputStr);
-    }
-
-    function validatePhoneNumber(inputStr) {
-        let regex = /^((\+98|0)9\d{9})$/;
-        return regex.test(inputStr);
-    }
-
     //auth
     function updateCountdown(startTime, duration, element, timer) {
         const currentTime = Date.now();
@@ -1549,3 +1543,63 @@ $("body").on("click", ".close-action-box-social", function () {
     $("#mask").fadeOut()
     $(".box-poupup.social").remove()
 })
+
+
+$(document).ready(function () {
+    $('input[type="file"]').on('change', function () {
+        const maxFileSizeInBytes = $(this).attr("data-size"); // 1 MB
+        const fileSize = this.files[0].size;
+        if (fileSize > maxFileSizeInBytes) {
+            $('.error-size').show()
+            $('.des-upload-file').hide()
+            $(this).val(''); // Clear the file input
+        } else {
+            $('.error-size').hide()
+            $('.des-upload-file').show()
+            $('.des-upload-file').html(`فایل با نام <span class="text-[#233564] mx-1">${this.files[0].name}</span> انتخاب شد.`);
+        }
+    });
+});
+
+
+//ajax user update panel
+$(".quick_price_inquiry").submit(function (event) {
+    event.preventDefault();
+    let displayname = $(this).find("input[name=displayname]");
+    let mobile = $(this).find("input[name=mobile]");
+    let description = $(this).find("input[name=description]");
+    if (displayname.val().length == 0) {
+        displayname.addClass("error")
+    }
+    if (mobile.val().length == 0) {
+        mobile.addClass("error")
+    } else {
+        if (validatePhoneNumber(mobile.val())) {
+            mobile.addClass("error")
+        }
+    }
+
+    var postData = new FormData();
+    var file_attachment = document.getElementById("file_attachment");
+    postData.append("file_attachment", file_attachment.files[0]);
+    postData.append("action", "action_quick_price_inquiry");
+
+    //data
+    postData.append("displayname", displayname.val());
+    postData.append("mobile", mobile.val());
+    postData.append("description", description.val());
+
+    $.ajax({
+        url: theme_data.ajax_url,
+        type: "POST",
+        data: postData,
+        contentType: false,
+        processData: false,
+        success(response) {
+            console.log(response);
+        },
+        error(error) {
+        },
+    });
+});
+

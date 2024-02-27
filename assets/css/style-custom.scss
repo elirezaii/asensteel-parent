@@ -2669,9 +2669,14 @@ table.product-list {
 
 .drop-shadow-send-request-input {
     filter: drop-shadow(0px 2px 0px rgba(74, 113, 113, 0.25));
+
+    &.error {
+        filter: drop-shadow(0px 2px 0px rgba(253, 13, 13, 0.25));
+        border-color: red;
+    }
 }
 
-.drop-shadow-send-request-button {
+s .drop-shadow-send-request-button {
     filter: drop-shadow(0px 6px 5.5px rgba(11, 112, 74, 0.15));
 }
 

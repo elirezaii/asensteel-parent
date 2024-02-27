@@ -330,3 +330,100 @@ function checkPasswordStrength($password) {
 
     return $strength == 4;
 }
+
+
+$action_quick_price_inquiry = "action_quick_price_inquiry";
+//ajax pic_upload_panel
+function func_quick_price_inquiry() {
+
+
+    $mobile = sanitize_text_field($_POST['mobile']);
+    if (isset($mobile) && !empty($mobile)) {
+        if (!validatePhoneNumber($mobile)) {
+            // Invalid mobile number
+            $validation_result['status'] = false;
+            $validation_result[]['message'] = 'فرمت شماره موبایل اشتباه است';
+        }
+    } else {
+        $validation_result['status'] = false;
+        $validation_result[]['message'] = 'شماره موبایل نمی تواند خالی باشد';
+    }
+
+    $displayname = sanitize_text_field($_POST['displayname']);
+    if (isset($_POST['displayname']) && !empty($_POST['displayname'])) {
+        $len = mb_strlen($displayname, 'utf-8');
+        if (!($len > 4 && $len < 100)) {
+            $validation_result['status'] = false;
+            $validation_result[]['message'] = 'نام نمایشی شما باید بیشتر از 4 کاراکتر و کمتر از 100 کاراکتر باشد';
+        }
+    } else {
+        $validation_result['status'] = false;
+        $validation_result[]['message'] = 'نام نمایشی نمی تواند خالی باشد';
+    }
+
+    if ($validation_result['status']) {
+
+        if ($_FILES) {
+            //support formats
+            $allowedExts = [
+                "image/png",
+                "image/jpeg",
+                "image/JPG",
+                "image/gif",
+                "application/pdf",
+                "application/msword",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "text/plain",
+                "application/vnd.ms-excel",
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "text/csv"
+            ];
+
+            $size_support = 1000000;
+
+            $upload_dir = wp_upload_dir();
+            $pathDir = "quick_price_inquiry/";
+            $filepath = $upload_dir['basedir'] . '/' . $pathDir;
+            $fileurl = $upload_dir['baseurl'] . '/' . $pathDir;
+
+            if (!file_exists($filepath)) {
+                wp_mkdir_p($filepath);
+            }
+
+            // Getting the current year and month
+            $current_year = date("Y");
+            $current_month = date("m");
+
+            // Creating the directory path based on the current year and month
+            $year_month_dir = $filepath . $current_year . '/' . $current_month . '/';
+
+            // Creating the directory based on the current year and month if it doesn't exist
+            if (!file_exists($year_month_dir)) {
+                wp_mkdir_p($year_month_dir);
+            }
+
+            foreach ($_FILES as $key => $item) {
+                $file_format = $item['type'];
+                $file_size = $item["size"];;
+                if (($file_size < $size_support) && in_array($file_format, $allowedExts)) {
+
+                    $filenamepart = explode('.', $item['name']);
+                    $newfilename = $filenamepart[0] . uniqid() . '.' . end($filenamepart);
+                    $newaddresspath = $year_month_dir . $newfilename;
+
+                    move_uploaded_file($item['tmp_name'], "$newaddresspath");
+                }
+            }
+        }
+    }
+
+
+    wp_send_json([
+        'success' => "true",
+        "_POST" => $_POST,
+        "_FILES" => $_FILES,
+
+    ], 200);
+}
+
+add_action("wp_ajax_{$action_quick_price_inquiry}", 'func_quick_price_inquiry');

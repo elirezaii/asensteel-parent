@@ -1991,11 +1991,6 @@ video {
   border-color: rgb(187 198 213 / var(--tw-border-opacity));
 }
 
-.border-\[\#d4dde6\] {
-  --tw-border-opacity: 1;
-  border-color: rgb(212 221 230 / var(--tw-border-opacity));
-}
-
 .border-\[\#d5e6e6\] {
   --tw-border-opacity: 1;
   border-color: rgb(213 230 230 / var(--tw-border-opacity));
@@ -2004,11 +1999,6 @@ video {
 .border-\[\#d6e7e7\] {
   --tw-border-opacity: 1;
   border-color: rgb(214 231 231 / var(--tw-border-opacity));
-}
-
-.border-\[\#dae6e6\] {
-  --tw-border-opacity: 1;
-  border-color: rgb(218 230 230 / var(--tw-border-opacity));
 }
 
 .border-\[\#dbeded\] {
@@ -3145,11 +3135,6 @@ video {
   color: rgb(18 60 126 / var(--tw-text-opacity));
 }
 
-.text-\[\#143a6b\] {
-  --tw-text-opacity: 1;
-  color: rgb(20 58 107 / var(--tw-text-opacity));
-}
-
 .text-\[\#15a970\] {
   --tw-text-opacity: 1;
   color: rgb(21 169 112 / var(--tw-text-opacity));
@@ -3428,11 +3413,6 @@ video {
 .text-\[\#87a5a5\] {
   --tw-text-opacity: 1;
   color: rgb(135 165 165 / var(--tw-text-opacity));
-}
-
-.text-\[\#8b9caa\] {
-  --tw-text-opacity: 1;
-  color: rgb(139 156 170 / var(--tw-text-opacity));
 }
 
 .text-\[\#8ba5a5\] {
@@ -3729,6 +3709,11 @@ video {
   color: inherit;
 }
 
+.text-red-500 {
+  --tw-text-opacity: 1;
+  color: rgb(239 68 68 / var(--tw-text-opacity));
+}
+
 .text-red-600 {
   --tw-text-opacity: 1;
   color: rgb(220 38 38 / var(--tw-text-opacity));
@@ -3737,14 +3722,6 @@ video {
 .text-white {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity));
-}
-
-.text-\[\#\] {
-  color: #;
-}
-
-.text-\[\] {
-  color: ;
 }
 
 .underline {
