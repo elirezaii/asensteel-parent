@@ -15,7 +15,7 @@ $list_vip_search = get_field("list_vip_search", 'option');
                     <div class="flex items-center gap-3 mb-6">
                         <span class="text-[13px] text-[#233564] font-bold flex items-center gap-5 whitespace-nowrap">
                             <div class="hot-box">
-                                <i class="icon-shot text-[17px] text-white"></i>
+                                <i class="icon-hot text-[17px] text-white"></i>
                             </div>
                             <?php if (isset($title_vip_search) && !empty($title_vip_search)) { ?>
                                 <span class="ml:hidden"><?= @esc_attr($title_vip_search) ?></span>

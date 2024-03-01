@@ -2484,6 +2484,124 @@
                     "parent_repeater": "field_65dc9efc44c21"
                 }
             ]
+        },
+        {
+            "key": "field_65df8129096b9",
+            "label": "تنظیمات درخواست سریع",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_65df8140096ba",
+            "label": "دریافت اعلانات از طریق",
+            "name": "receive_notifications_inquiry",
+            "aria-label": "",
+            "type": "checkbox",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": [],
+            "default_value": [],
+            "return_format": "value",
+            "allow_custom": 1,
+            "save_custom": 1,
+            "layout": "vertical",
+            "toggle": 0,
+            "custom_choice_button_text": "درج انتخاب جدید"
+        },
+        {
+            "key": "field_65e1ed8761d8e",
+            "label": "تنظیمات سبد خرید",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_65e1ed9961d8f",
+            "label": "عنوان لینک مشاهده محصولات",
+            "name": "title_link_cart_empty",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_65e1edb261d90",
+            "label": "لینک مشاهده محصولات",
+            "name": "link_cart_empty",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        },
+        {
+            "key": "field_65e1ee4d61d91",
+            "label": "لوگو سبد خرید",
+            "name": "logo_cart",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "preview_size": "medium"
         }
     ],
     "location": [
@@ -2504,5 +2622,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1708967295
+    "modified": 1709305455
 }

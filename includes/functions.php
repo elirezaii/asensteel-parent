@@ -1,6 +1,14 @@
 <?php
 
+
+function convertPersianToEnglishNumbers($input_str) {
+    $persianNumbers = array('۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹');
+    $englishNumbers = array('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+    return str_replace($persianNumbers, $englishNumbers, $input_str);
+}
+
 function validatePhoneNumber($input_str) {
+    $input_str = convertPersianToEnglishNumbers($input_str);
     $regex = '/^((\+98|0)9\d{9})$/m';
 
     return preg_match($regex, $input_str);
@@ -173,4 +181,196 @@ function generateColors($startColor, $endColor, $numColors) {
     }
 
     return $colors;
+}
+
+function extractPathAfterKeyword($input_str, $keyword) {
+    $pos = strpos($input_str, $keyword);
+    if ($pos !== false) {
+        return substr($input_str, $pos);
+    }
+    return "";
+}
+
+function validatePassword($input_str) {
+    $regex = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[0-9])(?=.{8,})/';
+
+    return preg_match($regex, $input_str);
+}
+
+function get_list_calculate_weight() {
+    return [
+        'rebar' => [
+            'title' => 'محاسبه وزن میلگرد',
+            'formula' => '((((((a / 2)*(a / 2))*b)*3.14)*7.8)/1000)*c',
+            'items' => [
+                'product_diameter' => [
+                    'next' => 'میلیمتر',
+                    'name' => 'قطر (سایز)',
+                    'placeholder' => '12',
+                    'symbol' => 'a',
+                ],
+                'product_length' => [
+                    'next' => 'متر',
+                    'name' => 'طول (h)',
+                    'placeholder' => '6',
+                    'symbol' => 'b',
+                ],
+                'product_count' => [
+                    'name' => 'تعداد',
+                    'next' => '',
+                    'placeholder' => '2',
+                    'symbol' => 'c',
+                ],
+            ]
+        ],
+        'profile' => [
+            'title' => 'محاسبه وزن پروفیل',
+            'formula' => '((((((z+y)*2)*c)*b)*7.85)*d)/1000',
+            'items' => [
+                'product_clip_length' => [
+                    'name' => ' طول مقطع ',
+                    'next' => 'میلیمتر',
+                    'placeholder' => '10',
+                    'symbol' => 'z',
+                ],
+                'product_show_clip' => [
+                    'name' => ' عرض مقطع ',
+                    'next' => 'میلیمتر',
+                    'placeholder' => '25',
+                    'symbol' => 'y',
+                ],
+                'product_length' => [
+                    'name' => ' طول شاخه ',
+                    'next' => 'متر',
+                    'placeholder' => '6',
+                    'symbol' => 'b',
+                ],
+                'product_thickness' => [
+                    'name' => 'ضخامت',
+                    'next' => 'میلیمتر',
+                    'placeholder' => '1.25',
+                    'symbol' => 'c',
+                ],
+                'product_count' => [
+                    'name' => 'تعداد',
+                    'next' => '',
+                    'placeholder' => '2',
+                    'symbol' => 'd',
+                ],
+            ]
+        ],
+        'pipe' => [
+            'title' => 'محاسبه وزن لوله',
+            'formula' => '(a*b*(c / 6)*147*d)/1000',
+            'items' => [
+                'product_diameter' => [
+                    'name' => 'قطر',
+                    'next' => 'میلیمتر',
+                    'placeholder' => '10',
+                    'symbol' => 'a',
+                ],
+                'product_thickness' => [
+                    'name' => 'ضخامت',
+                    'next' => 'میلیمتر',
+                    'placeholder' => '1',
+                    'symbol' => 'b',
+                ],
+                'product_length' => [
+                    'name' => 'طول (h)',
+                    'next' => 'متر',
+                    'placeholder' => '6',
+                    'symbol' => 'c',
+                ],
+                'product_count' => [
+                    'name' => 'تعداد',
+                    'next' => '',
+                    'placeholder' => '2',
+                    'symbol' => 'd',
+                ],
+            ]
+        ],
+        'sheet' => [
+            'title' => 'محاسبه وزن ورق',
+            'formula' => '(a*b*c*7.85)*d',
+            'items' => [
+                'product_length' => [
+                    'name' => 'طول ورق ',
+                    'next' => 'متر',
+                    'placeholder' => '2',
+                    'symbol' => 'a',
+                ],
+                'product_thickness' => [
+                    'name' => 'عرض ورق',
+                    'next' => 'متر',
+                    'placeholder' => '0.66',
+                    'symbol' => 'b',
+                ],
+                'product_size' => [
+                    'name' => 'ضخامت',
+                    'next' => '',
+                    'placeholder' => '0.3',
+                    'symbol' => 'c',
+                ],
+                'product_count' => [
+                    'name' => 'تعداد',
+                    'next' => '',
+                    'placeholder' => '2',
+                    'symbol' => 'd',
+                ],
+            ]
+        ],
+        'corner' => [
+            'title' => 'محاسبه وزن نبشی',
+            'formula' => '((a*2*b*c*7.86)/1000)*d',
+            'items' => [
+                'product_length' => [
+                    'name' => 'سایز',
+                    'next' => 'میلیمتر',
+                    'placeholder' => '50',
+                    'symbol' => 'a',
+                ],
+                'product_thickness' => [
+                    'name' => 'ضخامت',
+                    'next' => 'میلیمتر',
+                    'placeholder' => '5',
+                    'symbol' => 'b',
+                ],
+                'product_size' => [
+                    'name' => 'طول (h)',
+                    'next' => 'متر',
+                    'placeholder' => '6',
+                    'symbol' => 'c',
+                ],
+                'product_count' => [
+                    'name' => 'تعداد',
+                    'next' => '',
+                    'placeholder' => '2',
+                    'symbol' => 'd',
+                ],
+            ]
+        ],
+        'girder' => [
+            'title' => 'محاسبه وزن تیرآهن',
+            'formula' => 'a*b',
+            'items' => [
+                'product_size' => [
+                    'name' => 'سایز',
+                    'placeholder' => '8',
+                    'symbol' => 'a',
+                ],
+                'product_length' => [
+                    'name' => 'طول (h)',
+                    'next' => 'متر',
+                    'placeholder' => '12',
+                    'symbol' => 'b',
+                ],
+                'product_count' => [
+                    'name' => 'تعداد',
+                    'next' => '',
+                    'placeholder' => '2',
+                    'symbol' => 'c',
+                ],
+            ]
+        ],
+    ];
 }

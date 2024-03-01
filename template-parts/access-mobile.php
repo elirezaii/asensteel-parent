@@ -1,7 +1,7 @@
 <?php
 $call_mobile = get_field("call_mobile", 'option');
 ?>
-<div class="access-mobile border border-[#e1ebebb3] rounded-[10px] fixed bottom-6 mx-[15px] left-0 right-0 z-[999] py-[10px] hidden ml:grid">
+<div class="access-mobile border border-[#e1ebebb3] rounded-[10px] fixed bottom-3 mx-[15px] left-0 right-0 z-[999] py-[10px] hidden ml:grid">
     <div class="grid grid-cols-3">
         <div class="quick-inquiry-js flex flex-col gap-3 items-center justify-center cursor-pointer">
             <i class="icon-plus-box text-[17px] text-[#233564]"></i>

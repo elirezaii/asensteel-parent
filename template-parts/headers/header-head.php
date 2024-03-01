@@ -18,6 +18,7 @@
     <?php wp_body_open(); ?>
     <div id="wrapper">
         <div id="mask"></div>
+        <div id="mask-menu"></div>
         <svg class="hidden">
             <defs>
                 <symbol id="arrow-ic" viewBox="0 0 26 15" width="26" height="15">

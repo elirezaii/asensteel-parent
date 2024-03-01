@@ -17,156 +17,151 @@ $args = array(
     'post__in' => empty($get_list_product_cart) ? [0] : $get_list_product_cart
 );
 $query_cart = new WP_Query($args);
+$logo_cart = get_field("logo_cart", "option")
 ?>
-<?php get_header() ?>
-<div class="bg-[#f7f8fa] login-info cart-page">
-    <div class="container 2xl flex gap-8 py-12 lg:flex-col 2xl:flex-wrap">
-        <div class="min-w-[245px] max-w-[245px] lg:max-w-full sidebar">
-            <div class="sticky top-2 flex flex-col">
-                <?php get_template_part('template-parts/sidebar/widget', 'access-main') ?>
-                <?php get_template_part('template-parts/sidebar/widget', 'list-cat-product') ?>
-            </div>
-        </div>
-        <div class="flex-grow overflow-hidden md:max-w-full">
-            <?php if ($query_cart->have_posts()) { ?>
-                <div class="bg-white rounded-xl shadow-[0px_2px_0px_0px_#DDE4ED80]">
-                    <div class="flex items-center justify-between p-10 border-b border-[#e9edf3] mb-8">
-                        <span class='text-[16px] text-[#6b798d] font-bold'>سبد استعلام شما</span>
-                        <span class='text-[13px] text-[#94a0b2] font-bold flex items-center justify-center gap-4'>محصولات
-                            داخل سبد
-                            <span class='text-[18px] text-[#ffffff] font-bold bg-[#f03147] rounded-md flex items-center justify-center px-1 leading-none pb-[2px] pt-1 count-items-cart'>
-                                <?= @$get_count_product_cart ?>
-                            </span>
-                        </span>
-                    </div>
-                    <ul class="list-items-cart">
-                        <?php while ($query_cart->have_posts()) {
-                            $query_cart->the_post();
-                        ?>
-                            <?php include __DIR__ . "/cards/card-cart.php"; ?>
-                        <?php }
-                        wp_reset_query();
-                        wp_reset_postdata();
-                        ?>
-                    </ul>
-                </div>
-            <?php } else { ?>
-                <?php include __DIR__ . "/cart-empty.php";  ?>
-            <?php } ?>
-        </div>
-        <div class="min-w-[380px] max-w-[380px] lg:max-w-full 2xl:max-w-full 2xl:min-w-full">
-            <div class="sticky top-2 flex flex-col">
-                <?php if (!empty($request_id)) { ?>
-                    <div class="flex items-center flex-col bg-white p-8 pb-10 mb-8 rounded-xl">
-                        <i class="icon-tik text-[#1d985f] text-[21px] bg-[#eafbf3] rounded-xl  w-[65px] h-[65px] flex items-center justify-center mb-14"></i>
-                        <div class="flex items-center justify-between w-full">
-                            <div class="flex flex-col gap-3">
-                                <span class='text-[16px] text-[#1d985f] font-bold'>درخواست شما با موفقیت ثبت
-                                    شد</span>
-                                <span class='text-[12px] text-[#8692a4] font-bold'>بزودی کارشناسان با شما تماس
-                                    خواهند
-                                    گرفت</span>
-                            </div>
-                            <div class="flex flex-col gap-3 items-end">
-                                <span class='text-[13px] text-[#808c9e] font-bold'>کد پیگیری</span>
-                                <span class='text-[16px] text-[#808c9e] font-bold'><?= @$request_id ?></span>
-                            </div>
-                        </div>
-                    </div>
-                <?php } else { ?>
-                    <div class="bg-white p-8 pb-10 mb-8 rounded-xl">
-                        <span class='flex text-[13px] text-[#5c6b80] font-bold pb-7 mb-5 border-b-2 border-[#e9edf3]'>خلاصه
-                            سبد
-                            استعلام شما</span>
-                        <ul class="mb-7 list-summary-cart">
-                            <?php while ($query_cart->have_posts()) {
-                                $query_cart->the_post();
-                            ?>
-                                <?php include __DIR__ . "/cards/card-sidebar.php"; ?>
-                            <?php } ?>
-                        </ul>
-                        <ul class="border-b-2 border-[#e9edf3] pb-5 mb-5">
-                            <li class="flex items-center justify-between mb-5">
-                                <span class='text-[13px] text-[#4f5b6e] font-bold'>جمع کل محصولات</span>
-                                <span class='text-[16px] text-[#4f5b6e] font-bold total-price'>0</span>
-                            </li>
-                            <li class="flex items-center justify-between mb-5">
-                                <span class='text-[13px] text-[#4f5b6e] font-bold'>ارزش افزوده محصولات</span>
-                                <span class='text-[16px] text-[#4f5b6e] font-bold total-tax'>0</span>
-                            </li>
-                            <li class="flex items-center justify-between mb-5">
-                                <span class='text-[19px] text-[#0f9256] font-bold'>جمع کل</span>
-                                <span class='text-[25px] text-[#0f9256] font-bold flex items-center gap-3 tab:text-[20px]'>
-                                    <span class="total-final">0</span>
-                                    <span class="bg-[#1d985f] rounded-xl text-white font-bold text-[15px] px-1 tab:text-[14px]">
-                                        تومان
-                                    </span>
-                                </span>
-                            </li>
-                        </ul>
-                        <?php if (!is_user_logged_in()) { ?>
-                            <div class="login-cart">
-                                <form action="" class="flex flex-col gap-4 mb-9">
-                                    <div class="border border-[#eee] rounded-xl p-5 flex">
-                                        <input class='text-[13px] text-[#94a1b6] font-bold grow focus:outline-none' type="text" placeholder="نام و نام خانوادگی" name="name">
-                                        <i class="icon-user text-[#c7d0de] text-[19px]"></i>
-                                    </div>
-                                    <div class="border border-[#eee] rounded-xl p-5 flex">
-                                        <input class='text-[13px] text-[#94a1b6] font-bold grow focus:outline-none' type="text" placeholder="شماره همراه" name="mobile">
-                                        <i class="icon-mobail text-[#c7d0de] text-[19px]"></i>
-                                    </div>
-                                    <div class="flex gap-3">
-                                        <button type="submit" class='text-[16px] text-[#ffffff] font-bold bg-[#f03147] rounded-xl py-5 px-4 grow shadow-[0px_5px_5px_0px_#f0314726] tab:text-[14px]'>دریافت
-                                            ثبت سفارش
-                                        </button>
-                                    </div>
-                                </form>
-                            </div>
-                        <?php } ?>
-                        <form method="post" action="" class="submit_order <?= is_user_logged_in() ? '' : 'hidden' ?>">
-                            <button name="submit" type="submit" class='text-[16px] text-[#ffffff] font-bold bg-[#f03147] rounded-xl py-5 px-4 grow shadow-[0px_5px_5px_0px_#f0314726] tab:text-[14px] w-full'>
-                                ثبت سفارش
-                            </button>
-                            <?= csrf_field(); ?>
-                        </form>
-                        <?php if (!is_user_logged_in()) { ?>
-                            <div class="login-code hidden">
-                                <form action="">
-                                    <p class='text-[13px] text-[#94a1b6] font-bold mb-6 leading-[2]'>
-                                        کد بر روی شماره همراه
-                                        <ins class='text-[15px] text-[#626d7e] font-bold mobile-number'>0913*******</ins>
-                                        ارسال شد ، لطفا در کادر زیر
-                                        جهت ثبت نهایی درخواستتان وارد نمایید .
-                                    </p>
-                                    <div class="h-[62px] flex flex-row-reverse justify-center gap-3 mb-7 list-code">
-                                        <input type="number" class="numeric-input max-w-[22%] text-[23px] text-[#5c6a80] font-bold border border-[#e2e8f0] rounded-xl p-3 flex items-center justify-center text-center focus:outline-none" type="number">
-                                        <input type="number" class="numeric-input max-w-[22%] text-[23px] text-[#5c6a80] font-bold border border-[#e2e8f0] rounded-xl p-3 flex items-center justify-center text-center focus:outline-none" type="number">
-                                        <input type="number" class="numeric-input max-w-[22%] text-[23px] text-[#5c6a80] font-bold border border-[#e2e8f0] rounded-xl p-3 flex items-center justify-center text-center focus:outline-none" type="number">
-                                        <input type="number" class="numeric-input max-w-[22%] text-[23px] text-[#5c6a80] font-bold border border-[#e2e8f0] rounded-xl p-3 flex items-center justify-center text-center focus:outline-none" type="number">
-                                    </div>
-                                    <div class="flex items-center justify-between gap-9 mb-9">
-                                        <div class="flex flex-col gap-4">
-                                            <span class="flex items-center gap-3">
-                                                <i class="icon-clock2 text-[18px] text-[#f03147]"></i>
-                                                <span class='text-[18px] text-[#6c798d] font-bold countdown ltr'>00 : 00</span>
-                                            </span>
-                                            <span class='text-[13px] text-[#808c9e] font-bold cursor-pointer send_code_again'>تا دریــافت مجدد کد</span>
-                                        </div>
-                                        <button type="submit" class='text-[16px] text-[#ffffff] font-bold bg-[#f03147] rounded-xl p-5 grow shadow-[0px_5px_5px_0px_f0314726]'>ثبت
-                                            نهایی</button>
-                                    </div>
-                                </form>
-                            </div>
-                        <?php } ?>
-                    </div>
-                <?php } ?>
-                <p class='text-[12px] text-[#94a1b6] font-bold leading-[2] mb-8'>
-                    با ثبت درخواست پیش فاکتور دقیق ، درخواست شما برای کارشناسان ثبت و پس از بررسی
-                    آخرین قیمت ، فاکتور را تنظیم خواهند کرد .
-                </p>
-                <?php include_once __DIR__ . "/widget/widget-slider-product.php" ?>
-            </div>
+<?php get_template_part('template-parts/headers/header-head'); ?>
+<div class="bg-[#f6fafb]">
+    <div class="container 2xl m-auto pt-9 pb-32 a-md:pb-24">
+        <div class="bg-white rounded-[22px] px-5 py-5 grid grid-cols-12 shadow-box-header-cart">
+            <a href="<?= home_url() ?>" class="flex items-center px-4 py-2 col-span-5 ml:col-span-3">
+                <i class="icon-arrow-right text-[17px] text-[#233564]"></i>
+                <span class="text-[15px] text-[#233564] font-bold pr-6 mr-6 border-r border-[#deebee] ml:hidden">بازگشت
+                    به
+                    محصولات و ادامه خرید</span>
+            </a>
+            <a href="<?= home_url() ?>" class="m-auto col-span-2 ml:col-span-6">
+                <?= @wp_get_attachment_image($logo_cart, "full", false, ['class' => 'max-h-8']) ?>
+            </a>
         </div>
     </div>
 </div>
-<?php get_footer() ?>
+<main class="container 2xl m-auto pb-12 -mt-20">
+    <?php if ($query_cart->have_posts()) { ?>
+        <div class="flex items-start gap-9 ml:flex-col">
+            <div class="grow">
+                <ul class="list-items-cart flex flex-col gap-5">
+                    <li class="flex items-center rounded-2xl border border-[#e7f2f2] p-8 drop-shadow-cart item-navasan a-sxl:flex-wrap tab:py-4">
+                        <img src="../assets/img/pic-cart.jpg" alt="" class="w-20 h-20 object-contain ml-14 tab:m-auto tab:mb-3">
+                        <div class="tab:w-full">
+                            <span class="text-[21px] text-[#233564] font-black flex mb-5 tab:text-[18px] tab:mb-3">میلگرد
+                                آجدار
+                                شاخه 12 متری
+                                فولاد
+                                هیربد
+                                یزد</span>
+                            <ul class="flex items-stretch gap-14 tab:flex-col tab:gap-2">
+                                <li class="flex flex-col justify-between gap-1 tab:flex-row">
+                                    <span class="text-[12px] text-[#a9bfbf] font-bold">آخرین نوسان قیمت</span>
+                                    <div class="flex items-center justify-center gap-3">
+                                        <div class="flex items-center gap-[2px] color">
+                                            <i class="icon-arrow-top-s text-[6px]"></i>
+                                            <span class="text-[17px]">25</span>
+                                            <span class="text-[10px]">%</span>
+                                        </div>
+                                        <div class="flex items-center gap-1 price_difference color">
+                                            <span class="text-[17px]">530</span>
+                                            <span class="text-[11px]">تـــومـان</span>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="flex flex-col justify-between gap-1 tab:flex-row">
+                                    <span class="text-[12px] text-[#a9bfbf] font-bold">آخرین بروزرسانی قیمت</span>
+                                    <div class="text-[14px] text-[#457272] font-bold flex items-center gap-4">
+                                        <span>12:34</span>
+                                        <span>30 . 12 . 1402</span>
+                                    </div>
+                                </li>
+                                <li class="flex flex-col justify-between gap-1 tab:flex-row">
+                                    <span class="text-[12px] text-[#a9bfbf] font-bold">قیمت خرید کنونی</span>
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-[22px] text-[#233564] font-bold leading-[1]">85,530</span>
+                                        <span class="text-[12px] text-[#457272] font-bold">تومان</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mr-auto mt-auto a-sxl:m-auto a-sxl:mt-5 tab:w-full">
+                            <div class="flex items-stretch gap-1">
+                                <span class="drop-shadow-cart border border-[#e7f2f2] rounded-[9px] min-w-[40px] h-10 flex items-center justify-center cursor-pointer text-[#8bb9b9] transition-3s hover:bg-[#f6fafb] hover:text-[#233564]"><i class="icon-positive text-[9px]"></i></span>
+                                <input type="text" class="drop-shadow-cart text-[20px] text-[#233564] font-bold border border-[#e7f2f2] rounded-[9px] text-center max-w-[110px] focus:outline-none tab:grow tab:max-w-[unset] tab:w-full" value="1">
+                                <span class="drop-shadow-cart border border-[#e7f2f2] rounded-[9px] min-w-[40px] h-10 flex items-center justify-center cursor-pointer text-[#8bb9b9] transition-3s hover:bg-[#f6fafb] hover:text-[#233564]"><i class="icon-negative text-[2px]"></i></span>
+                                <span class="drop-shadow-cart border border-[#e7f2f2] rounded-[9px] min-w-[40px] h-10 flex items-center justify-center cursor-pointer transition-3s hover:bg-[#f6fafb] mr-2"><i class="icon-delete text-[16px] text-[#e20c0c]"></i></span>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="min-w-[331px] max-w-[331px] top-4 sticky ml:min-w-full ml:max-w-full">
+                <div class="rounded-[30px] pb-10 px-7 mb-4 bg-[#09c27b] pt-[100px] flex flex-col items-center gap-4">
+                    <i class="icon-tik text-[41px] text-[#ffffff] font-bold mb-5"></i>
+                    <span class="text-[23px] text-[#ffffff] font-black">سفارش شما با موفقیت ثبت شد</span>
+                    <span class="text-[13px] text-[#fff] font-bold opacity-80 mb-4 leading-[2]">پس از استعلام دقیق
+                        پیش
+                        فاکتور در
+                        حساب
+                        کاربری
+                        شما ارسال
+                        خواهد شد</span>
+                    <a href="" class="text-[12px] text-[#233564] font-bold bg-white rounded-[9px] flex items-center gap-7 px-4 py-3 link-direct-cart">
+                        مشاهده پنل کاربری
+                        <i class="icon-arrrow-left text-[9px] font-bold"></i>
+                    </a>
+                </div>
+                <div class="rounded-[30px] px-7 py-9 mb-4 border border-[#e7f2f2] drop-shadow-cart">
+                    <div class="flex items-center justify-between text-[#067d4f] pb-6 mb-7 border-b border-[#d9f1e8]">
+                        <span class="text-[14px] font-bold">قیمت تقریبی</span>
+                        <span class="text-[29px] font-bold flex items-center gap-3">
+                            56,300
+                            <span class="flex flex-col text-[10px] leading-[1.2]">
+                                <span>تـــــــو</span>
+                                <span>مــــان</span>
+                            </span>
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between text-[#067d4f] pb-6 mb-7 border-b border-[#d9f1e8]">
+                        <span class="text-[14px] font-bold">وزن تقریبی</span>
+                        <span class="text-[29px] font-bold flex items-center gap-3">
+                            539
+                            <span class="flex flex-col text-[10px] leading-[1.2]">
+                                <span>کـیلو</span>
+                                <span>گــرم</span>
+                            </span>
+                        </span>
+                    </div>
+                    <p class="text-[12px] text-[#48a275] font-bold text-justify pb-6 mb-7 border-b border-[#d9f1e8]">
+                        در نـظر داشته باشید میـزان برآورد های سبد خرید شما تقریبی است و پــس از ثبت ســـفارش ، توسط
+                        کارشناســـان بررسـی شده و
+                        پـــیش فاکتور دقیق برروی پنل شما ارسال خواهد شد.
+                    </p>
+                    <form action="">
+                        <input type="text" class="text-[12px] text-[#9bc0b2] font-bold border border-[#cdebdf] rounded-[9px] px-5 py-4 w-full mb-2 focus:outline-none" placeholder="نام و نام خانوادگی">
+                        <input type="text" class="text-[12px] text-[#9bc0b2] font-bold border border-[#cdebdf] rounded-[9px] px-5 py-4 w-full mb-2 focus:outline-none" placeholder="شماره همراه">
+                        <button class="text-[17px] text-[#ffffff] font-bold bg-[#09c27b] rounded-[9px] px-7 py-3 mt-5 drop-shadow-button-cart">ثبت
+                            سفارش</button>
+                    </form>
+                    <form action="" class="mt-8">
+                        <div class="grid grid-cols-4 gap-3 h-[71px] mb-8 ltr">
+                            <input type="text" class="text-[29px] text-[#067d4f] font-bold rounded-[9px] border border-[#cdebdf] text-center focus:outline-none focus:border-[#23db94]">
+                            <input type="text" class="text-[29px] text-[#067d4f] font-bold rounded-[9px] border border-[#cdebdf] text-center focus:outline-none focus:border-[#23db94]">
+                            <input type="text" class="text-[29px] text-[#067d4f] font-bold rounded-[9px] border border-[#cdebdf] text-center focus:outline-none focus:border-[#23db94]">
+                            <input type="text" class="text-[29px] text-[#067d4f] font-bold rounded-[9px] border border-[#cdebdf] text-center focus:outline-none focus:border-[#23db94]">
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <button class="text-[17px] text-[#ffffff] font-bold bg-[#09c27b] rounded-[9px] px-8 py-3 drop-shadow-cart-submit">
+                                ثبت سفارش
+                            </button>
+                            <div class="flex flex-col items-center gap-1">
+                                <span class="text-[19px] text-[#233564] font-bold countdown ltr">02 : 59</span>
+                                <span class="text-[12px] text-[#233564] font-bold cursor-pointer send_code_again">
+                                    ارسال مجدد کد</span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    <?php } else { ?>
+        <?php include __DIR__ . "/cart-empty.php";  ?>
+    <?php } ?>
+</main>
+<?php get_template_part('template-parts/footers/footer-foot'); ?>

@@ -94,6 +94,13 @@ if (empty($pic_producer)) {
             $query_post->the_post();
             $list_tax_content_table = get_terms_except_product(get_the_ID(), ['product_producer', 'product_category']);
             $get_price_change_info = get_price_change_info(get_the_ID());
+            $list_unit_product = get_field("list_unit_product");
+            $description_unit = get_field("description_unit");
+            if (isset($list_unit_product) && !empty($list_unit_product)) {
+                foreach ($list_unit_product as $key => $value) {
+                    $list_unit_product[$key]["name"] = get_term($value['unit'])->name;
+                }
+            }
         ?>
             <tr class="text-[13px] text-[#233564] font-bold text-center row-product item-navasan <?= @$get_price_change_info->price_change ?>">
                 <td class="py-[19px] text-right">
@@ -145,7 +152,7 @@ if (empty($pic_producer)) {
                 </td>
                 <td class="">
                     <div class="flex items-center justify-center gap-4">
-                        <span class='text-[12px] text-[#233564] font-bold flex items-center gap-2 cursor-pointer whitespace-nowrap'>
+                        <span data-price="<?= @(int)($get_price_change_info->latest_price) ?>" data-description="<?= @esc_attr($description_unit) ?>" data-units='<?= json_encode($list_unit_product) ?>' class='text-[12px] text-[#233564] font-bold flex items-center gap-2 cursor-pointer whitespace-nowrap openPoupupAddToCart'>
                             ثبت سفارش
                             <i class="icon-cart1 text-[17px] text-[#0de692]"></i>
                         </span>

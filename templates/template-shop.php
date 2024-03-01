@@ -31,10 +31,64 @@ if ($current_term) {
 $list_producer_swiper = get_info_shop_page($current_term->term_id, 'list_producer', 'list_producer_default_shop');
 $list_category_swiper = get_info_shop_page($current_term->term_id, 'list_category', 'list_category_default_shop');
 $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts', 'list_experts_default_shop');
-
-
 ?>
 <?php get_header(); ?>
+<div class="box-poupup box-add-to-cart">
+    <div class="flex items-center justify-between pb-4 mb-3 close-poupup-add-top-cart cursor-pointer">
+        <span class='text-[14px] text-[#779494] font-bold'>مقدار مورد نظرتان را مشخص نمایید</span>
+        <i class="icon-close text-[11px] text-[#f23248]"></i>
+    </div>
+    <div class="rounded-[14px] border border-[#bfd8d8] flex items-stretch h-[70px] mb-6 BoxQuantity">
+        <span class="icon-positive increase text-[18px] text-[#29cd8d] flex items-center justify-center cursor-pointer min-w-[85px]"></span>
+        <div class="border-x border-[#c1d9d9] px-4 grow flex items-center justify-between ">
+            <input type="number" value="1" placeholder="1" min="1" class='text-[29px] text-[#233564] font-bold h-full focus:outline-none max-w-[50px]'>
+            <div class="select-vip addtocart">
+                <div class="select-onclick hidden flex items-center justify-between text-[13px] border rounded-lg">
+                    <span class="text text-[12px] text-[#233564] font-bold"></span>
+                    <i class="icon-arrow-btn text-[7px] text-[#233564]"></i>
+                </div>
+                <ul class="tab-title tab-title-select home flex items-center">
+                </ul>
+            </div>
+        </div>
+        <span class="icon-negative decrease text-[4px] text-[#a8c6c6] flex items-center justify-center cursor-pointer min-w-[85px]"></span>
+    </div>
+    <span class='text-[14px] text-[#374c4c] font-bold mb-6 flex description hidden'></span>
+    <ul class="flex flex-col gap-3 mb-9">
+        <li class="flex items-center justify-between gap-6">
+            <span class='text-[13px] text-[#4b6363] font-bold'> وزن تقریبی</span>
+            <span class="grow h-[1px] bg-[#e5e7ef]"></span>
+            <div class="flex items-center gap-1">
+                <span class='text-[16px] text-[#374e4e] font-bold weight'>0</span>
+                <span class='text-[14px] text-[#4b6363] font-bold'>کیلو</span>
+            </div>
+        </li>
+        <li class="flex items-center justify-between gap-6">
+            <span class='text-[13px] text-[#4b6363] font-bold'> قیمت کل</span>
+            <span class="grow h-[1px] bg-[#e5e7ef]"></span>
+            <div class="flex items-center gap-1">
+                <span class='text-[16px] text-[#374e4e] font-bold total'>0</span>
+                <span class='text-[14px] text-[#4b6363] font-bold'>تومان</span>
+            </div>
+        </li>
+    </ul>
+    <div class="flex items-center justify-between gap-3">
+        <div>
+            <span class='text-[14px] text-[#233564] font-bold'>
+                قیمت هر کیلو :
+            </span>
+            <div class="flex items-center gap-4">
+                <ins class='text-[23px] text-[#233564] font-bold per_unit'>0</ins>
+                <span class='text-[14px] text-[#233564] font-bold'>تومان</span>
+            </div>
+        </div>
+        <button type="submit" class='shadow-add-to-cart-poupup text-[19px] text-[#ffffff] font-bold rounded-[14px] bg-[#19c07f] flex items-center gap-6 px-6 py-5'>
+            ثبت در سبد خرید
+            <i class="icon-arrow-left text-[15px] text-white"></i>
+        </button>
+    </div>
+</div>
+
 <main class="container 2xl m-auto py-12">
     <div class="flex items-center gap-7 mb-10 a-xl:mb-4">
         <nav aria-label="breadcrumbs" class="rank-math-breadcrumb">
@@ -113,6 +167,13 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
     <?php } ?>
     <div class="flex items-start gap-7 a-xl:gap-3 lx:flex-col">
         <div class="min-w-[238px] max-w-[238px] sticky top-2 2xl:min-w-[0px] 2xl:fixed 2xl:hidden">
+            <label class="switch-button-wrap flex items-center justify-between mb-4" for="ShowPriceTax">
+                <span class='text-[13px] text-[#6c8c8c] font-bold'>نمایش قیمت با ارزش افزوده</span>
+                <div class="button-s ">
+                    <span class="circle"></span>
+                </div>
+                <input type="checkbox" name="ShowPriceTax" id="ShowPriceTax">
+            </label>
             <div class="box-list-fillter">
                 <div class="fillter-category-product overflow-y-scroll">
                     <div class="head-fillter hidden">
@@ -197,7 +258,7 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
                                             <ul class="flex items-center gap-2">
                                                 <?php foreach ($categories as $key => $item) {
                                                     $term = get_term($item);
-                                                    if ($key < 1) {
+                                                    if ($term->name && $key < 1) {
                                                 ?>
                                                         <li>
                                                             <a href="<?= get_term_link($item) ?>" class='text-[12px] text-[#839f9f] font-bold line-clamp-1'><?= @esc_attr($term->name); ?></a>

@@ -59,7 +59,7 @@ $list_tab = get_sub_field("list_tab");
                                                 <ul class="flex items-center gap-2">
                                                     <?php foreach ($categories as $key => $item) {
                                                         $term = get_term($item);
-                                                        if ($key <= 2) {
+                                                        if ($term->name && $key <= 2) {
                                                     ?>
                                                             <li>
                                                                 <a href="<?= get_term_link($item) ?>" class='text-[12px] text-[#839f9f] font-bold line-clamp-1'><?= @esc_attr($term->name); ?></a>

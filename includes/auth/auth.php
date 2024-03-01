@@ -37,8 +37,6 @@ function send_code_mobile($mobile) {
             return [
                 "success" => true,
                 "msg" => "کد تایید برای شما ارسال شد ",
-                "سسس" => $_SESSION[MOBILE_SEND_CODE],
-                "سسسس" => $_SESSION[VERIFICATION_CODE],
             ];
         } else {
             return [
@@ -304,8 +302,6 @@ function hide_admin_bar_for_subscribers($show) {
     return $show;
 }
 
-
-
 function get_remaining_time($key) {
     $value = get_transient($key);
     if (!$value) {
@@ -316,4 +312,65 @@ function get_remaining_time($key) {
     $remaining_time = $expiration - $current_time;
 
     return $remaining_time;
+}
+
+add_action('init', 'action_save_password_register');
+
+function action_save_password_register() {
+
+    function checkPasswordStrength($password) {
+        $lengthRegex = '/^.{8,100}$/';
+        $numberRegex = '/\d/';
+        $specialCharRegex = '/[!@#$%^&*()_+\-=\[\]{};\'":\\\\|,.<>\/?]/';
+        $lowercaseRegex = '/[a-z]/';
+        $uppercaseRegex = '/[A-Z]/';
+
+        $strength = 0;
+        $classList = array();
+
+        if (preg_match($lengthRegex, $password)) {
+            $strength++;
+            $classList[] = "lengthRegex";
+        }
+        if (preg_match($numberRegex, $password)) {
+            $strength++;
+            $classList[] = "numberRegex";
+        }
+        if (preg_match($lowercaseRegex, $password)) {
+            $strength++;
+            $classList[] = "lowercaseRegex";
+        }
+        if (preg_match($uppercaseRegex, $password)) {
+            $strength++;
+            $classList[] = "uppercaseRegex";
+        }
+
+        return $strength == 4;
+    }
+
+    if (is_user_logged_in()) {
+        if (isset($_POST['password']) && !empty($_POST['password'])) {
+            $password = $_POST['password'];
+            $user_id = get_current_user_id();
+
+            if (isset($_POST['displayname']) && !empty($_POST['displayname'])) {
+                $data = $_POST['displayname'];
+                $len = mb_strlen($data, 'utf-8');
+                if ($len > 2 && $len < 200) {
+                    wp_update_user(array('ID' => $user_id, 'display_name' => $data));
+                    wp_update_user(array('ID' => $user_id, 'display_name' => $data));
+                    $success[] = ' نام نمایشی بروزرسانی شد ';
+                } else {
+                    $errors[] = 'نام نمایشی شما باید بیشتر از 4 کاراکتر و کمتر از 100 کاراکتر باشد';
+                }
+            }
+
+            if (checkPasswordStrength($password)) {
+                wp_set_password($password, $user_id);
+                wp_set_current_user($user_id);
+                wp_set_auth_cookie($user_id);
+                header("Refresh:0");
+            }
+        }
+    }
 }

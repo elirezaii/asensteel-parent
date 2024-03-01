@@ -27,7 +27,7 @@ if (!function_exists('ahanup_register_nav_menu')) {
 
     function ahanup_register_nav_menu() {
         register_nav_menus(array(
-            'side_menu' => __('Menu SideBar', 'text_domain'),
+            'mobile_menu' => __('Menu Mobile', 'text_domain'),
         ));
     }
     add_action('after_setup_theme', 'ahanup_register_nav_menu', 0);

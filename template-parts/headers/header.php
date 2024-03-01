@@ -172,7 +172,7 @@ $get_count_product_cart = OrderManager::GetCountProductCart();
 ?>
 <header class="container 2xl m-auto hidden ml:flex header-responsive-shadow sticky top-0 z-[999] bg-white">
     <div class="flex items-center py-5 gap-4 w-full">
-        <i class="icon-menu text-[14px] text-[#233564] cursor-pointer"></i>
+        <i class="icon-menu icon-menu-mobile text-[14px] text-[#233564] cursor-pointer"></i>
         <a href="<?= home_url() . "/cart" ?>" class="cursor-pointer relative">
             <svg width="19" height="21">
                 <use xlink:href="#cart-ic"></use>
