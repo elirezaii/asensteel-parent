@@ -67,13 +67,15 @@ $active_address = (object)json_decode(get_post_meta($post->ID, 'active_address',
                 <th class="">آیتم</th>
                 <th class="">مبلغ</th>
                 <th class="">تعداد </th>
+                <th class="">واحد</th>
+                <th class="">کیلو هر واحد </th>
                 <th class="">مجموع</th>
             </tr>
         </thead>
         <tbody>
             <?php foreach ($order_items as $item) {
                 $id = $item->ID;
-                $total = $item->price * $item->count;
+                $total = $item->price * $item->count * $item->kg;
             ?>
                 <tr>
                     <td>
@@ -93,6 +95,12 @@ $active_address = (object)json_decode(get_post_meta($post->ID, 'active_address',
                     </td>
                     <td>
                         <?= @number_format($item->count) .  @$item->unit_sale ?>
+                    </td>
+                    <td>
+                        <?= @esc_attr($item->name_unit) ?>
+                    </td>
+                    <td>
+                        <?= @esc_attr(number_format($item->kg)) ?>
                     </td>
                     <td>
                         <?= @number_format($total) . " " . 'تومان' ?>

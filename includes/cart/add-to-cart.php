@@ -6,7 +6,8 @@ add_action("wp_ajax_nopriv_{$action_add_to_cart}", 'add_to_cart_product');
 function add_to_cart_product() {
     $productID = $_POST['post_id'];
     $count = $_POST['count'] ?? 1;
-    $place = $_POST['place'] ?? '';
+    $place = $_POST['place'] ?? 'fix';
+    $term_id = $_POST['term_id'] ?? '';
 
     $message = '';
     $success = true;
@@ -23,17 +24,20 @@ function add_to_cart_product() {
         if (is_array($list_product)) {
             if (array_key_exists($productID, $list_product) && $count >= 1) {
                 if ($place == 'fix') {
-                    $list_product[$productID] = $count;
+                    $list_product[$productID]['count'] = $count;
                 } else {
-                    $list_product[$productID] = $list_product[$productID] + $count;
+                    $list_product[$productID]['count'] = $list_product[$productID]['count'] + $count;
                 }
                 $message = 'محصول مورد نظر با موفقیت آپدیت شد';
             } elseif ($count >= 1) {
-                $list_product[$productID] = $count;
+                $list_product[$productID]['count'] = $count;
                 $message = 'محصول مورد نظر با موفقیت به سبد خرید اضافه شد';
             } elseif ($count == 0 && isset($list_product[$productID])) {
                 unset($list_product[$productID]);
                 $message = 'محصول مورد نظر با موفقیت حذف شد';
+            }
+            if (isset($list_product[$productID]) && !empty($list_product[$productID]) && $term_id) {
+                $list_product[$productID]['term_id'] = $term_id;
             }
 
             setcookie(LIST_PRODUCT_CART, json_encode($list_product), time() + 86400, '/');
@@ -148,6 +152,14 @@ class OrderManager {
                 $product_unit_sale = get_first_taxonomy_term($value->ID, 'product_unit_sale');
                 $product_category = get_first_taxonomy_term($value->ID, 'product_category');
                 $get_price_change_info = get_price_change_info($value->ID);
+                $get_info_product_item = OrderManager::GetInfoProductCartItem($value->ID);
+                if (isset($get_info_product_item['term_id']) && !empty($get_info_product_item['term_id'])) {
+                    $term_unit = get_term($get_info_product_item['term_id']);
+                    $list_unit_product = get_field("list_unit_product", $value->ID);
+                    $found_key = array_search($get_info_product_item['term_id'], array_column($list_unit_product, 'unit'));
+                    $kg = $list_unit_product[$found_key]['kg'];
+                }
+
                 $results_final[$value->ID] = [
                     'ID' => $value->ID,
                     'post_title' => @$value->post_title,
@@ -155,6 +167,8 @@ class OrderManager {
                     'latest_date' => @$get_price_change_info->latest_date,
                     'price' => @$get_price_change_info->latest_price,
                     'count' => self::GetCountProductCartItem($value->ID),
+                    'name_unit' => $term_unit->name,
+                    'kg' => $kg,
                     'category' => [
                         'name' => $product_category->name,
                         'term_id' => $product_category->term_id
@@ -166,7 +180,7 @@ class OrderManager {
                         'name' => $product_cat->name,
                     ];
                 }
-                $item_total = self::GetCountProductCartItem($value->ID) * floor($get_price_change_info->latest_price);
+                $item_total = self::GetCountProductCartItem($value->ID) * floor($get_price_change_info->latest_price) * $kg;
                 self::$total_cart += $item_total;
             }
             self::$list_cat = $list_cat;
@@ -245,6 +259,14 @@ class OrderManager {
     }
 
     public static function GetCountProductCartItem($id) {
+        $list_product = isset($_COOKIE[LIST_PRODUCT_CART]) && !empty($_COOKIE[LIST_PRODUCT_CART]) ? json_decode(stripslashes($_COOKIE[LIST_PRODUCT_CART]), true) : [];
+        if (is_array($list_product) && !empty($list_product)) {
+            $count = $list_product[$id]['count'];
+        }
+        return $count;
+    }
+
+    public static function GetInfoProductCartItem($id) {
         $list_product = isset($_COOKIE[LIST_PRODUCT_CART]) && !empty($_COOKIE[LIST_PRODUCT_CART]) ? json_decode(stripslashes($_COOKIE[LIST_PRODUCT_CART]), true) : [];
         if (is_array($list_product) && !empty($list_product)) {
             $count = $list_product[$id];

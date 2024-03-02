@@ -4,15 +4,23 @@ if (empty($title_custom)) {
     $title_custom = get_the_title();
 }
 $get_count_product_item = OrderManager::GetCountProductCartItem(get_the_ID());
+$get_info_product_item = OrderManager::GetInfoProductCartItem(get_the_ID());
+if (isset($get_info_product_item['term_id']) && !empty($get_info_product_item['term_id'])) {
+    $term_unit = get_term($get_info_product_item['term_id']);
+    $list_unit_product = get_field("list_unit_product");
+    $found_key = array_search($get_info_product_item['term_id'], array_column($list_unit_product, 'unit'));
+    $kg = $list_unit_product[$found_key]['kg'];
+}
+
 $get_price_change_info = get_price_change_info(get_the_ID());
 ?>
-<li class="item-cart flex items-center rounded-2xl border border-[#e7f2f2] p-8 drop-shadow-cart a-sxl:flex-wrap tab:py-4 item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>">
+<li class="item-cart flex items-center rounded-2xl border border-[#e7f2f2] p-8 drop-shadow-cart a-sxl:flex-wrap tab:py-4 item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>" data-kg="<?= @esc_attr($kg) ?>" data-price="<?= @esc_attr($get_price_change_info->latest_price) ?>">
     <img src="<?= THEME_URL ?>/assets/img/pic-cart.jpg" alt="" class="w-20 h-20 object-contain ml-14 tab:m-auto tab:mb-3">
     <div class="tab:w-full">
         <a href="<?= the_permalink() ?>" class="text-[21px] text-[#233564] font-black flex mb-5 tab:text-[18px] tab:mb-3">
             <?php the_title() ?>
         </a>
-        <ul class="flex items-stretch gap-14 tab:flex-col tab:gap-2">
+        <ul class="flex items-stretch gap-9 tab:flex-col tab:gap-2">
             <li class="flex flex-col justify-between gap-1 tab:flex-row">
                 <span class="text-[12px] text-[#a9bfbf] font-bold">آخرین نوسان قیمت</span>
                 <div class="flex items-center justify-center gap-3">
@@ -22,7 +30,7 @@ $get_price_change_info = get_price_change_info(get_the_ID());
                         <span class="text-[10px]">%</span>
                     </div>
                     <div class="flex items-center gap-1 price_difference color">
-                        <span class="text-[17px]"><?= @$get_price_change_info->price_change ?></span>
+                        <span class="text-[17px]"><?= @$get_price_change_info->price_difference ?></span>
                         <span class="text-[11px]">تـــومـان</span>
                     </div>
                 </div>
@@ -31,7 +39,7 @@ $get_price_change_info = get_price_change_info(get_the_ID());
                 <span class="text-[12px] text-[#a9bfbf] font-bold">آخرین بروزرسانی قیمت</span>
                 <div class="text-[14px] text-[#457272] font-bold flex items-center gap-4">
                     <span><?= $get_price_change_info->latest_date ? @get_persian_post_date('H:i', $get_price_change_info->latest_date) : "" ?></span>
-                    <span><?= $get_price_change_info->latest_date ? @get_persian_post_date('Y .m .d', $get_price_change_info->latest_date) : "" ?></span>
+                    <span><?= $get_price_change_info->latest_date ? @get_persian_post_date('d . m . Y', $get_price_change_info->latest_date) : "" ?></span>
                 </div>
             </li>
             <li class="flex flex-col justify-between gap-1 tab:flex-row">
@@ -41,12 +49,31 @@ $get_price_change_info = get_price_change_info(get_the_ID());
                     <span class="text-[12px] text-[#457272] font-bold">تومان</span>
                 </div>
             </li>
+            <?php if (isset($kg) && !empty($kg) && isset($term_unit->name) && !empty($term_unit->name)) { ?>
+                <li class="flex flex-col justify-between gap-1 tab:flex-row">
+                    <span class="text-[12px] text-[#a9bfbf] font-bold">وزن تقریبی هر <?= @esc_attr($term_unit->name) ?></span>
+                    <div class="text-[18px] text-[#457272]  font-bold flex items-center gap-1">
+                        <span>
+                            <?= @esc_attr(number_format($kg)) ?>
+                        </span>
+                        <span class="text-[11px] text-[#457272] font-bold">کیلوگرم</span>
+                    </div>
+                </li>
+            <?php } ?>
         </ul>
     </div>
     <div class="mr-auto mt-auto a-sxl:m-auto a-sxl:mt-5 tab:w-full">
+        <div class="flex items-center mb-1 gap-3">
+            <span class="text-[13px] text-[#a9bfbf] font-bold"> واحد : </span>
+            <div class="text-[13px] text-[#457272] font-bold flex items-center gap-4">
+                <span>
+                    <?= @esc_attr($term_unit->name) ?>
+                </span>
+            </div>
+        </div>
         <div class="flex items-stretch gap-1 BoxQuantity">
             <span class="increase drop-shadow-cart border border-[#e7f2f2] rounded-[9px] min-w-[40px] h-10 flex items-center justify-center cursor-pointer text-[#8bb9b9] transition-3s hover:bg-[#f6fafb] hover:text-[#233564]"><i class="icon-positive text-[9px]"></i></span>
-            <input type="text" class="drop-shadow-cart text-[20px] text-[#233564] font-bold border border-[#e7f2f2] rounded-[9px] text-center max-w-[110px] focus:outline-none tab:grow tab:max-w-[unset] tab:w-full" value="<?= @$get_count_product_item ?>" min="0" step="<?= $step ?? '1' ?>">
+            <input type="number" class="change-count-product drop-shadow-cart text-[20px] text-[#233564] font-bold border border-[#e7f2f2] rounded-[9px] text-center max-w-[110px] focus:outline-none tab:grow tab:max-w-[unset] tab:w-full" value="<?= @$get_count_product_item ?>" min="1" step="<?= $step ?? '1' ?>">
             <span class="decrease drop-shadow-cart border border-[#e7f2f2] rounded-[9px] min-w-[40px] h-10 flex items-center justify-center cursor-pointer text-[#8bb9b9] transition-3s hover:bg-[#f6fafb] hover:text-[#233564]"><i class="icon-negative text-[2px]"></i></span>
             <span class="delete drop-shadow-cart border border-[#e7f2f2] rounded-[9px] min-w-[40px] h-10 flex items-center justify-center cursor-pointer transition-3s hover:bg-[#f6fafb] mr-2"><i class="icon-delete text-[16px] text-[#e20c0c]"></i></span>
         </div>

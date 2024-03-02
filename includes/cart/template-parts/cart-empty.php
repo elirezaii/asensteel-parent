@@ -24,11 +24,21 @@ $link_cart_empty = get_field("link_cart_empty", "option");
             و یــا از طریق فرم زیر درخواســت دهید تـــــا مشـــاوریــــن مــا
             بــا شمــــا تماس بـــــــگیرند .
         </p>
-        <form action="">
-            <input type="text" class="text-[12px] text-[#9bc0b2] font-bold border border-[#cdebdf] rounded-[9px] px-5 py-4 w-full mb-2 focus:outline-none" placeholder="نام و نام خانوادگی">
-            <input type="text" class="text-[12px] text-[#9bc0b2] font-bold border border-[#cdebdf] rounded-[9px] px-5 py-4 w-full mb-2 focus:outline-none" placeholder="شماره همراه">
-            <button class="text-[17px] text-[#ffffff] font-bold bg-[#09c27b] rounded-[9px] px-7 py-3 mt-5 drop-shadow-button-cart">ثبت
+        <form action="" class="quick-send-request relative">
+            <div class="relative">
+                <input name="displayname" type="text" class="text-[12px] text-[#9bc0b2] font-bold border border-[#cdebdf] rounded-[9px] px-5 py-4 w-full mb-2 focus:outline-none" placeholder="نام و نام خانوادگی">
+                <span class="error text-[11px] text-red-500 absolute top-0 right-5 -translate-y-1/2 bg-white px-1 py-[2px] rounded-md hidden"></span>
+            </div>
+            <div class="relative">
+                <input name="mobile" type="text" class="text-[12px] text-[#9bc0b2] font-bold border border-[#cdebdf] rounded-[9px] px-5 py-4 w-full mb-2 focus:outline-none" placeholder="شماره همراه">
+                <span class="error text-[11px] text-red-500 absolute top-0 right-5 -translate-y-1/2 bg-white px-1 py-[2px] rounded-md hidden"></span>
+            </div>
+            <button type="submit" class="text-[17px] text-[#ffffff] font-bold bg-[#09c27b] rounded-[9px] px-7 py-3 mt-5 drop-shadow-button-cart">ثبت
                 سفارش</button>
+            <div class="flex items-center gap-3 send-request-success absolute -bottom-3 translate-y-full hidden rounded-xl px-2 py-2 bg-white">
+                <i class="icon-tik text-[9px] text-[#1cc484] min-w-[28px] min-h-[28px] rounded-[14px] bg-[#e6f5ef] flex items-center justify-center"></i>
+                <span class="text-[13px] text-[#47af88] font-bold">با موفقیت ثبت شد</span>
+            </div>
         </form>
     </div>
 </div>

@@ -177,7 +177,7 @@ $get_count_product_cart = OrderManager::GetCountProductCart();
             <svg width="19" height="21">
                 <use xlink:href="#cart-ic"></use>
             </svg>
-            <span class="counter-cart text-[13px] text-white rounded-[6px] h-4 min-w-[16px] bg-[#f31362] inline-flex items-center justify-center absolute -top-1 left-2 -translate-x-full leading-[1] pt-[2px] ">
+            <span class="count-items-cart counter-cart text-[13px] text-white rounded-[6px] h-4 min-w-[16px] bg-[#f31362] inline-flex items-center justify-center absolute -top-1 left-2 -translate-x-full leading-[1] pt-[2px] ">
                 <?= @esc_attr($get_count_product_cart) ?>
             </span>
         </a>

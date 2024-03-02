@@ -192,8 +192,7 @@ $verification_pass = "verification_pass";
 $send_code_again = "send_code_again";
 $record_mobile_login = "record_mobile_login";
 
-function record_mobile_login_action() {
-    $mobile = sanitize_text_field($_POST['data']['mobile']);
+function record_mobile_login($mobile) {
     if (!isset($mobile) && empty($mobile)) {
         $result =  [
             "success" => false,
@@ -208,11 +207,18 @@ function record_mobile_login_action() {
         } else {
             $_SESSION[MOBILE_SEND_CODE] = $mobile;
             $result =  [
-                "success" => false,
+                "success" => true,
                 "msg" => "شماره همراه ثبت شد",
             ];
         }
     }
+
+    return $result;
+}
+
+function record_mobile_login_action() {
+    $mobile = sanitize_text_field($_POST['data']['mobile']);
+    $result = record_mobile_login($mobile);
 
     wp_send_json($result, 200);
 }
@@ -224,10 +230,14 @@ function send_code_mobile_action() {
         "success" => true,
         "msg" => "کد تایید با موفقیت ارسال شد",
     ];
-    $mobile = $_SESSION[MOBILE_SEND_CODE];
-    if (!empty($mobile)) {
-        $result = send_code_mobile($mobile);
+    $result = record_mobile_login($_POST['data']['mobile']);
+    if ($result['success']) {
+        $mobile = $_SESSION[MOBILE_SEND_CODE];
+        if (!empty($mobile)) {
+            $result = send_code_mobile($mobile);
+        }
     }
+
 
     wp_send_json($result, 200);
 }

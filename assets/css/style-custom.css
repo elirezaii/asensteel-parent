@@ -2155,7 +2155,7 @@ s .list-access-single-blog .item:first-child {
   background-color: #010717;
 }
 
-#mask-menu {
+#mask-special {
   position: fixed;
   z-index: 999;
   top: 0;
@@ -2216,11 +2216,6 @@ s .list-access-single-blog .item:first-child {
   background-color: #ffffff;
   padding: 33px 28px;
   min-width: unset;
-}
-.box-poupup.box-add-to-cart {
-  padding: 38px 30px;
-  border-radius: 20px;
-  min-width: 427px;
 }
 
 .drop-shadow-send-request-input {
@@ -2567,7 +2562,7 @@ input:checked + .item-special-fillter::before {
   content: "\e91d";
 }
 
-.mobile-menu {
+.box-poupup-special {
   top: 70px;
   left: 15px;
   right: 15px;
@@ -2583,8 +2578,8 @@ input:checked + .item-special-fillter::before {
   overflow-y: auto;
   display: none;
 }
-.mobile-menu.active {
-  display: block;
+.box-poupup-special.active {
+  display: flex;
 }
 
 .mobile-menu .main-mobile > ul > li::after {
@@ -2747,6 +2742,18 @@ input:checked + .item-special-fillter::before {
 
 .shadow-add-to-cart-poupup {
   filter: drop-shadow(0px 7px 5px rgba(22, 154, 102, 0.23));
+}
+
+.box-add-to-cart {
+  padding: 38px 30px;
+  border-radius: 20px;
+  min-width: 427px;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+  max-height: 95vh;
+  bottom: unset;
+  left: unset;
 }
 
 @media (max-width: 1499.98px) {
@@ -2961,31 +2968,33 @@ input:checked + .item-special-fillter::before {
     padding: 5px 15px 15px;
   }
   .box-poupup.social {
-    border-radius: 22px;
-    background-color: #ffffff;
-    padding: 15px;
-    min-width: unset;
-    max-height: unset;
-    top: 50%;
-    transform: translateY(-50%);
-    height: -moz-max-content;
-    height: max-content;
+    top: 70px;
     left: 15px;
     right: 15px;
-    width: auto;
-  }
-  .box-poupup.social .list-social-pop-share {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .box-poupup.social .list-social-pop-share a:last-child {
-    grid-column: span 2/span 2;
-  }
-  .box-poupup.social .list-social-pop-share a {
-    width: 100%;
+    bottom: 87px;
+    position: fixed;
+    border-radius: 10px;
+    background-color: #ffffff;
+    z-index: 999;
+    transition: all 0.5s;
+    box-sizing: border-box;
+    overflow: hidden;
+    overflow-y: hidden;
+    overflow-y: hidden;
+    overflow-y: auto;
+    display: none;
   }
   .comments-wrap .comment > .children {
     margin-right: 40px;
+  }
+  .box-add-to-cart {
+    padding: 23px 15px;
+    top: 70px;
+    left: 15px;
+    right: 15px;
+    bottom: 87px;
+    transform: unset;
+    min-width: unset;
   }
 }
 @media (max-width: 576.98px) {
