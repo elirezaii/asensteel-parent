@@ -3,45 +3,68 @@ $get_address_User = get_user_meta(get_current_user_id(), 'list_address', true);
 $address_user = json_decode($get_address_User, JSON_UNESCAPED_UNICODE);
 $active_address = get_user_meta(get_current_user_id(), 'active_address', true);
 ?>
-<div class="bg-white rounded-xl mb-10 overflow-hidden shadow-[0px_2px_0px_0px_#DDE4ED7F] sm:pb-5">
-    <div class="flex items-center justify-between px-12 border-b border-[#e9edf3] flex-wrap md:flex-col md:gap-3 py-10 sm:px-6 sm:py-5">
-        <div class="flex items-center gap-7 md:flex-col md:gap-3 md:w-full">
-            <span class="text-[16px] text-[#6b798d] font-bold">آدرس های من</span>
-        </div>
-        <a href="<?= home_url() . "/my-account/address/00" ?>" class="flex items-center gap-4">
-            <span class="text-[13px] text-[#9199a4] font-bold">افزودن آدرس</span>
-            <i class="icon-plus text-[12px] text-[#04aa5e] p-4 border border-[#e5e8f0] rounded-lg shadow-[0px_0px_1px_0px_#b6c1d640]">
-            </i>
+<div class="drop-shadow-content-sidebar px-11 py-12 mb-9 tab:px-4 tab:py-7">
+    <div class="flex items-center justify-between pb-8 mb-12 border-b border-[#d5e6e6] a-md:mb-4 a-md:pb-4">
+        <span class='text-[17px] text-[#6d8c8c] font-bold a-md:text-[15px]'>آدرس های من</span>
+        <a href="" class='text-[14px] text-[#233564] font-bold flex items-center gap-6 a-md:gap-3 a-md:text-[14px]'>
+            افزودن آدرس
+            <i class="icon-positive w-10 h-10 border border-[#e7f2f2] rounded-[9px] flex items-center justify-center text-[#233564] text-[9px]"></i>
         </a>
     </div>
-    <div class="p-12 flex flex-col gap-5 sm:p-6 list">
-        <?php if ($address_user) { ?>
-            <?php foreach ($address_user as $key => $item) { ?>
-                <div class="flex overflow-hidden rounded-[15px] border border-[#e5e8f0] md:flex-col item-address-panel item-address-panel-css <?= !empty($active_address) && $active_address == $key ? 'active' : '' ?>" data-key="<?= @$key ?>">
-                    <div class="grow p-9 flex flex-col md:gap-4">
-                        <span class='text-[14px] text-[#123c7e] font-bold'><?= @esc_attr($item['address']) ?></span>
-                        <div class="flex items-center justify-between mt-auto">
-                            <div class="flex items-center gap-8 ">
-                                <div class="flex flex-col items-start gap-2">
-                                    <span class='text-[12px] text-[#8e9cb1] font-bold'>گیرنده بار</span>
-                                    <span class='text-[14px] text-[#47566b] font-bold'><?= @esc_attr($item['receiver']) ?></span>
-                                </div>
-                                <div class="flex flex-col items-start gap-2">
-                                    <span class='text-[12px] text-[#8e9cb1] font-bold'>شماره تماس</span>
-                                    <span class='text-[14px] text-[#47566b] font-bold'><?= @esc_attr($item['mobile']) ?></span>
-                                </div>
-                            </div>
-                            <div class="flex items-center">
-                                <a href="<?= home_url() . "/my-account/address/" . $key ?>" class='text-[16px] text-[#bcc5d3] font-bold px-5 py-2 cursor-pointer flex items-center justify-center'><i class="icon-edit"></i></a>
-                                <span class='delete text-[16px] text-[#bcc5d3] font-bold px-5 py-2 cursor-pointer border-r border-[#e8ecf1] flex items-center justify-center'><i class="icon-delete1"></i></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div data-pic="<?= THEME_URL ?>/assets/img/location-pin.png" data-lat="<?= @esc_attr($item['lat']) ?>" data-lng="<?= @esc_attr($item['lng']) ?>" class="map_location w-[375px] h-[180px] lg:w-[240px] md:w-full"></div>
+    <ul class="list-adress-panel flex flex-col gap-2">
+        <li class="flex items-center justify-between rounded-[16px] border border-[#e7f2f2] pr-12 pl-2 py-3 bg-white a-lg:flex-col-reverse a-lg:px-4 a-lg:items-start">
+            <div>
+                <span class='text-[18px] text-[#233564] font-bold line-clamp-1 mb-3 a-md:text-[14px]'>تهران
+                    , میدان ولی
+                    عصر , خیابان
+                    شقایق
+                    , پلاک 17
+                    , واحد 8</span>
+                <ul class='flex items-center gap-7 text-[13px] text-[#7b9494] font-bold mb-6'>
+                    <li>وحید دانافرد</li>
+                    <li class='text-[14px] a-md:text-[13px]'>8198872654</li>
+                    <li class='text-[14px] a-md:text-[13px]'>09120242464</li>
+                </ul>
+                <div class="flex items-center gap-8">
+                    <a href="" class='text-[13px] text-[#233564] font-bold flex items-center gap-2'>
+                        <i class="icon-close-box text-[17px]"></i>
+                        حذف
+                    </a>
+                    <a href="" class='text-[13px] text-[#233564] font-bold flex items-center gap-2'>
+                        <i class="icon-edit text-[17px]"></i>
+                        ویرایش
+                    </a>
                 </div>
-            <?php } ?>
-        <?php } else { ?>
-            <?php print_msg('هیچ ادرسی ثبت نشده است', 'success'); ?>
-        <?php } ?>
-    </div>
+            </div>
+            <div data-lat="32.675787573106476" data-lng="51.735692024230964" class="map_location w-[375px] h-[174px] lg:w-[240px] md:w-full rounded-[10px] bg-[#233564] a-lg:w-full a-lg:mb-5">
+            </div>
+        </li>
+        <li class="flex items-center justify-between rounded-[16px] border border-[#e7f2f2] pr-12 pl-2 py-3 bg-white a-lg:flex-col-reverse a-lg:px-4 a-lg:items-start">
+            <div>
+                <span class='text-[18px] text-[#233564] font-bold line-clamp-1 mb-3 a-md:text-[14px]'>تهران
+                    , میدان ولی
+                    عصر , خیابان
+                    شقایق
+                    , پلاک 17
+                    , واحد 8</span>
+                <ul class='flex items-center gap-7 text-[13px] text-[#7b9494] font-bold mb-6'>
+                    <li>وحید دانافرد</li>
+                    <li class='text-[14px] a-md:text-[13px]'>8198872654</li>
+                    <li class='text-[14px] a-md:text-[13px]'>09120242464</li>
+                </ul>
+                <div class="flex items-center gap-8">
+                    <a href="" class='text-[13px] text-[#233564] font-bold flex items-center gap-2'>
+                        <i class="icon-close-box text-[17px]"></i>
+                        حذف
+                    </a>
+                    <a href="" class='text-[13px] text-[#233564] font-bold flex items-center gap-2'>
+                        <i class="icon-edit text-[17px]"></i>
+                        ویرایش
+                    </a>
+                </div>
+            </div>
+            <div data-lat="32.675787573106476" data-lng="51.735692024230964" class="map_location w-[375px] h-[174px] lg:w-[240px] md:w-full rounded-[10px] bg-[#233564] a-lg:w-full a-lg:mb-5">
+            </div>
+        </li>
+    </ul>
 </div>

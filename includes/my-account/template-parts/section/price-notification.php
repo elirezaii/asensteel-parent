@@ -19,79 +19,289 @@ $args_list_save = array(
 $the_query = new WP_Query($args_list_save);
 ?>
 
-<div class="bg-white rounded-xl mb-10 shadow-[0px_2px_0px_0px_#DDE4ED7F]">
-    <div class="flex items-center justify-between px-12 border-b-4 border-[#f7f8fa] md:p-6">
-        <div class="flex items-center gap-7 md:flex-col md:pt-4 md:gap-2 md:items-start w-full">
-            <span class='text-[16px] text-[#6b798d] font-bold whitespace-nowrap py-10 md:py-2'>ویجت اعلان کاهش قیمت</span>
-            <!-- <ul class="listActive flex items-center overflow-auto w-full">
-                <li class='text-[13px] text-[#6b798d] font-bold px-3 py-10 whitespace-nowrap cursor-pointer md:py-2 first:pr-0'>
-                    همه دسته بندی
-                    ها</li>
-            </ul> -->
+<div class="drop-shadow-content-sidebar px-11 py-12 mb-9 tab:px-4 tab:py-7">
+    <div class="flex items-center gap-9 mb-11 a-md:flex-col a-md:gap-3 tab:mb-3">
+        <span class='text-[17px] text-[#6d8c8c] font-bold a-md:text-[14px]'>ویجت اعلان کاهش قیمت</span>
+        <div class="select-vip panel-select">
+            <div class="select-onclick hidden flex items-center justify-between text-[13px] px-5 py-5 border rounded-lg">
+                <span class="text text-[13px] text-[#6c8c8c] font-bold">همه</span>
+                <i class="icon-arrow-btn text-[7px] text-[#233564]"></i>
+            </div>
+            <ul class="tab-title-select panel-order flex items-center">
+                <li class="item text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer active">
+                    میلگرد
+                </li>
+                <li class="item text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer">تیرآهن
+                </li>
+                <li class="item text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer">نبشی و
+                    ورق
+                </li>
+            </ul>
         </div>
     </div>
-    <div class="flex items-stretch px-12 border-b-4 border-[#f7f8fa] relative md:px-6">
-        <span class='flex items-center text-[15px] text-[#47566b] font-bold  pl-11 border-l border-[#e9edf3] md:hidden'>افزودن
-            محصول
-            جدید</span>
-        <div class="relative grow pr-11 md:pr-4 box-input-search-price-notification">
-            <input class='w-full text-[13px] text-[#8e9cb1] font-bold py-6 focus:outline-none' type="text" placeholder="عنوان محصول را وارد نمایید ...">
-            <i class="search-loading" style="display: none;"></i>
-            <div class="box-list-product-price-notification w-full absolute bottom-0 right-[0] bg-[#fff] translate-y-full border border-[#eee] z-30"></div>
+    <div class="drop-shadow-box-search-panel relative z-10 rounded-[15px] border border-[#e7f2f2] bg-white py-4 pl-4 flex items-center justify-between mb-10 a-md:mb-4 tab:py-2">
+        <input type="text" class='text-[13px] text-[#233564] font-bold bg-transparent focus:outline-none px-4 py-[10px] grow tab:text-[12px]' placeholder="نام محصول مورد نظرتان را جهت افزودن به لیست وارد و سپس بر روی دکمه افزودن کلیک نمایید ...">
+        <a href="" class="AddPriceDropWidgetDashbord text-[13px] text-[#ffffff] font-bold rounded-[9px] border border-[#13b16c] bg-[#0cc574] flex items-center gap-4 px-[10px] py-[10px] mr-4 ta">
+            افزودن
+            <i class="icon-positive text-[9px]"></i>
+        </a>
+        <div class="box-list-product-price-notification  w-full absolute -bottom-3 right-[0] bg-[#fff] translate-y-full z-30 rounded-[15px] border border-[#e7f2f2] px-7 py-9 active tab:py-4 tab:px-4">
+            <ul class="list-product-price-notification overflow-y-scroll max-h-[170px] grid grid-cols-2 gap-x-3 gap-y-4 lx:grid-cols-1 tab:overflow-auto">
+                <li class='relative text-[14px] text-[#233564] font-bold bg-[#eaf3f3] rounded-[23px] flex items-center gap-7 py-[9px] pr-5 pl-2 tab:gap-2 tab:text-[13px]'>
+                    <a class="absolute top-0 bottom-0 left-0 right-0 w-full h-full" href="http://localhost/ahanlist/my-account/price-notification/?add=14085"></a>
+                    <span class="hover:text-[#e82537] transition-s whitespace-nowrap">تیرآهن 22
+                        فایکو</span>
+                    <ul class="flex items-center gap-2 tab:gap-1">
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1 whitespace-nowrap">
+                            14</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1 whitespace-nowrap">
+                            22</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1 whitespace-nowrap">
+                            305</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1 whitespace-nowrap">
+                            بنگاه تهران
+                        </li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">شاخه</li>
+                    </ul>
+                    <i class="icon-positive min-w-[28px] h-7 bg-[#0cc574] flex items-center justify-center rounded-[14px] border border-[#13b16c] text-[11px] text-white mr-auto"></i>
+                </li>
+                <li class='text-[14px] text-[#233564] font-bold bg-[#eaf3f3] rounded-[23px] flex items-center gap-7 py-[9px] pr-5 pl-2 tab:gap-2 tab:text-[13px]'>
+                    <a class="absolute top-0 bottom-0 left-0 right-0 w-full h-full" href="http://localhost/ahanlist/my-account/price-notification/?add=14085"></a>
+                    <span class="hover:text-[#e82537] transition-s">تیرآهن 22 فایکو</span>
+                    <ul class="flex items-center gap-2 tab:gap-1">
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">14</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">22</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">305</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">بنگاه تهران
+                        </li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">شاخه</li>
+                    </ul>
+                    <i class="icon-positive w-7 h-7 bg-[#0cc574] flex items-center justify-center rounded-[14px] border border-[#13b16c] text-[11px] text-white mr-auto"></i>
+                </li>
+                <li class='text-[14px] text-[#233564] font-bold bg-[#eaf3f3] rounded-[23px] flex items-center gap-7 py-[9px] pr-5 pl-2 tab:gap-2 tab:text-[13px]'>
+                    <a class="absolute top-0 bottom-0 left-0 right-0 w-full h-full" href="http://localhost/ahanlist/my-account/price-notification/?add=14085"></a>
+                    <span class="hover:text-[#e82537] transition-s">تیرآهن 22 فایکو</span>
+                    <ul class="flex items-center gap-2 tab:gap-1">
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">14</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">22</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">305</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">بنگاه تهران
+                        </li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">شاخه</li>
+                    </ul>
+                    <i class="icon-positive w-7 h-7 bg-[#0cc574] flex items-center justify-center rounded-[14px] border border-[#13b16c] text-[11px] text-white mr-auto"></i>
+                </li>
+                <li class='text-[14px] text-[#233564] font-bold bg-[#eaf3f3] rounded-[23px] flex items-center gap-7 py-[9px] pr-5 pl-2 tab:gap-2 tab:text-[13px]'>
+                    <a class="absolute top-0 bottom-0 left-0 right-0 w-full h-full" href="http://localhost/ahanlist/my-account/price-notification/?add=14085"></a>
+                    <span class="hover:text-[#e82537] transition-s">تیرآهن 22 فایکو</span>
+                    <ul class="flex items-center gap-2 tab:gap-1">
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">14</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">22</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">305</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">بنگاه تهران
+                        </li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">شاخه</li>
+                    </ul>
+                    <i class="icon-positive w-7 h-7 bg-[#0cc574] flex items-center justify-center rounded-[14px] border border-[#13b16c] text-[11px] text-white mr-auto"></i>
+                </li>
+                <li class='text-[14px] text-[#233564] font-bold bg-[#eaf3f3] rounded-[23px] flex items-center gap-7 py-[9px] pr-5 pl-2 tab:gap-2 tab:text-[13px]'>
+                    <a class="absolute top-0 bottom-0 left-0 right-0 w-full h-full" href="http://localhost/ahanlist/my-account/price-notification/?add=14085"></a>
+                    <span class="hover:text-[#e82537] transition-s">تیرآهن 22 فایکو</span>
+                    <ul class="flex items-center gap-2 tab:gap-1">
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">14</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">22</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">305</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">بنگاه تهران
+                        </li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">شاخه</li>
+                    </ul>
+                    <i class="icon-positive w-7 h-7 bg-[#0cc574] flex items-center justify-center rounded-[14px] border border-[#13b16c] text-[11px] text-white mr-auto"></i>
+                </li>
+                <li class='text-[14px] text-[#233564] font-bold bg-[#eaf3f3] rounded-[23px] flex items-center gap-7 py-[9px] pr-5 pl-2 tab:gap-2 tab:text-[13px]'>
+                    <a class="absolute top-0 bottom-0 left-0 right-0 w-full h-full" href="http://localhost/ahanlist/my-account/price-notification/?add=14085"></a>
+                    <span class="hover:text-[#e82537] transition-s">تیرآهن 22 فایکو</span>
+                    <ul class="flex items-center gap-2 tab:gap-1">
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">14</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">22</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">305</li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">بنگاه تهران
+                        </li>
+                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1">شاخه</li>
+                    </ul>
+                    <i class="icon-positive w-7 h-7 bg-[#0cc574] flex items-center justify-center rounded-[14px] border border-[#13b16c] text-[11px] text-white mr-auto"></i>
+                </li>
+
+            </ul>
         </div>
-        <span class="pr-10 border-r border-[#e9edf3] flex items-center"><i class="icon-plus text-[#04aa5e] text-[20px]"></i></span>
     </div>
-    <?php if ($the_query->have_posts()) { ?>
-        <table class="display nowrap tabel_panel" style="width:100%">
-            <thead>
-                <tr class="border-b border-[#e9edf3]">
-                    <th class='text-[13px] text-[#8e9cb1] font-bold py-10 pl-1 pr-12 min-w-full'>محصول</th>
-                    <th class='text-[13px] text-[#8e9cb1] font-bold py-10 px-12' data-priority="1">میزان نوسان
-                    </th>
-                    <th class='text-[13px] text-[#8e9cb1] font-bold py-10 px-12'>قیمت</th>
-                    <th class='text-[13px] text-[#8e9cb1] font-bold py-10 px-12'>تاریخ نوسان</th>
-                    <th class='text-[13px] text-[#8e9cb1] font-bold py-10 px-12 w-max'></th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php while ($the_query->have_posts()) {
-                    $the_query->the_post();
-                    $get_price_change_info = get_price_change_info(get_the_ID());
-                ?>
-                    <tr class="border-b border-[#e9edf3] status-b-c red">
-                        <td class='text-[14px] text-[#1a4a95] font-bold py-5 px-12 '>
-                            <a href="<?php the_permalink() ?>" class="underline pb-1"><?php the_title() ?></a>
-                        </td>
-                        <td class='text-[13px] text-[#1a4a95] font-bold py-5 px-12 item-color <?= @$get_price_change_info->price_change ?>'>
-                            <div class="flex items-center gap-3 text">
-                                <div class="">
-                                    <i class="text-[14px] text-inherit">%</i>
-                                    <span class="text-inherit text-[30px] font-bold"><?= @$get_price_change_info->percentage_change ?></span>
-                                </div>
-                                <div class="flex items-center gap-1">
-                                    <ins class='text-[18px] font-bold text-inherit'><?= @$get_price_change_info->price_difference ?></ins>
-                                    <span class="text-[12px]">تومان</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td class='text-[13px] text-[#47566b] font-bold py-5 px-12'>
-                            <div class="flex items-center gap-1">
-                                <ins class='text-[18px] text-[#47566b] font-bold'><?= @number_format($get_price_change_info->latest_price) ?></ins>
-                                <span class='text-[12px] text-[#47566b] font-bold'>تومان</span>
-                            </div>
-                        </td>
-                        <td class='text-[13px] text-[#47566b] font-bold py-5 px-12'>
-                            <?= $get_price_change_info->latest_date ? @get_persian_post_date('Y/m/d', $get_price_change_info->latest_date) : "" ?>
-                        </td>
-                        <td class='border-r border-[#e9edf3] text-center w-max'>
-                            <a href="<?= add_query_arg('delete', get_the_ID()) ?>" class="py-5 px-12 text-[16px] text-[#bcc5d3]"><i class="icon-delete1"></i></a>
-                        </td>
-                    </tr>
-                <?php } ?>
-            </tbody>
-        </table>
-    <?php
-        wp_reset_query();
-        wp_reset_postdata();
-    } ?>
+    <div class="grid grid-cols-3 gap-7 lx:gap-3 a-lg:grid-cols-2 a-md:grid-cols-1">
+        <div class="PriceDropWidgetDashbordItem rounded-[12px] border border-[#ddecec] bg-white px-5 pt-6 pb-5 item-navasan decrease">
+            <span class='text-[14px] text-[#233564] font-bold line-clamp-1 mb-4'>میلگرد
+                آجدار
+                شاخه 12 متری فولاد هیربد
+                یزد</span>
+            <div class="flex items-center gap-7 leading-[1.2]">
+                <div class="color">
+                    <div>
+                        <ins class="text-[17px] font-bold no-underline">25</ins>
+                        <i class="text-[9px]">%</i>
+                        <i class="icon-arrow-btn-s text-[6px]"></i>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <ins class='text-[17px] font-bold no-underline'>530</ins>
+                        <span class='text-[11px] font-bold'>تومان</span>
+                    </div>
+                </div>
+                <div>
+                    <span class='text-[11px] text-[#8fafaf] font-bold'>قیمت خرید
+                        کنونی</span>
+                    <div>
+                        <span class='text-[19px] text-[#233564] font-bold'>56,300</span>
+                        <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
+                    </div>
+                </div>
+                <i class="icon-delete text-[#a0baba] text-[16px] mr-auto"></i>
+            </div>
+        </div>
+        <div class="PriceDropWidgetDashbordItem rounded-[12px] border border-[#ddecec] bg-white px-5 pt-6 pb-5 item-navasan decrease">
+            <span class='text-[14px] text-[#233564] font-bold line-clamp-1 mb-4'>میلگرد
+                آجدار
+                شاخه 12 متری فولاد هیربد
+                یزد</span>
+            <div class="flex items-center gap-7 leading-[1.2]">
+                <div class="color">
+                    <div>
+                        <ins class="text-[17px] font-bold no-underline">25</ins>
+                        <i class="text-[9px]">%</i>
+                        <i class="icon-arrow-btn-s text-[6px]"></i>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <ins class='text-[17px] font-bold no-underline'>530</ins>
+                        <span class='text-[11px] font-bold'>تومان</span>
+                    </div>
+                </div>
+                <div>
+                    <span class='text-[11px] text-[#8fafaf] font-bold'>قیمت خرید
+                        کنونی</span>
+                    <div>
+                        <span class='text-[19px] text-[#233564] font-bold'>56,300</span>
+                        <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
+                    </div>
+                </div>
+                <i class="icon-delete text-[#a0baba] text-[16px] mr-auto"></i>
+            </div>
+        </div>
+        <div class="PriceDropWidgetDashbordItem rounded-[12px] border border-[#ddecec] bg-white px-5 pt-6 pb-5 item-navasan decrease">
+            <span class='text-[14px] text-[#233564] font-bold line-clamp-1 mb-4'>میلگرد
+                آجدار
+                شاخه 12 متری فولاد هیربد
+                یزد</span>
+            <div class="flex items-center gap-7 leading-[1.2]">
+                <div class="color">
+                    <div>
+                        <ins class="text-[17px] font-bold no-underline">25</ins>
+                        <i class="text-[9px]">%</i>
+                        <i class="icon-arrow-btn-s text-[6px]"></i>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <ins class='text-[17px] font-bold no-underline'>530</ins>
+                        <span class='text-[11px] font-bold'>تومان</span>
+                    </div>
+                </div>
+                <div>
+                    <span class='text-[11px] text-[#8fafaf] font-bold'>قیمت خرید
+                        کنونی</span>
+                    <div>
+                        <span class='text-[19px] text-[#233564] font-bold'>56,300</span>
+                        <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
+                    </div>
+                </div>
+                <i class="icon-delete text-[#a0baba] text-[16px] mr-auto"></i>
+            </div>
+        </div>
+        <div class="PriceDropWidgetDashbordItem rounded-[12px] border border-[#ddecec] bg-white px-5 pt-6 pb-5 item-navasan decrease">
+            <span class='text-[14px] text-[#233564] font-bold line-clamp-1 mb-4'>میلگرد
+                آجدار
+                شاخه 12 متری فولاد هیربد
+                یزد</span>
+            <div class="flex items-center gap-7 leading-[1.2]">
+                <div class="color">
+                    <div>
+                        <ins class="text-[17px] font-bold no-underline">25</ins>
+                        <i class="text-[9px]">%</i>
+                        <i class="icon-arrow-btn-s text-[6px]"></i>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <ins class='text-[17px] font-bold no-underline'>530</ins>
+                        <span class='text-[11px] font-bold'>تومان</span>
+                    </div>
+                </div>
+                <div>
+                    <span class='text-[11px] text-[#8fafaf] font-bold'>قیمت خرید
+                        کنونی</span>
+                    <div>
+                        <span class='text-[19px] text-[#233564] font-bold'>56,300</span>
+                        <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
+                    </div>
+                </div>
+                <i class="icon-delete text-[#a0baba] text-[16px] mr-auto"></i>
+            </div>
+        </div>
+        <div class="PriceDropWidgetDashbordItem rounded-[12px] border border-[#ddecec] bg-white px-5 pt-6 pb-5 item-navasan decrease">
+            <span class='text-[14px] text-[#233564] font-bold line-clamp-1 mb-4'>میلگرد
+                آجدار
+                شاخه 12 متری فولاد هیربد
+                یزد</span>
+            <div class="flex items-center gap-7 leading-[1.2]">
+                <div class="color">
+                    <div>
+                        <ins class="text-[17px] font-bold no-underline">25</ins>
+                        <i class="text-[9px]">%</i>
+                        <i class="icon-arrow-btn-s text-[6px]"></i>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <ins class='text-[17px] font-bold no-underline'>530</ins>
+                        <span class='text-[11px] font-bold'>تومان</span>
+                    </div>
+                </div>
+                <div>
+                    <span class='text-[11px] text-[#8fafaf] font-bold'>قیمت خرید
+                        کنونی</span>
+                    <div>
+                        <span class='text-[19px] text-[#233564] font-bold'>56,300</span>
+                        <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
+                    </div>
+                </div>
+                <i class="icon-delete text-[#a0baba] text-[16px] mr-auto"></i>
+            </div>
+        </div>
+        <div class="PriceDropWidgetDashbordItem rounded-[12px] border border-[#ddecec] bg-white px-5 pt-6 pb-5 item-navasan decrease">
+            <span class='text-[14px] text-[#233564] font-bold line-clamp-1 mb-4'>میلگرد
+                آجدار
+                شاخه 12 متری فولاد هیربد
+                یزد</span>
+            <div class="flex items-center gap-7 leading-[1.2]">
+                <div class="color">
+                    <div>
+                        <ins class="text-[17px] font-bold no-underline">25</ins>
+                        <i class="text-[9px]">%</i>
+                        <i class="icon-arrow-btn-s text-[6px]"></i>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <ins class='text-[17px] font-bold no-underline'>530</ins>
+                        <span class='text-[11px] font-bold'>تومان</span>
+                    </div>
+                </div>
+                <div>
+                    <span class='text-[11px] text-[#8fafaf] font-bold'>قیمت خرید
+                        کنونی</span>
+                    <div>
+                        <span class='text-[19px] text-[#233564] font-bold'>56,300</span>
+                        <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
+                    </div>
+                </div>
+                <i class="icon-delete text-[#a0baba] text-[16px] mr-auto"></i>
+            </div>
+        </div>
+    </div>
 </div>

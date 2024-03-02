@@ -94,32 +94,28 @@ if (isset($_POST) && isset($_POST["token"]) && get_csrf_token() == $_POST["token
     ?>
 <?php }
 } ?>
-<div class="bg-white rounded-xl mb-10 overflow-hidden shadow-[0px_2px_0px_0px_#DDE4ED7F] sm:pb-5">
-    <div class="flex items-center justify-between px-12 border-b border-[#e9edf3] py-12 sm:p-6">
-        <span class='text-[16px] text-[#6b798d] font-bold'>افزودن آدرس</span>
+<div class="drop-shadow-content-sidebar px-11 py-12 mb-9 tab:px-4 tab:py-7">
+    <div class="flex items-center gap-5 border-b border-[#d5e6e6] pb-10 mb-10 a-md:pb-4 a-md:mb-4">
+        <span class='text-[17px] text-[#6d8c8c] font-bold a-md:text-[14px]'>آدرس های من</span>
+        <a href="" class='text-[14px] text-[#779393] font-bold a-md:text-[13px]'>افزودن آدرس جدید</a>
     </div>
-    <form method="post" action="" class="p-12 sm:p-6">
-        <div class="flex items-start gap-4 mb-11 md:flex-col">
-            <div class="w-[355px] flex flex-col gap-4 lg:w-[250px] md:w-full AddAdressPanel">
-                <input name="state" type="text" value="<?= @esc_attr($current_address['state']) ?>" class="border border-[#e5e8f0] rounded-xl px-7 py-7 text-[12px] text-[#8e99a8] font-bold focus:outline-none" placeholder="استان">
-                <input name="city" type="text" value="<?= @esc_attr($current_address['city']) ?>" class="border border-[#e5e8f0] rounded-xl px-7 py-7 text-[12px] text-[#8e99a8] font-bold focus:outline-none" placeholder="شهر">
-                <input name="receiver" type="text" value="<?= @esc_attr($current_address['receiver']) ?>" class="border border-[#e5e8f0] rounded-xl px-7 py-7 text-[12px] text-[#8e99a8] font-bold focus:outline-none" placeholder="نام گیرنده ">
-                <input name="mobile" type="text" value="<?= @esc_attr($current_address['mobile']) ?>" class="border border-[#e5e8f0] rounded-xl px-7 py-7 text-[12px] text-[#8e99a8] font-bold focus:outline-none" placeholder="شماره همراه ">
-                <input name="postal_code" type="text" value="<?= @esc_attr($current_address['postal_code']) ?>" class="border border-[#e5e8f0] rounded-xl px-7 py-7 text-[12px] text-[#8e99a8] font-bold focus:outline-none" placeholder="کد پستی ">
-                <input name="lat" type="hidden" value="<?= @esc_attr($current_address['lat']) ?>" class="lat border border-[#e5e8f0] rounded-xl px-7 py-7 text-[12px] text-[#8e99a8] font-bold focus:outline-none" placeholder="lat">
-                <input name="lng" type="hidden" value="<?= @esc_attr($current_address['lng']) ?>" class="lng border border-[#e5e8f0] rounded-xl px-7 py-7 text-[12px] text-[#8e99a8] font-bold focus:outline-none" placeholder="lng">
+    <div class="grid grid-cols-3 gap-6 mb-10 ml:mb-4 ml:flex ml:flex-col">
+        <div class="relative col-span-2">
+            <div data-lat="" data-lng="" class="map_location w-full min-h-[473px] rounded-2xl ml:min-h-[300px]">
             </div>
-            <div class="grow flex flex-col gap-4 md:w-full">
-                <input name="address" type="text" value="<?= @esc_attr($current_address['address']) ?>" class="border border-[#e5e8f0] rounded-xl px-7 py-7 text-[12px] text-[#8e99a8] font-bold focus:outline-none" placeholder="آدرس">
-                <div class="relative">
-                    <div data-pic="<?= THEME_URL ?>/assets/img/location-pin.png" data-lat="<?= @esc_attr($current_address['lat']) ?>" data-lng="<?= @esc_attr($current_address['lng']) ?>" class="map_location w-full min-h-[300px] rounded-xl">
-                    </div>
-                    <span class="current_location absolute bottom-6 right-6 z-[999] text-[15px] text-[#ffffff] font-bold bg-[#2b4e85] rounded-xl px-5 py-4 shadow-[0px_3px_8px_0px_#2b4e8559] cursor-pointer">موقعیت اکنون</span>
-                </div>
-            </div>
+            <span class="current_location absolute bottom-6 right-6 z-[999] text-[15px] text-[#ffffff] font-bold bg-[#2b4e85] rounded-xl px-5 py-4 shadow-[0px_3px_8px_0px_#2b4e8559] cursor-pointer">موقعیت
+                اکنون</span>
         </div>
-        <?= csrf_field() ?>
-        <button type="submit" class="text-[15px] text-[#ffffff] font-bold bg-[#2b4e85] rounded-xl px-9 py-5 shadow-[0px_3px_8px_0px_#2b4e8559]">ثبت
-            آدرس</button>
-    </form>
+        <div class="grid grid-cols-2 gap-y-5 gap-x-3 ml:gap-y-3">
+            <textarea type="text" placeholder="نشانی پستی" class="drop-shadow-input-panel min-h-[141px] col-span-2 text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none w-full">
+                            </textarea>
+            <input type="text" placeholder="استــــــان" class="drop-shadow-input-panel col-span-2 text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none w-full">
+            <input type="text" placeholder="شهر" class="drop-shadow-input-panel col-span-2 text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none w-full">
+            <input type="text" placeholder="کدپستی" class="drop-shadow-input-panel col-span-2 text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none w-full">
+            <input type="text" placeholder="نام گیرنده" class="drop-shadow-input-panel col-span-1 text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none w-full">
+            <input type="text" placeholder="شماره همراه" class="drop-shadow-input-panel col-span-1 text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none w-full">
+        </div>
+    </div>
+    <button class="drop-shadow-submit-panel text-[15px] text-[#ffffff] font-bold bg-[#233564] rounded-[16px] px-6 py-4">ذخیره
+        آدرس</button>
 </div>
