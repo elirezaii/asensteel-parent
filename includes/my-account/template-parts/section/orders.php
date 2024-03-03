@@ -7,7 +7,7 @@ $args = array(
     'meta_key' => 'user_id',
     'meta_value' => $user_id,
     'meta_compare' => '=',
-    'posts_per_page' => 4,
+    'posts_per_page' => 1,
     'paged' => $page ? $page : 1
 );
 if ($post_status == 'all') {
@@ -28,189 +28,85 @@ $query_orders = new WP_Query($args);
                 <i class="icon-arrow-btn text-[7px] text-[#233564]"></i>
             </div>
             <ul class="tab-title-select panel-order flex items-center">
-                <li class="item text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer active">در
-                    انتظار بررسی</li>
-                <li class="item text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer">تایید شده
-                </li>
-                <li class="item text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer">تکمیل شده
-                </li>
+                <li><a class='item text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $post_status == 'all' ? "active" : '' ?>' href="<?= add_query_arg('post_status', 'all', home_url() . "/my-account/orders") ?>"><?= @$value['label'] ?>همه</a></li>
+                <?php foreach ($get_list_order_status as $key => $value) {
+                ?>
+                    <li><a class='item text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $post_status == $value['name'] ? "active" : '' ?>' href="<?= add_query_arg('post_status', $value['name'], home_url() . "/my-account/orders") ?>"><?= @$value['label'] ?></a></li>
+                <?php } ?>
             </ul>
         </div>
     </div>
-    <div class="px-10 tab:px-0">
-        <table class="w-full table-order-panel product-list mb-8" style="width: 100%;">
-            <thead>
-                <tr class='text-[13px] text-[#86a4a4] font-bold'>
-                    <th class="py-7 whitespace-nowrap tab:py-6">
-                        شماره سفارش
-                    </th>
-                    <th class="whitespace-nowrap">
-                        محصولات
-                    </th>
-                    <th class="whitespace-nowrap">
-                        مبلغ
-                    </th>
-                    <th class="whitespace-nowrap">
-                        تاریخ ثبت سفارش
-                    </th>
-                    <th class="whitespace-nowrap">
-                        وضعیت
-                    </th>
-                    <th class="whitespace-nowrap">
-                        عملیات
-                    </th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr class="border-b border-[#d5e6e6]">
-                    <td class='text-[15px] text-[#233564] font-bold py-[30px] tab:py-5'>
-                        121287676
-                    </td>
-                    <td>
-                        <ul class="text-[14px] text-[#233564] font-bold flex items-center flex-wrap list-cat-quick">
-                            <li>تیرآهن</li>
-                            <li>میلگرد آجدار</li>
-                            <li>نبشی</li>
-                        </ul>
-                    </td>
-                    <td>
-                        <div class="flex items-center gap-1">
-                            <ins class='text-[15px] text-[#233564] font-bold no-underline'>56,625,320</ins>
-                            <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
-                        </div>
-                    </td>
-                    <td class='text-[15px] text-[#233564] font-bold'>
-                        30 . 12 . 1402
-                    </td>
-                    <td class='status-order text-[14px] font-bold'>
-                        در حال بررسی
-                    </td>
-                    <td>
-                        <a href="" class='show text-[14px] text-[#233564] font-bold border border-[#ddecec] rounded-[12px] bg-white px-5 pb-1 pt-2 inline-flex'>
-                            مشاهده</a>
-                    </td>
-                </tr>
-                <tr class="border-b border-[#d5e6e6]">
-                    <td class='text-[15px] text-[#233564] font-bold py-[30px] tab:py-5'>
-                        121287676
-                    </td>
-                    <td>
-                        <ul class="text-[14px] text-[#233564] font-bold flex items-center flex-wrap list-cat-quick">
-                            <li>تیرآهن</li>
-                            <li>میلگرد آجدار</li>
-                            <li>نبشی</li>
-                        </ul>
-                    </td>
-                    <td>
-                        <div class="flex items-center gap-1">
-                            <ins class='text-[15px] text-[#233564] font-bold no-underline'>56,625,320</ins>
-                            <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
-                        </div>
-                    </td>
-                    <td class='text-[15px] text-[#233564] font-bold'>
-                        30 . 12 . 1402
-                    </td>
-                    <td class='status-order text-[14px] font-bold'>
-                        در حال بررسی
-                    </td>
-                    <td>
-                        <a href="" class='show text-[14px] text-[#233564] font-bold border border-[#ddecec] rounded-[12px] bg-white px-5 pb-1 pt-2 inline-flex'>
-                            مشاهده</a>
-                    </td>
-                </tr>
-                <tr class="border-b border-[#d5e6e6]">
-                    <td class='text-[15px] text-[#233564] font-bold py-[30px] tab:py-5'>
-                        121287676
-                    </td>
-                    <td>
-                        <ul class="text-[14px] text-[#233564] font-bold flex items-center flex-wrap list-cat-quick">
-                            <li>تیرآهن</li>
-                            <li>میلگرد آجدار</li>
-                            <li>نبشی</li>
-                        </ul>
-                    </td>
-                    <td>
-                        <div class="flex items-center gap-1">
-                            <ins class='text-[15px] text-[#233564] font-bold no-underline'>56,625,320</ins>
-                            <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
-                        </div>
-                    </td>
-                    <td class='text-[15px] text-[#233564] font-bold'>
-                        30 . 12 . 1402
-                    </td>
-                    <td class='status-order text-[14px] font-bold'>
-                        در حال بررسی
-                    </td>
-                    <td>
-                        <a href="" class='show text-[14px] text-[#233564] font-bold border border-[#ddecec] rounded-[12px] bg-white px-5 pb-1 pt-2 inline-flex'>
-                            مشاهده</a>
-                    </td>
-                </tr>
-                <tr class="border-b border-[#d5e6e6]">
-                    <td class='text-[15px] text-[#233564] font-bold py-[30px] tab:py-5'>
-                        121287676
-                    </td>
-                    <td>
-                        <ul class="text-[14px] text-[#233564] font-bold flex items-center flex-wrap list-cat-quick">
-                            <li>تیرآهن</li>
-                            <li>میلگرد آجدار</li>
-                            <li>نبشی</li>
-                        </ul>
-                    </td>
-                    <td>
-                        <div class="flex items-center gap-1">
-                            <ins class='text-[15px] text-[#233564] font-bold no-underline'>56,625,320</ins>
-                            <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
-                        </div>
-                    </td>
-                    <td class='text-[15px] text-[#233564] font-bold'>
-                        30 . 12 . 1402
-                    </td>
-                    <td class='status-order text-[14px] font-bold'>
-                        در حال بررسی
-                    </td>
-                    <td>
-                        <a href="" class='show text-[14px] text-[#233564] font-bold border border-[#ddecec] rounded-[12px] bg-white px-5 pb-1 pt-2 inline-flex'>
-                            مشاهده</a>
-                    </td>
-                </tr>
-                <tr class="border-b border-[#d5e6e6]">
-                    <td class='text-[15px] text-[#233564] font-bold py-[30px] tab:py-5'>
-                        121287676
-                    </td>
-                    <td>
-                        <ul class="text-[14px] text-[#233564] font-bold flex items-center flex-wrap list-cat-quick">
-                            <li>تیرآهن</li>
-                            <li>میلگرد آجدار</li>
-                            <li>نبشی</li>
-                        </ul>
-                    </td>
-                    <td>
-                        <div class="flex items-center gap-1">
-                            <ins class='text-[15px] text-[#233564] font-bold no-underline'>56,625,320</ins>
-                            <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
-                        </div>
-                    </td>
-                    <td class='text-[15px] text-[#233564] font-bold'>
-                        30 . 12 . 1402
-                    </td>
-                    <td class='status-order text-[14px] font-bold'>
-                        در حال بررسی
-                    </td>
-                    <td>
-                        <a href="" class='show text-[14px] text-[#233564] font-bold border border-[#ddecec] rounded-[12px] bg-white px-5 pb-1 pt-2 inline-flex'>
-                            مشاهده</a>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-    <div class="pagination-wrap-panel mx-9 tab:mx-0">
-        <span aria-current="page" class="page-numbers current">1</span>
-        <a class="page-numbers" href="#" data-wpel-link="internal">2</a>
-        <a class="page-numbers" href="#" data-wpel-link="internal">3</a>
-        <span class="page-numbers dots">…</span>
-        <a class="page-numbers" href="#" data-wpel-link="internal">4</a>
-        <a class="next page-numbers" href="#" data-wpel-link="internal"><i class="icon icon-arrrow-left"></i></a>
-    </div>
+    <?php if ($query_orders->have_posts()) { ?>
+        <div class="px-10 tab:px-0">
+            <table class="w-full table-order-panel product-list mb-8" style="width: 100%;">
+                <thead>
+                    <tr class='text-[13px] text-[#86a4a4] font-bold'>
+                        <th class="py-7 whitespace-nowrap tab:py-6">
+                            شماره سفارش
+                        </th>
+                        <th class="whitespace-nowrap">
+                            محصولات
+                        </th>
+                        <th class="whitespace-nowrap">
+                            مبلغ
+                        </th>
+                        <th class="whitespace-nowrap">
+                            تاریخ ثبت سفارش
+                        </th>
+                        <th class="whitespace-nowrap">
+                            وضعیت
+                        </th>
+                        <th class="whitespace-nowrap">
+                            عملیات
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php while ($query_orders->have_posts()) {
+                        $query_orders->the_post();
+                        $total_order = get_post_meta(get_the_ID(), 'total_order', true);
+                        $list_cat = json_decode(get_post_meta(get_the_ID(), 'list_cat_order', true), true);
+                    ?>
+                        <tr class="border-b border-[#d5e6e6]">
+                            <td class='text-[15px] text-[#233564] font-bold py-[30px] tab:py-5'>
+                                <?php the_ID() ?>
+                            </td>
+                            <td>
+                                <?php if (!empty($list_cat) && is_array($list_cat)) { ?>
+                                    <ul class="text-[14px] text-[#233564] font-bold flex items-center flex-wrap list-cat-quick">
+                                        <?php foreach ($list_cat as $key => $value) {
+                                        ?>
+                                            <li class="item"><?= @$value['name'] ?></li>
+                                        <?php } ?>
+                                    </ul>
+                                <?php } ?>
+                            </td>
+                            <td>
+                                <div class="flex items-center gap-1">
+                                    <ins class='text-[15px] text-[#233564] font-bold no-underline'><?= @number_format($total_order) ?></ins>
+                                    <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
+                                </div>
+                            </td>
+                            <td class='text-[15px] text-[#233564] font-bold'>
+                                <?= get_the_date('d . m . Y') ?>
+                            </td>
+                            <td class='status-order text-[14px] font-bold'>
+                                <?= @$get_list_order_status[get_post_status()]['label'] ?>
+                            </td>
+                            <td>
+                                <a href="<?= home_url() . "/my-account/orders/" . get_the_ID() ?>" class='show text-[14px] text-[#233564] font-bold border border-[#ddecec] rounded-[12px] bg-white px-5 pb-1 pt-2 inline-flex'>
+                                    مشاهده</a>
+                            </td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+        </div>
+    <?php
+        wp_reset_query();
+        wp_reset_postdata();
+    } else { ?>
+        <span class="text-[13px] text-[#f03147] font-bold text-center flex justify-center p-5 pt-7">هیچ سفارشی وجود ندارد</span>
+    <?php } ?>
+    <?= custom_pagination($query_orders, 'pagination-wrap-panel mx-9 tab:mx-0', true) ?>
 </div>

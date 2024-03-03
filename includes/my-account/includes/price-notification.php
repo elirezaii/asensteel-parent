@@ -17,25 +17,31 @@ function get_result_search_ajax_panel() {
         $query_product = new WP_Query($args_product);
 ?>
         <?php if ($query_product->have_posts()) { ?>
-            <ul class="list-product-price-notification">
-                <?php while ($query_product->have_posts()) {
-                    $query_product->the_post();
-                    $list_tax_content_table = get_terms_except_product(get_the_ID(), ['product_producer', 'product_category']);
-                ?>
-                    <li class="text-[14px] text-[#47566b] font-bold p-6 flex items-center gap-6 border-b border-[#eee] cursor-pointer relative">
-                        <a class="absolute top-0 bottom-0 left-0 right-0 w-full h-full" href="<?= add_query_arg('add', get_the_ID(), home_url() . "/my-account/price-notification/") ?>"></a>
-                        <span class="hover:text-[#e82537] transition-s"><?php the_title() ?></span>
-                        <?php if (isset($list_tax_content_table) && !empty($list_tax_content_table)) { ?>
-                            <ul class="flex items-center gap-2">
-                                <?php foreach ($list_tax_content_table as $key => $value) {
-                                ?>
-                                    <li class="bg-[#eaeff1] rounded-[3px] text-[12px] px-2 py-1"><?= @esc_attr($value['name']) ?></li>
-                                <?php } ?>
-                            </ul>
-                        <?php } ?>
-                    </li>
-                <?php } ?>
-            </ul>
+            <div class="rounded-[15px] border border-[#e7f2f2] px-7 py-9 tab:py-4 tab:px-4">
+                <ul class="list-product-price-notification overflow-y-scroll max-h-[170px] grid grid-cols-2 gap-x-3 gap-y-4 lx:grid-cols-1 tab:overflow-auto">
+                    <?php while ($query_product->have_posts()) {
+                        $query_product->the_post();
+                        $list_tax_content_table = get_terms_except_product(get_the_ID(), ['product_producer', 'product_category']);
+                    ?>
+                        <li class='relative text-[14px] text-[#233564] font-bold bg-[#eaf3f3] rounded-[23px] flex items-center gap-7 py-[9px] pr-5 pl-2 tab:gap-2 tab:text-[13px]'>
+                            <a class="absolute top-0 bottom-0 left-0 right-0 w-full h-full" href="<?= add_query_arg('add', get_the_ID(), home_url() . "/my-account/price-notification/") ?>"></a>
+                            <span class="hover:text-[#e82537] transition-s whitespace-nowrap">
+                                <?php the_title() ?>
+                            </span>
+                            <?php if (isset($list_tax_content_table) && !empty($list_tax_content_table)) { ?>
+                                <ul class="flex items-center gap-2 tab:gap-1">
+                                    <?php foreach ($list_tax_content_table as $key => $value) {
+                                    ?>
+                                        <li class="bg-[#fff] rounded-full text-[12px] px-2 py-1 tab:px-1 whitespace-nowrap">
+                                            <?= @esc_attr($value['name']) ?></li>
+                                    <?php } ?>
+                                </ul>
+                            <?php } ?>
+                            <i class="icon-positive min-w-[28px] h-7 bg-[#0cc574] flex items-center justify-center rounded-[14px] border border-[#13b16c] text-[11px] text-white mr-auto"></i>
+                        </li>
+                    <?php } ?>
+                </ul>
+            </div>
         <?php
             wp_reset_query();
             wp_reset_postdata();

@@ -140,37 +140,40 @@ if (isset($_POST["change_password"]) && isset($_POST["token"]) && get_csrf_token
     <span class='text-[17px] text-[#6d8c8c] font-bold border-b border-[#d5e6e6] flex pb-9 mb-9 tab:pb-4 tab:mb-4'>تنظیمات
         حساب
         کاربری</span>
-    <div class="mb-20 ml:mb-10">
+    <form method="post" action="" class="mb-20 ml:mb-10">
         <div class="grid grid-cols-3 gap-x-5 gap-y-7 mb-12 ml:mb-4 ml:gap-y-3 ml:gap-x-3 ml:grid-cols-2">
-            <input type="text" placeholder="نام و نام خانوادگی" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
-            <input type="text" placeholder="شماره همراه" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
-            <input type="text" placeholder="ایمیل" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
-            <input type="text" placeholder="استان" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
-            <input type="text" placeholder="شهــــر" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
-            <input type="text" placeholder="کدپستی" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
-            <input type="text" placeholder="آدرس" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none col-span-2'>
+            <input name="displayname" type="text" value="<?= DISPLAY_NAME ?>" placeholder="نام و نام خانوادگی" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
+            <input name="mobile" type="text" value="<?= @esc_attr($mobile) ?>" placeholder="شماره همراه" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
+            <input name="email" type="text" value="<?= @esc_attr($email) ?>" placeholder="ایمیل" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
+            <input name="state" type="text" value="<?= @esc_attr($state) ?>" placeholder="استان" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
+            <input name="city" type="text" value="<?= @esc_attr($city) ?>" placeholder="شهــــر" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
+            <input name="postal_code" type="text" value="<?= @esc_attr($postal_code) ?>" placeholder="کدپستی" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
+            <input name="address" type="text" value="<?= @esc_attr($address) ?>" placeholder="آدرس" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none col-span-2'>
             <div class="bg-[#eff6f6] rounded-[16px] border border-[#eff6f6] text-[13px] text-[#6c8c8c] px-5 flex items-center tab:cols-span-2">
                 دریافت اعلانات از طریق
             </div>
         </div>
-        <button class='drop-shadow-submit-panel text-[15px] text-[#ffffff] font-bold bg-[#233564] rounded-[16px] px-9 py-5 tab:py-4'>ذخیــره</button>
-    </div>
+        <?= csrf_field() ?>
+        <button type="submit" name="submit_edit_account" class='drop-shadow-submit-panel text-[15px] text-[#ffffff] font-bold bg-[#233564] rounded-[16px] px-9 py-5 tab:py-4'>ذخیــره</button>
+    </form>
     <span class='text-[17px] text-[#6d8c8c] font-bold border-b border-[#d5e6e6] flex pb-7 mb-9 tab:pb-4 tab:mb-4'>تنظیمات
         پسورد</span>
-    <div class="grid grid-cols-3 gap-x-5 gap-y-7 mb-14 ml:mb-4 ml:gap-y-3 ml:gap-x-3 ml:grid-cols-1">
-        <div class="box-password drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] rounded-[16px] bg-white flex items-center">
-            <input type="text" placeholder="پسورد فعلی" class="px-[22px] py-5 focus:outline-none bg-transparent grow">
-            <i class="icon-eye text-[15px] text-[#29c086] pl-[22px] cursor-pointer"></i>
+    <form method="post" action="">
+        <div class="grid grid-cols-3 gap-x-5 gap-y-7 mb-14 ml:mb-4 ml:gap-y-3 ml:gap-x-3 ml:grid-cols-1">
+            <div class="box-password drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] rounded-[16px] bg-white flex items-center">
+                <input type="text" placeholder="پسورد فعلی" value="*********" class="px-[22px] py-5 focus:outline-none bg-transparent grow" disabled="">
+                <i class="icon-eye text-[15px] text-[#29c086] pl-[22px] cursor-pointer"></i>
+            </div>
+            <div class="box-password drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] rounded-[16px] bg-white flex items-center">
+                <input name="new_password" type="text" placeholder="پسورد جدید" class="px-[22px] py-5 focus:outline-none bg-transparent grow">
+                <i class="icon-eye text-[15px] text-[#29c086] pl-[22px] cursor-pointer"></i>
+            </div>
+            <div class="box-password drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] rounded-[16px] bg-white flex items-center">
+                <input name="repetition_new_password" type="text" placeholder="تکـــرار پسورد جدید" class="px-[22px] py-5 focus:outline-none bg-transparent grow">
+                <i class="icon-eye text-[15px] text-[#29c086] pl-[22px] cursor-pointer"></i>
+            </div>
         </div>
-        <div class="box-password drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] rounded-[16px] bg-white flex items-center">
-            <input type="text" placeholder="پسورد جدید" class="px-[22px] py-5 focus:outline-none bg-transparent grow">
-            <i class="icon-eye text-[15px] text-[#29c086] pl-[22px] cursor-pointer"></i>
-        </div>
-        <div class="box-password drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] rounded-[16px] bg-white flex items-center">
-            <input type="text" placeholder="تکـــرار پسورد جدید" class="px-[22px] py-5 focus:outline-none bg-transparent grow">
-            <i class="icon-eye text-[15px] text-[#29c086] pl-[22px] cursor-pointer"></i>
-        </div>
-    </div>
-    <button class='drop-shadow-submit-panel text-[15px] text-[#ffffff] font-bold bg-[#233564] rounded-[16px] px-9 py-5 tab:py-4'>ذخیــره</button>
-
+        <?= csrf_field() ?>
+        <button type="submit" name="change_password" class='drop-shadow-submit-panel text-[15px] text-[#ffffff] font-bold bg-[#233564] rounded-[16px] px-9 py-5 tab:py-4'>ذخیــره</button>
+    </form>
 </div>

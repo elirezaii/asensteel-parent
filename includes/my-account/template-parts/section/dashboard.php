@@ -15,15 +15,17 @@ $query_orders = new WP_Query($args);
 //Price Notification
 $list_save = get_user_meta($user_id, "wp_list_save_product", true);
 $list_save = json_decode($list_save);
-$latest_updates = get_latest_updates_for_product_ids($list_save);
-$args_list_save = array(
-    'post_type' => 'product',
-    'post_status' => 'publish',
-    'orderby' => 'post__in',
-    'posts_per_page' => 8,
-    'post__in' => empty($latest_updates) ? [0] : $latest_updates
-);
-$the_query_price_notification = new WP_Query($args_list_save);
+if ($list_save) {
+    $latest_updates = get_latest_updates_for_product_ids($list_save);
+    $args_list_save = array(
+        'post_type' => 'product',
+        'post_status' => 'publish',
+        'orderby' => 'post__in',
+        'posts_per_page' => 8,
+        'post__in' => empty($latest_updates) ? [0] : $latest_updates
+    );
+    $the_query_price_notification = new WP_Query($args_list_save);
+}
 ?>
 <div class="drop-shadow-content-sidebar px-11 py-12 mb-9 tab:px-4 tab:py-7">
     <div>
@@ -59,7 +61,7 @@ $the_query_price_notification = new WP_Query($args_list_save);
             </ul>
         <?php } ?>
     </div>
-    <?php if ($the_query_price_notification->have_posts()) { ?>
+    <?php if (isset($the_query_price_notification) && $the_query_price_notification->have_posts()) { ?>
         <div>
             <div class="flex items-center mb-8 a-md:mb-5">
                 <span class="title-contact text-[16px] text-[#749797] grow a-md:text-[15px]">
@@ -77,7 +79,7 @@ $the_query_price_notification = new WP_Query($args_list_save);
                         $get_price_change_info = get_price_change_info(get_the_ID());
                     ?>
                         <div class="swiper-slide w-max">
-                            <div class="PriceDropWidgetDashbordItem rounded-[12px] border border-[#ddecec] bg-white px-5 pt-6 pb-5 min-w-[307px] max-w-[307px] item-navasan decrease">
+                            <div class="PriceDropWidgetDashbordItem rounded-[12px] border border-[#ddecec] bg-white px-5 pt-6 pb-5 min-w-[307px] max-w-[307px] item-navasan <?= @$get_price_change_info->price_change ?>">
                                 <a href="<?php the_permalink() ?>" class='text-[14px] text-[#233564] font-bold line-clamp-1 mb-4'>
                                     <?php the_title() ?>
                                 </a>
@@ -101,7 +103,7 @@ $the_query_price_notification = new WP_Query($args_list_save);
                                             <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
                                         </div>
                                     </div>
-                                    <i class="icon-delete text-[#a0baba] text-[16px] mr-auto"></i>
+                                    <a href="<?= home_url() . "/my-account/price-notification/?delete=" . get_the_ID() ?>" class="icon-delete text-[#a0baba] text-[16px] mr-auto"></a>
                                 </div>
                             </div>
                         </div>

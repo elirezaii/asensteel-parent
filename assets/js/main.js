@@ -493,6 +493,9 @@ function checkWindowSize() {
         if ($(".select-vip").length) {
             $(".select-vip").each(function () {
                 let text = $(this).find("ul li.active").text()
+                if (!text) {
+                    text = $(this).find("ul li a.active").text()
+                }
                 $(this).find(".text").html(text);
             })
 
@@ -2022,3 +2025,105 @@ if ($(".cart-page").length) {
     })
 
 }
+
+if ($(".box-input-search-price-notification")) {
+    function get_result_search_ajax_panel(args) {
+        $.ajax(theme_data.ajax_url, {
+            dataType: 'json',
+            data: args.data,
+            method: "POST",
+            async: false,
+            success: function (data, status, xhr) {
+                $(".box-list-product-price-notification").html(data.html).show()
+                $('.box-input-search-price-notification .search-loading').fadeOut()
+            },
+            error: function (jqXhr, textStatus, errorMessage) { // error callback 
+
+            }
+        })
+    }
+
+    var AjaxSearchTimeOut;
+    $(".box-input-search-price-notification input").on('keypress keydown keyup', function () {
+        $('.box-input-search-price-notification .search-loading').fadeIn()
+        let search_word = $(this).val();
+        if (search_word.length > 2) {
+            clearTimeout(AjaxSearchTimeOut);
+            AjaxSearchTimeOut = setTimeout(() => {
+                args = {
+                    'data': {
+                        'action': "get_result_search_ajax_panel",
+                        'search': search_word,
+                    },
+                }
+                get_result_search_ajax_panel(args);
+            }, 1000);
+        }
+    });
+
+}
+
+
+//ajax delete address panel
+$('.item-address-panel .delete').click(function () {
+    event.preventDefault();
+    let item = $(this).parents(".item-address-panel")
+    const key = item.attr('data-key');
+
+    $.ajax({
+        url: theme_data.ajax_url,
+        type: 'POST',
+        dataType: 'json',
+        data: {
+            action: 'wp_delete_address',
+            key: key,
+        },
+        success(response) {
+            Toast.fire({
+                icon: 'success',
+                title: response.message,
+            });
+            item.remove()
+        },
+        error(error) {
+
+        },
+
+    });
+});
+
+function active_adress(args) {
+    $.ajax({
+        url: theme_data.ajax_url,
+        type: 'POST',
+        dataType: 'json',
+        data: {
+            action: 'wp_active_address',
+            key: args.key
+        },
+        success(response) {
+            let message = response.message;
+            if (message) {
+                Toast.fire({
+                    icon: 'success',
+                    html: message,
+                });
+            }
+            $(args.active).siblings().removeClass("active")
+            $(args.active).addClass("active")
+        },
+        error(error) { },
+
+    });
+}
+
+$(".item-address-panel").click(function (params) {
+    let item = $(this)
+    const key = item.attr('data-key');
+    args = {
+        "key": key,
+        "active": item,
+        "parents": $(this).parents(".list")
+    };
+    active_adress(args);
+})
