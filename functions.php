@@ -28,6 +28,7 @@ require_once 'includes/auth/auth.php';
 require_once 'includes/sms/kaveh_negar_api.php';
 require_once 'includes/search-ajax/search.php';
 require_once 'includes/customer_consultation/customer_consultation.php';
+require_once 'includes/font-wp-admin/font-wp-admin.php';
 
 
 if (!function_exists('ahan_layouts_page_builder')) {

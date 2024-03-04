@@ -17,11 +17,12 @@ $args = array(
     'post__in' => empty($get_list_product_cart) ? [0] : $get_list_product_cart
 );
 $query_cart = new WP_Query($args);
-$logo_cart = get_field("logo_cart", "option")
+$logo_cart = get_field("logo_cart", "option");
+$get_list_order_status = get_list_order_status();
 ?>
 <?php get_template_part('template-parts/headers/header-head'); ?>
 <div class="bg-[#f6fafb] login-info cart-page">
-    <div class="container 2xl m-auto pt-9 pb-32 a-md:pb-24">
+    <div class="container 2xl m-auto pt-9 pb-[270px] a-md:pb-24 lx:pb-24">
         <div class="bg-white rounded-[22px] px-5 py-5 grid grid-cols-12 shadow-box-header-cart">
             <a href="<?= home_url() ?>" class="flex items-center px-4 py-2 col-span-5 ml:col-span-3">
                 <i class="icon-arrow-right text-[17px] text-[#233564]"></i>
@@ -35,7 +36,32 @@ $logo_cart = get_field("logo_cart", "option")
         </div>
     </div>
 </div>
-<main class="container 2xl m-auto pb-12 -mt-20">
+<main class="container 2xl m-auto pb-12 -mt-[220px] lx:-mt-[80px]">
+    <?php if ($get_list_order_status) { ?>
+        <div class="step-by-step-cart cart-c grid grid-cols-8 mb-12 a-sxl:mb-5  a-sxl:grid-flow-dense  max-w-[77%] mr-auto ml-auto 2xl:max-w-full lx:hidden">
+            <div class="item flex flex-col items-center justify-start gap-5 border-x border-[#d5e6e6]">
+                <i class="icon-document text-[20px]"></i>
+                <span class='text-[13px] font-bold text-center'>بررسی قیمت و
+                    موجــــودی کالا</span>
+            </div>
+            <div class="item flex flex-col items-center justify-start gap-5 border-l border-[#d5e6e6] active">
+                <i class="icon-document text-[20px]"></i>
+                <span class='text-[13px] font-bold text-center'>
+                    ثبت درخواست اسـتعلام
+                    سبــــد خرید
+                </span>
+            </div>
+            <?php foreach ($get_list_order_status as $key => $value) {
+            ?>
+                <div class="item flex flex-col items-center justify-start gap-5 border-l border-[#d5e6e6]">
+                    <i class="icon-<?= @esc_attr($value['icon']) ?> text-[20px]"></i>
+                    <span class='text-[13px] font-bold text-center'>
+                        <?= @esc_attr($value['step']) ?>
+                    </span>
+                </div>
+            <?php } ?>
+        </div>
+    <?php } ?>
     <?php if ($query_cart->have_posts()) { ?>
         <div class="flex items-start gap-9 ml:flex-col">
             <div class="grow">

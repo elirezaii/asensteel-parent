@@ -3,6 +3,7 @@ $title = get_sub_field("title");
 $des = get_sub_field("des");
 $link = get_sub_field("link");
 $list = get_sub_field("list_tab");
+$first_in_chart = null;
 ?>
 <?php if (isset($list) && !empty($list)) { ?>
     <section class="section-base section-tab-product" data-tabindex-o="list_tab_product">
@@ -50,6 +51,9 @@ $list = get_sub_field("list_tab");
                         $query_post = query_product_generator_home("product", 5, $value);
                         $post_first = $query_post->posts[0]->ID;
                         $list_tax_head_table = get_terms_except_product($post_first, ['product_producer', 'product_category']);
+                        if ($key == 0) {
+                            $first_in_chart = $post_first;
+                        }
                     ?>
                         <?php if ($query_post->have_posts()) { ?>
                             <div class="items-tab-content opacity-0 invisible active" data-name="<?= @esc_attr($value['title']) ?>" data-tabc-o="list_tab_product_<?= @esc_attr($key) ?>" data-parent-o="list_tab_product">
@@ -93,8 +97,10 @@ $list = get_sub_field("list_tab");
                                         ?>
                                             <tr class="text-[13px] text-[#233564] font-bold text-center row-product item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>">
                                                 <td class="py-[19px] text-right">
-                                                    <a href="<?php the_permalink() ?>" class="line-clamp-1 text-[13px] min-w-[140px] flex items-center gap-2 whitespace-nowrap">
-                                                        <?= title_generator(get_the_title(), 'text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[2px] pb-[1px] leading-[0.7]') ?>
+                                                    <a href="<?php the_permalink() ?>" class="title line-clamp-1 text-[13px] max-w-[140px] min-w-[110px]">
+                                                        <span class="line-clamp-1">
+                                                            <?= title_generator(get_the_title(), 'text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[2px] pb-[1px] leading-[0.7]') ?>
+                                                        </span>
                                                     </a>
                                                 </td>
                                                 <?php foreach ($list_tax_head_table as $key => $value) {
@@ -149,7 +155,7 @@ $list = get_sub_field("list_tab");
                                                             ثبت سفارش
                                                             <i class="icon-cart1 text-[17px] text-[#0de692]"></i>
                                                         </span>
-                                                        <i class="chart-icon  icon-chart1 text-[17px] text-[#87a5a5] cursor-pointer transition-3s hover:text-[#f23248]"></i>
+                                                        <i class="chart-icon icon-chart1 chart-event text-[17px] text-[#87a5a5] cursor-pointer transition-3s hover:text-[#f23248] cursor-pointer"></i>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -167,15 +173,15 @@ $list = get_sub_field("list_tab");
             <div class="col-shadow flex flex-col bg-white rounded-[20px] p-[2px] px-7 py-9 2xl:col-span-12">
                 <span class='text-[12px] text-[#839f9f] font-bold flex mb-2'>نمودار تغییر قیمت</span>
                 <div class="flex items-center justify-between mb-9">
-                    <span class='text-[13px] text-[#233564] font-bold flex items-center gap-2'>
-                        میلگرد آجدار
-                        <span class='text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[2px] pb-[1px] leading-[0.7]'>12</span>
-                        میانه
+                    <span class='title-chart text-[13px] text-[#233564] font-bold flex items-center gap-2'>
+                        <?= get_the_title($first_in_chart) ?>
                     </span>
                     <i class="icon-full text-[14px] text-[#233564]"></i>
                 </div>
-                <div class="grow"></div>
-                <ul class="flex flex-col gap-3 mb-7 2xl:grid 2xl:grid-cols-4 2xl:gap-x-16 lx:grid-cols-2 a-md:grid-cols-1">
+                <div class="grow mb-11">
+                    <canvas class="w-full ChangePriceChart ChangePriceChart-js" data-product-id="<?= @$first_in_chart ?>"></canvas>
+                </div>
+                <!-- <ul class="flex flex-col gap-3 mb-7 2xl:grid 2xl:grid-cols-4 2xl:gap-x-16 lx:grid-cols-2 a-md:grid-cols-1">
                     <li class='text-[12px] text-[#233564] font-bold flex items-center gap-3 mb-2'>
                         <span class="rounded-[2px] w-2 h-1 bg-[#f23248] inline-block"></span>
                         فولاد مبارکه نیشابور
@@ -183,27 +189,12 @@ $list = get_sub_field("list_tab");
                             ترین</span>
                         <ins class='text-[13px] text-[#233564] font-bold no-underline mr-auto'>85,530</ins>
                     </li>
-                    <li class='text-[12px] text-[#233564] font-bold flex items-center gap-4'>
-                        <span class="rounded-[2px] w-2 h-1 bg-[#edbb4e] inline-block"></span>
-                        فولاد کاوه آریــــا
-                        <ins class='text-[13px] text-[#233564] font-bold no-underline mr-auto'>85,530</ins>
-                    </li>
-                    <li class='text-[12px] text-[#233564] font-bold flex items-center gap-4'>
-                        <span class="rounded-[2px] w-2 h-1 bg-[#54cd5c] inline-block"></span>
-                        مجتمع فولاد خراسان
-                        <ins class='text-[13px] text-[#233564] font-bold no-underline mr-auto'>85,530</ins>
-                    </li>
-                    <li class='text-[12px] text-[#233564] font-bold flex items-center gap-4'>
-                        <span class="rounded-[2px] w-2 h-1 bg-[#8fbbbb] inline-block"></span>
-                        جهان فولاد سیرجان
-                        <ins class='text-[13px] text-[#233564] font-bold no-underline mr-auto'>85,530</ins>
-                    </li>
                 </ul>
                 <a href="#" class='text-[12px] text-[#233564] font-bold flex items-center gap-3'>
                     <i class="icon-menu3 text-[10px] text-[#233564]"></i>
                     مشاهده محصول
                     <i class="icon-arrrow-left text-[7px] text-[#233564] mr-auto"></i>
-                </a>
+                </a> -->
             </div>
         </div>
     </section>

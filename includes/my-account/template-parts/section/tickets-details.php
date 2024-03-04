@@ -4,8 +4,9 @@ if (!class_exists("Hsupport_Admin")) {
 }
 $ticket_id = extract_unique_param_id(null, 'tickets');
 $user_id = get_current_user_id();
-$errors = [];
 $has_setting_cap = current_user_can('manage_options');
+$ticket_department = get_field("ticket_department", "option");
+$errors = [];
 
 if ($ticket_id != 00) {
     $type = true;
@@ -27,7 +28,7 @@ if ($ticket_id != 00) {
                     $status = 1;
                 }
                 $insert_ticket_database = Hsupport_Admin::insert_ticket_answer_database($ticket_id, $user_id, $ticket_content);
-                $sd = Hsupport_Admin::update_ticket_status_database($ticket_id, $status);
+                Hsupport_Admin::update_ticket_status_database($ticket_id, $status);
                 wp_redirect(home_url() . "/my-account/tickets/" . @$ticket_id);
             } else {
                 $errors[] = "تعداد کلمات توضیحات نمی تواند بیشتر 1000 کلمه باشد";
@@ -43,6 +44,14 @@ if ($ticket_id != 00) {
     if (isset($_POST["send-ticket"])) {
         $ticket_subject = sanitize_text_field($_POST["ticket-subject"]);
         $ticket_content = sanitize_text_field($_POST["ticket-content"]);
+        $ticket_section = sanitize_text_field($_POST["ticket-section"]);
+        if (isset($ticket_department) && !empty($ticket_department)) {
+            if (!in_array($ticket_section, $ticket_department)) {
+                $ticket_section = '';
+            }
+        } else {
+            $ticket_section = '';
+        }
         //check empty form
         if (!empty($ticket_subject) && !empty($ticket_content)) {
             if (strlen($ticket_subject) < 200 && strlen($ticket_content) < 1000) {
@@ -51,7 +60,7 @@ if ($ticket_id != 00) {
                 } else {
                     $status = 1;
                 }
-                $ticket_id = Hsupport_Admin::insert_ticket_database($ticket_subject, $user_id, $status);
+                $ticket_id = Hsupport_Admin::insert_ticket_database($ticket_subject, $user_id, $status, $ticket_section);
                 $insert_ticket_database = Hsupport_Admin::insert_ticket_answer_database($ticket_id, $user_id, $ticket_content);
                 wp_redirect(home_url() . "/my-account/tickets/" . @$ticket_id);
             } else {
@@ -66,8 +75,6 @@ if ($has_setting_cap && isset($_POST["close-ticket"])) {
     Hsupport_Admin::update_ticket_status_database($ticket_id, 0);
     wp_redirect(home_url() . "/my-account/tickets/" . @$ticket_id);
 }
-
-$ticket_department = get_field("ticket_department", "option");
 ?>
 <?php if (isset($errors) && !empty($errors)) { ?>
     <?php foreach ($errors as $key => $value) {
@@ -86,7 +93,7 @@ $ticket_department = get_field("ticket_department", "option");
             <span class="text-[14px] text-[#4e6b6b] font-bold mr-auto 2xl:text-[13px] a-md:mr-0">
                 <?= @esc_attr(Hsupport_Admin::get_status_phrase($ticket_main->status)) ?>
             </span>
-            <span class="text-[14px] text-[#4e6b6b] font-bold 2xl:text-[13px]">بخش پشتیبانی</span>
+            <span class="text-[14px] text-[#4e6b6b] font-bold 2xl:text-[13px]"><?= @esc_attr($ticket_main->section) ?></span>
             <div class="flex items-center gap-2">
                 <span class="text-[12px] text-[#799696] font-bold">تاریخ ثبت</span>
                 <span class="text-[15px] text-[#4e6b6b] font-bold 2xl:text-[13px]"><?= @esc_attr(get_persian_post_date("d . m . Y", $ticket_main->created_at)) ?></span>
@@ -129,7 +136,7 @@ $ticket_department = get_field("ticket_department", "option");
                     <input name="ticket-subject" type="text" placeholder="عنوان تیکت" class='text-[13px] text-[#6c8c8c] font-bold border border-[#d6e5e5] px-5 py-5 rounded-2xl col-span-2 focus:outline-none tab:col-span-3'>
                     <?php if (isset($ticket_department) && !empty($ticket_department)) { ?>
                         <div class="col-span-1 tab:col-span-3">
-                            <select name="" id="" class="select2">
+                            <select name="ticket-section" class="select2">
                                 <?php foreach ($ticket_department as $key => $value) { ?>
                                     <option value="<?= @$value ?>"><?= @$value ?></option>
                                 <?php } ?>
@@ -140,8 +147,8 @@ $ticket_department = get_field("ticket_department", "option");
                 <textarea name="ticket-content" type="text" placeholder="لطفا پاسخ جدید خود را اینجا وارد نمایید ..." class='text-[13px] text-[#819e9e] font-bold border border-[#d6e5e5] px-5 py-9 rounded-2xl col-span-3 min-h-[250px] outline-none'></textarea>
             </div>
             <div class="flex justify-between items-start gap-4 md:flex-col md:gap-4 tab:flex-col">
-                <div class="flex items-start gap-3 md:w-full">
-                    <!-- <span class="copy-add-file-upload shadow-send-tickt border border-[#e7f2f2] text-[#233564] text-[14px] rounded-2xl bg-white flex cursor-pointer px-7 py-5">افزودن</span> -->
+                <!-- <div class="flex items-start gap-3 md:w-full">
+                    <span class="copy-add-file-upload shadow-send-tickt border border-[#e7f2f2] text-[#233564] text-[14px] rounded-2xl bg-white flex cursor-pointer px-7 py-5">افزودن</span>
                     <div class="flex items-center flex-col gap-3  md:grow ListTicktFile ">
                         <label for="file-tickt-1" class="item-file shadow-send-tickt flex items-center justify-between gap-3 px-7 py-[21px] border border-[#e7f2f2] rounded-2xl bg-white min-w-[230px] cursor-pointer md:w-full md:min-w-0 tab:min-w-0">
                             <span class="text-[12px] text-[#233564] font-bold">فایل خود را انتخاب کنید</span>
@@ -149,7 +156,7 @@ $ticket_department = get_field("ticket_department", "option");
                             <input id="file-tickt-1" type="file" class="hidden" name="file-tickt[]">
                         </label>
                     </div>
-                </div>
+                </div> -->
                 <button name="send-ticket" type="submit" class="drop-shadow-submit-panel text-[16px] text-[#ffffff] font-bold bg-[#233564] rounded-[16px] px-10 py-[18px] tab:py-4">ارســـال</button>
             </div>
         </form>

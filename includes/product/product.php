@@ -592,7 +592,8 @@ function function_action_price_chart() {
                 'price' => number_format($latest_price),
                 'date' => get_persian_post_date('d . m . Y', $item->created_at),
                 'price_change' => $price_change,
-                'percentage_change' => abs(customRoundHalfUp($percentage_change))
+                'percentage_change' => abs(customRoundHalfUp($percentage_change)),
+                'price_difference' => number_format($price_difference)
             ];
         }
         $data = array(

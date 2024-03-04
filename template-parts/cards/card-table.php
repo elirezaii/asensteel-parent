@@ -104,8 +104,10 @@ if (empty($pic_producer)) {
         ?>
             <tr class="text-[13px] text-[#233564] font-bold text-center row-product item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>">
                 <td class="py-[19px] text-right">
-                    <a href="<?= get_the_permalink() ?>" class="line-clamp-1 text-[13px] min-w-[140px] flex items-center gap-2 whitespace-nowrap">
-                        <?= title_generator(get_the_title(), 'text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[2px] pb-[1px] leading-[0.7]') ?>
+                    <a href="<?php the_permalink() ?>" class="title line-clamp-1 text-[13px] max-w-[140px] min-w-[110px]">
+                        <span class="line-clamp-1">
+                            <?= title_generator(get_the_title(), 'text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[2px] pb-[1px] leading-[0.7]') ?>
+                        </span>
                     </a>
                 </td>
                 <?php

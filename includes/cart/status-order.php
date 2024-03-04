@@ -71,13 +71,16 @@ function display_custom_archive_states($states, $statuses) {
     return $states;
 }
 
+
+
 function get_list_order_status() {
     return array(
-        'af-awaiting-call' => array('name' => 'af-awaiting-call', 'label' => 'در انتظار تماس کارشناس', 'color' => 'yellow'),
-        'af-called' => array('name' => 'af-called', 'label' => 'تماس گرفته شده', 'color' => 'green'),
-        'af-processing' => array('name' => 'af-processing', 'label' => 'در حال انجام', 'color' => 'blue'),
-        'af-awaiting-payment' => array('name' => 'af-awaiting-payment', 'label' => 'در انتظار پرداخت', 'color' => 'yellow'),
-        'af-delivered' => array('name' => 'af-delivered', 'label' => 'تحویل داده شده', 'color' => 'green'),
+        'af-awaiting-call' => array('name' => 'af-awaiting-call', 'label' => 'در حال برسی', 'step' => 'بررسی درخــواست توسط کارشناسان', 'color' => 'yellow', 'icon' => "call"),
+        'af-invoice-issuance' => array('name' => 'af-invoice-issuance', 'label' => 'صدور پیش فاکتور', 'step' => 'صدور پیش فاکتــــــــــور', 'color' => 'blue', 'icon' => "upload"),
+        'af-prepayment' => array('name' => 'af-prepayment', 'label' => 'پرداخت پیــش پرداخت', 'step' => 'پرداخت آنلاین پیــش پرداخت', 'color' => 'yellow', 'icon' => "wallet"),
+        'af-coordination-settlement' => array('name' => 'af-coordination-settlement', 'label' => 'تســویه بـــار', 'step' => 'تایید سفارشو تســویه بـــار', 'color' => 'green', 'icon' => "download"),
+        'af-loading' => array('name' => 'af-loading', 'label' => 'بارگیری و حمل کالا', 'step' => 'بارگیری و حمل کالا (صـدور بــــارنــــامه)', 'color' => 'green', 'icon' => "map"),
+        'af-official-bill' => array('name' => 'af-official-bill', 'label' => 'صدور فاکتور رســـمی', 'step' => 'صدور فاکتور رســـمی', 'color' => 'green', 'icon' => "map"),
     );
 }
 // Define custom statuses

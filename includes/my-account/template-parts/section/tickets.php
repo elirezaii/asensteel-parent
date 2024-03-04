@@ -72,7 +72,7 @@ $fillter = [
                 <tbody>
                     <?php foreach ($get_ticket["list"] as $key => $ticket) {
                     ?>
-                        <tr class="border-b border-[#d5e6e6]">
+                        <tr class="border-b border-[#d5e6e6] text-[14px] text-[#233564] font-bold">
                             <td class='text-[15px] text-[#233564] font-bold py-[30px] tab:py-5'>
                                 <?= @esc_attr($ticket->id) ?>
                             </td>
@@ -82,7 +82,7 @@ $fillter = [
                                 </a>
                             </td>
                             <td>
-                                <?= @esc_attr(get_persian_post_date("Y.m.d", $ticket->created_at)) ?>
+                                <?= @esc_attr($ticket->section) ?>
                             </td>
                             <td class='status-ticket text-[14px] font-bold status_<?= @esc_attr($ticket->status) ?>'>
                                 <?= @esc_attr(Hsupport_Admin::get_status_phrase($ticket->status)) ?>

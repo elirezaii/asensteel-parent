@@ -1519,7 +1519,6 @@ table.product-list .dataTables_empty {
 .rank-math-breadcrumb p i {
   font-size: 7px;
   color: #c2d7d7;
-  margin: 0 10px;
 }
 
 .rank-math-breadcrumb p svg {
@@ -1857,6 +1856,18 @@ s .list-access-single-blog .item:first-child {
   padding-top: 0;
 }
 
+.list-filter-item.panel-f li .item {
+  padding-bottom: 2px !important;
+  padding-top: 0 !important;
+}
+.list-filter-item.panel-f li .item::before {
+  border-radius: 8px;
+  filter: drop-shadow(0px 2px 0px rgba(62, 108, 108, 0.23));
+  background-color: #ffffff;
+  margin-left: 12px;
+  color: #c3dede;
+}
+
 .list-filter-item input:checked + .item::before {
   outline: 1px solid transparent;
   background-color: #0de692;
@@ -2062,15 +2073,17 @@ s .list-access-single-blog .item:first-child {
   filter: drop-shadow(0px 2px 0px rgba(62, 108, 108, 0.23));
 }
 
+.step-by-step-cart.cart-c .item {
+  padding: 0 20px;
+  border-bottom: unset !important;
+}
+
 .step-by-step-cart .item {
   color: #233564;
   padding: 28px 20px;
 }
 .step-by-step-cart .item.active ~ .item {
   color: #8890a5;
-}
-.step-by-step-cart .item.active {
-  grid-column: span 2/span 2;
 }
 .step-by-step-cart .item:first-child {
   border-right: unset;
@@ -3063,4 +3076,45 @@ input:checked + .item-special-fillter::before {
 }
 .status-ticket.status_0 {
   color: #93a5a5;
+}
+
+.box-change-price-chart {
+  background-color: #afb2b9;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 25px;
+  border-radius: 12px;
+  color: #fff;
+}
+.box-change-price-chart .price {
+  font-size: 13px;
+}
+.box-change-price-chart .percent {
+  font-size: 13px;
+}
+.box-change-price-chart .navasan-icon {
+  font-size: 5px;
+  color: #fff;
+}
+.box-change-price-chart .icon-percent {
+  font-size: 7px;
+}
+.box-change-price-chart.decrease {
+  background: #f23248;
+}
+.box-change-price-chart.decrease .status-icon::before {
+  content: "\e90b";
+}
+.box-change-price-chart.increase {
+  background: #29cd8d;
+}
+.box-change-price-chart.increase .status-icon::before {
+  content: "\e95b";
+}
+
+.home-breadcrumb-icon {
+  font-size: 13px !important;
+  color: #c2d7d7;
 }/*# sourceMappingURL=style-custom.css.map */

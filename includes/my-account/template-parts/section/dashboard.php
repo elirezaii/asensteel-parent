@@ -37,8 +37,10 @@ if ($list_save) {
                     $query_orders->the_post();
                     $total_order = get_post_meta(get_the_ID(), 'total_order', true);
                     $list_cat = json_decode(get_post_meta(get_the_ID(), 'list_cat_order', true), true);
+                    $link = home_url() . "/my-account/orders/" . get_the_ID();
                 ?>
-                    <li class="item rounded-[12px] border border-[#ddecec] bg-white px-6 py-4 flex items-center gap-6 a-md:flex-col a-md:gap-2">
+                    <li class="item relative rounded-[12px] border border-[#ddecec] bg-white px-6 py-4 flex items-center gap-6 a-md:flex-col a-md:gap-2">
+                        <a href="<?= @$link ?>" class="absolute left-0 right-0 bottom-0 top-0"></a>
                         <span class="text-[13px] text-[#4e6b6b] font-bold ml-4"><?php the_ID() ?></span>
                         <?php if (!empty($list_cat) && is_array($list_cat)) { ?>
                             <ul class="text-[12px] text-[#4e6b6b] font-bold flex items-center list-cat-quick">
@@ -52,7 +54,7 @@ if ($list_save) {
                             <ins class="text-[14px] text-[#233564] font-bold no-underline"><?= @number_format($total_order) ?></ins>
                             <span class="text-[12px] text-[#233564] font-bold">تومان</span>
                         </div>
-                        <a href="<?= home_url() . "/my-account/orders/" . get_the_ID() ?>" class="text-[13px] text-[#233564] font-bold">جزئیات</a>
+                        <a href="<?= @$link ?>" class="text-[13px] text-[#233564] font-bold">جزئیات</a>
                     </li>
                 <?php }
                 wp_reset_query();

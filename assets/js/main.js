@@ -1291,8 +1291,11 @@ if ($(".login-info").length) {
 
     $(".login-password .send-code").click(function (e) {
         e.preventDefault();
+        let mobile = $("input[name=mobile]").val()
         let args = {
-            'data': {}
+            'data': {
+                mobile
+            }
         }
         $(".login-password").hide();
         $(".login-code").show();
@@ -1745,8 +1748,11 @@ if ($(".access-mobile").length) {
         var windowHeight = $(window).height();
         var documentHeight = $(document).height();
         var scrollTop = $(window).scrollTop();
-        if ((windowHeight + scrollTop) >= documentHeight) {
+        console.log((windowHeight + scrollTop));
+        console.log((documentHeight));
+        if ((windowHeight + scrollTop) + 10 >= documentHeight) {
             $(".access-mobile").addClass("hide");
+            console.log("sss");
         } else {
             $(".access-mobile ").removeClass("hide");
         }
@@ -2134,3 +2140,248 @@ $(".item-address-panel").click(function (params) {
     };
     active_adress(args);
 })
+
+
+
+
+//chart
+const getOrCreateTooltip = (chart) => {
+    let tooltipEl = chart.canvas.parentNode.querySelector('div');
+
+    if (!tooltipEl) {
+        tooltipEl = document.createElement('div');
+        tooltipEl.style.opacity = 1;
+        tooltipEl.style.pointerEvents = 'none';
+        tooltipEl.style.position = 'absolute';
+        // tooltipEl.style.transform = 'translate(-50%, 0)';
+        tooltipEl.style.transition = 'all .1s ease';
+        const table = document.createElement('table');
+        table.style.margin = '0px';
+        tooltipEl.appendChild(table);
+        chart.canvas.parentNode.appendChild(tooltipEl);
+    }
+
+    return tooltipEl;
+};
+
+const externalTooltipHandler = (context) => {
+    // Tooltip Element
+    const { chart, tooltip } = context;
+    const tooltipEl = getOrCreateTooltip(chart);
+    let data = tooltip.dataPoints[0];
+    let attr = tooltip.body[0].lines[0];
+    // Hide if no tooltip
+    if (tooltip.opacity === 0) {
+        tooltipEl.style.opacity = 0;
+        return;
+    }
+
+    // Set Text
+    if (tooltip.body && attr) {
+        const titleLines = tooltip.title || [];
+        const bodyLines = tooltip.body.map(b => b.lines);
+
+        let html = `<div class="box-change-price-chart p-3 rounded-xl ${attr.price_change}">
+                        <span class="flex items-center justify-between gap-[2px]">
+                            <i class="icon-arrow-top-s status-icon navasan-icon"></i>
+                            <ins class="percent">${attr.percentage_change}</ins>
+                            <i class="icon-percent"></i>
+                        </span>
+                        <div class="flex items-center gap-1">
+                            <ins class="price">${(attr.price_difference)}</ins>
+                        </div>
+                    </div>
+                    `;
+
+        const tableRoot = tooltipEl.querySelector('table');
+        $(tableRoot).addClass("tooltipstyle")
+
+        // Remove old children
+        while (tableRoot.firstChild) {
+            tableRoot.firstChild.remove();
+        }
+
+        // Add new children
+        $(tableRoot).html(html)
+    }
+
+    const { offsetLeft: positionX, offsetTop: positionY } = chart.canvas;
+
+    // Display, position, and set styles for font
+    tooltipEl.style.opacity = 1;
+
+    // Calculate the left position for the tooltip
+    const tooltipWidth = tooltipEl.offsetWidth;
+    const chartWidth = chart.canvas.offsetWidth;
+    let leftPosition = positionX + tooltip.caretX - (tooltipWidth / 2);
+
+    // Check if the tooltip exceeds the chart's boundaries
+    if (leftPosition < 0) {
+        leftPosition = 0;
+    } else if (leftPosition + tooltipWidth > chartWidth) {
+        leftPosition = chartWidth - tooltipWidth;
+    }
+
+    tooltipEl.style.left = leftPosition + 'px';
+    tooltipEl.style.top = positionY + tooltip.caretY - 10 + 'px';
+};
+
+let moduleChangeChart = null;
+function CreatChartPriceHome(args) {
+    if (moduleChangeChart) {
+        moduleChangeChart.destroy();
+    }
+    let list = args.list_details;
+    const ctx = $('.ChangePriceChart-js');
+    let args_chart = {
+        type: 'line',
+        data: {
+            labels: args.labels,
+            datasets: [{
+                label: args.datasets.lable,
+                data: args.datasets.data,
+                pointBackgroundColor: 'transparent',
+                borderWidth: 2,
+                lineTension: 0.3,
+                pointRadius: 4,
+                pointHoverRadius: 4,
+                borderColor: '#e8ebf1',
+                pointBorderColor: 'rgb(0, 0, 0, 0)',
+                pointBackgroundColor: function (context) {
+                    let index = context.dataIndex;
+                    let value = context.dataset.data[index];
+                    let prevValue = context.dataset.data[index - 1]
+                    let nextValue = context.dataset.data[index + 1]
+                    if (index == 0) {
+                        return '#f3f4f7'
+                    } else {
+                        if (value > prevValue) {
+                            return '#1fcfa1'
+                        } else if (value < prevValue) {
+                            return '#f4065a'
+                        } else if (value == prevValue) {
+                            return "#8093ac"
+                        }
+                    }
+                }
+
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false,
+                },
+                tooltip: {
+                    intersect: false,
+                    mode: 'nearest',
+                    enabled: false,
+                    position: 'nearest',
+                    external: externalTooltipHandler,
+                    callbacks: {
+                        label: function (tooltipItem, data) {
+                            if (list) {
+                                return [list[tooltipItem.label]]
+                            }
+                        }
+                    }
+                },
+            },
+
+            scales: {
+                y: {
+                    // display: false,
+                    beginAtZero: false,
+                    grid: {
+                        display: true,
+                        tickColor: '#ffffff'
+                    },
+                    ticks: {
+                        display: false,
+                        color: function (item) {
+                            if (item.index % 2 == 0) {
+                                return "#1f4983"
+                            } else {
+                                return "#9babc1"
+                            }
+
+                        },
+                        font: {
+                            // family: 'YekanBakh',
+                            size: 12,
+                            weight: '700',
+                        },
+                    },
+                    border: {
+                        display: false
+                    }
+                },
+                x: {
+                    // display: false,
+                    grid: {
+                        display: true,
+                    },
+                    border: {
+                        display: false
+                    },
+                    ticks: {
+                        display: false,
+                        color: '#1f4983',
+                        font: {
+                            // family: 'YekanBakh',
+                            size: 14,
+                            weight: '700'
+                        },
+                        // padding: 20,
+                    },
+                }
+            },
+
+        }
+    };
+    moduleChangeChart = new Chart(ctx, args_chart);
+}
+
+function ajax_chart(args) {
+    $.ajax(theme_data.ajax_url, {
+        dataType: 'json',
+        data: args,
+        method: "POST",
+        async: false,
+        success: function (data, status, xhr) {
+            let list = data.data;
+            CreatChartPriceHome(list)
+        },
+        error: function (jqXhr, textStatus, errorMessage) { // error callback 
+            console.log(jqXhr, textStatus, errorMessage);
+        }
+    })
+}
+
+if ($(".ChangePriceChart").length) {
+    let product_id = $(".ChangePriceChart").attr("data-product-id")
+    if (product_id && product_id != 0) {
+        let data = {
+            "action": 'action_price_chart',
+            'product_id': product_id,
+        }
+        ajax_chart(data)
+    }
+}
+
+$(".row-product .chart-event").click(function (e) {
+    let product_id = $(this).parents(".row-product ").attr("data-id")
+    let title = $(this).parents(".row-product").find("td .title").text()
+    $(".title-chart").text(title)
+    $(".ChangePriceChart-js").attr("data-product-id", product_id)
+    if (product_id && product_id != 0) {
+        let data = {
+            "action": 'action_price_chart',
+            'product_id': product_id,
+        }
+        ajax_chart(data)
+    }
+})
+

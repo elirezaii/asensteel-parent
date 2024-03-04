@@ -133,7 +133,7 @@ $banner = get_field("banner");
             <?php } ?>
             <div class="box-map relative rounded-xl overflow-hidden grow">
                 <?php if (isset($list_map[0]) && !empty($list_map[0])) { ?>
-                    <div id="mapcontact" class="w-full h-full max-h-[600px] min-h-[400px]" data-lat="<?= @$list_map[0]['lat'] ?>" data-lng="<?= @$list_map[0]['lng'] ?>">
+                    <div id="mapcontact" class="w-full h-full max-h-[600px] min-h-[400px]" data-pic="<?= THEME_URL ?>/assets/img/map.png" data-lat="<?= @$list_map[0]['lat'] ?>" data-lng="<?= @$list_map[0]['lng'] ?>">
                     </div>
                     <div class="h-[53px] flex items-stretch gap-3 absolute left-7 right-7 bottom-7 z-[999] list-direction-map tab:flex-wrap tab:h-max tab:justify-center">
                         <a href="<?= @esc_attr($list_map[0]['balad']) ?>" target="_blank" rel="noreferrer nofollow noopener" class="balad flex items-center justify-center p-2 bg-white rounded-xl shadow-[0px_2px_0px_0px_#DDE4ED80] w-[56px]">

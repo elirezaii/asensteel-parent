@@ -1,12 +1,8 @@
 <?php
 $errors = [];
 $success = [];
-$email = get_user_meta($user_id, "email", true);
-$mobile = get_user_meta($user_id, "mobile", true);
-$state = get_user_meta($user_id, "state", true);
-$city = get_user_meta($user_id, "city", true);
-$postal_code = get_user_meta($user_id, "postal_code", true);
-$address = get_user_meta($user_id, "address", true);
+$list_social_connect = ['telegram', 'whatsapp'];
+
 if (isset($_POST["submit_edit_account"]) && isset($_POST["token"]) && get_csrf_token() == $_POST["token"]) {
     if (isset($_POST['displayname']) && !empty($_POST['displayname'])) {
         $data = $_POST['displayname'];
@@ -22,6 +18,7 @@ if (isset($_POST["submit_edit_account"]) && isset($_POST["token"]) && get_csrf_t
     }
 
     if (isset($_POST['email']) && !empty($_POST['email'])) {
+        $email = get_user_meta($user_id, "email", true);
         $data = $_POST['email'];
         if (is_email($data)) {
             if ($email != $data) {
@@ -34,6 +31,7 @@ if (isset($_POST["submit_edit_account"]) && isset($_POST["token"]) && get_csrf_t
     }
 
     if (isset($_POST['mobile']) && !empty($_POST['mobile'])) {
+        $mobile = get_user_meta($user_id, "mobile", true);
         $data = $_POST['mobile'];
         if (validatePhoneNumber($data)) {
             if ($mobile != $data) {
@@ -47,6 +45,7 @@ if (isset($_POST["submit_edit_account"]) && isset($_POST["token"]) && get_csrf_t
 
     if (isset($_POST['state']) && !empty($_POST['state'])) {
         $data = $_POST['state'];
+        $state = get_user_meta($user_id, "state", true);
         $len = mb_strlen($data, 'utf-8');
         if ($len > 3 && $len < 100) {
             if ($state != $data) {
@@ -60,6 +59,7 @@ if (isset($_POST["submit_edit_account"]) && isset($_POST["token"]) && get_csrf_t
 
     if (isset($_POST['city']) && !empty($_POST['city'])) {
         $data = $_POST['city'];
+        $city = get_user_meta($user_id, "city", true);
         $len = mb_strlen($data, 'utf-8');
         if ($len > 3 && $len < 100) {
             if ($city != $data) {
@@ -73,6 +73,7 @@ if (isset($_POST["submit_edit_account"]) && isset($_POST["token"]) && get_csrf_t
 
     if (isset($_POST['postal_code']) && !empty($_POST['postal_code'])) {
         $data = $_POST['postal_code'];
+        $postal_code = get_user_meta($user_id, "postal_code", true);
         $len = mb_strlen($data, 'utf-8');
         if ($len == 10) {
             if ($postal_code != $data) {
@@ -84,9 +85,19 @@ if (isset($_POST["submit_edit_account"]) && isset($_POST["token"]) && get_csrf_t
         }
     }
 
+    if (isset($_POST['social_connect']) && !empty($_POST['social_connect'])) {
+        $data = $_POST['social_connect'];
+        $filtered_data = array_intersect($data, $list_social_connect);
+        if (!empty($filtered_data)) {
+            update_user_meta($user_id, 'social_connect', json_encode($filtered_data));
+            $success[] = ' دریافت اعلانات از طریق بروزرسانی شد ';
+        }
+    }
+
 
     if (isset($_POST['address']) && !empty($_POST['address'])) {
         $data = $_POST['address'];
+        $address = get_user_meta($user_id, "address", true);
         $len = mb_strlen($data, 'utf-8');
         if ($len > 4 && $len < 200) {
             if ($address != $data) {
@@ -100,8 +111,6 @@ if (isset($_POST["submit_edit_account"]) && isset($_POST["token"]) && get_csrf_t
 
     regenerate_csrf_token();
 }
-
-
 
 if (isset($_POST["change_password"]) && isset($_POST["token"]) && get_csrf_token() == $_POST["token"]) {
     $new_password = $_POST["new_password"];
@@ -122,6 +131,14 @@ if (isset($_POST["change_password"]) && isset($_POST["token"]) && get_csrf_token
     }
     regenerate_csrf_token();
 }
+
+$email = get_user_meta($user_id, "email", true);
+$mobile = get_user_meta($user_id, "mobile", true);
+$state = get_user_meta($user_id, "state", true);
+$city = get_user_meta($user_id, "city", true);
+$postal_code = get_user_meta($user_id, "postal_code", true);
+$address = get_user_meta($user_id, "address", true);
+$social_connect = get_user_meta($user_id, "social_connect", true) ? json_decode(get_user_meta($user_id, "social_connect", true)) : '';
 
 ?>
 <?php if (isset($errors) && !empty($errors)) { ?>
@@ -149,8 +166,22 @@ if (isset($_POST["change_password"]) && isset($_POST["token"]) && get_csrf_token
             <input name="city" type="text" value="<?= @esc_attr($city) ?>" placeholder="شهــــر" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
             <input name="postal_code" type="text" value="<?= @esc_attr($postal_code) ?>" placeholder="کدپستی" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
             <input name="address" type="text" value="<?= @esc_attr($address) ?>" placeholder="آدرس" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none col-span-2'>
-            <div class="bg-[#eff6f6] rounded-[16px] border border-[#eff6f6] text-[13px] text-[#6c8c8c] px-5 flex items-center tab:cols-span-2">
+            <div class="bg-[#eff6f6] rounded-[16px] border border-[#eff6f6] text-[13px] text-[#6c8c8c] px-5 flex items-center gap-7 tab:cols-span-2">
                 دریافت اعلانات از طریق
+                <ul class="list-filter-item panel-f flex items-center gap-6">
+                    <li>
+                        <input name="social_connect[]" type="checkbox" id="telegram" class="hidden" value="telegram" <?= in_array('telegram', $social_connect) ? "checked" : '' ?>>
+                        <label for="telegram" class="item line-clamp-1 flex items-center">
+                            <span class="line-clamp-1 text-[13px] text-[#435c5c]">تلگرام</span>
+                        </label>
+                    </li>
+                    <li>
+                        <input name="social_connect[]" type="checkbox" id="whatsapp" class="hidden" value="whatsapp" <?= in_array('whatsapp', $social_connect) ? "checked" : '' ?>>
+                        <label for="whatsapp" class="item line-clamp-1 flex items-center">
+                            <span class="line-clamp-1 text-[13px] text-[#435c5c]">واتساپ</span>
+                        </label>
+                    </li>
+                </ul>
             </div>
         </div>
         <?= csrf_field() ?>

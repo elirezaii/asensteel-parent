@@ -99,7 +99,7 @@ if (isset($_POST) && isset($_POST["token"]) && get_csrf_token() == $_POST["token
     <form action="" method="post">
         <div class="grid grid-cols-3 gap-6 mb-10 ml:mb-4 ml:flex ml:flex-col">
             <div class="relative col-span-2">
-                <div data-lat="<?= @esc_attr($current_address['lat']) ?>" data-lng="<?= @esc_attr($current_address['lng']) ?>" class="map_location w-full min-h-[473px] rounded-2xl ml:min-h-[300px]">
+                <div data-pic="<?= THEME_URL ?>/assets/img/map.png" data-lat="<?= @esc_attr($current_address['lat']) ?>" data-lng="<?= @esc_attr($current_address['lng']) ?>" class="map_location w-full min-h-[473px] rounded-2xl ml:min-h-[300px]">
                 </div>
                 <span class="current_location absolute bottom-6 right-6 z-[999] text-[15px] text-[#ffffff] font-bold bg-[#2b4e85] rounded-xl px-5 py-4 shadow-[0px_3px_8px_0px_#2b4e8559] cursor-pointer">موقعیت
                     اکنون</span>

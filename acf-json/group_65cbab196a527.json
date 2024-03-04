@@ -2642,6 +2642,43 @@
             "layout": "vertical",
             "toggle": 0,
             "custom_choice_button_text": "درج انتخاب جدید"
+        },
+        {
+            "key": "field_65e5f81b17b74",
+            "label": "تنظیمات پنل پیامکی",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_65e5f80817b73",
+            "label": "API پنل پیامکی",
+            "name": "api_sms",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -2662,5 +2699,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1709547778
+    "modified": 1709570102
 }

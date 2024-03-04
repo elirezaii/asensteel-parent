@@ -44,3 +44,26 @@ function custom_menu_item_output($item_output, $item, $depth, $args) {
     return $item_output;
 }
 add_filter('walker_nav_menu_start_el', 'custom_menu_item_output', 10, 4);
+
+
+add_filter('rank_math/frontend/breadcrumb/settings', function ($settings) {
+    $settings = array(
+        'separator'      => '<i class="icon-arrrow-left"></i>',
+    );
+    return $settings;
+});
+
+/**
+ * Filter to change breadcrumb strings.
+ *
+ * @param  array $settings Breadcrumb Strings.
+ * @return array $strings.
+ */
+add_filter('rank_math/frontend/breadcrumb/strings', function ($strings) {
+    if (get_post_type() == 'product') {
+        $strings = array(
+            'prefix' => '<i class="icon-home home-breadcrumb-icon"></i>',
+        );
+    }
+    return $strings;
+});

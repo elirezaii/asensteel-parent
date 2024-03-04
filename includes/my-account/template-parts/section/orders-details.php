@@ -13,6 +13,7 @@ $order_items = get_post_meta($order_id, 'list_product', true);
 $order_items = json_decode($order_items);
 $get_list_order_status = get_list_order_status();
 $list_cat = json_decode(get_post_meta($order_id, 'list_cat_order', true), true);
+$get_list_order_status = get_list_order_status();
 ?>
 <div class="drop-shadow-content-sidebar py-12 mb-9 tab:py-7">
     <div class="flex items-center gap-5 pb-11 mb-8 border-b border-[#d5e6e6] mx-11 tab:mx-4 tab:mb-4 tab:pb-4">
@@ -51,62 +52,32 @@ $list_cat = json_decode(get_post_meta($order_id, 'list_cat_order', true), true);
             <span class='text-[14px] text-[#233564] font-bold'><?= @$get_list_order_status[get_post_status($order_id)]['label'] ?></span>
         </div>
     </div>
-    <div class="step-by-step-cart grid grid-flow-col border-y border-[#d5e6e6] mb-16 a-sxl:mb-5 a-sxl:grid-cols-4 a-sxl:grid-flow-dense tab:grid-cols-3">
-        <div class="item flex flex-col items-center justify-start gap-5 border-x border-[#d5e6e6]">
-            <i class="icon-document text-[20px]"></i>
-            <span class='text-[13px] font-bold text-center'>بررسی قیمت و
-                موجــــودی کالا</span>
+    <?php if ($get_list_order_status) { ?>
+        <div class="step-by-step-cart grid grid-cols-8 border-y border-[#d5e6e6] mb-16 a-sxl:mb-5 a-sxl:grid-cols-4 a-sxl:grid-flow-dense tab:grid-cols-3">
+            <div class="item flex flex-col items-center justify-start gap-5 border-x border-[#d5e6e6]">
+                <i class="icon-document text-[20px]"></i>
+                <span class='text-[13px] font-bold text-center'>بررسی قیمت و
+                    موجــــودی کالا</span>
+            </div>
+            <div class="item flex flex-col items-center justify-start gap-5 border-l border-[#d5e6e6]">
+                <i class="icon-document text-[20px]"></i>
+                <span class='text-[13px] font-bold text-center'>
+                    ثبت درخواست اسـتعلام
+                    سبــــد خرید
+                </span>
+            </div>
+            <?php foreach ($get_list_order_status as $key => $value) {
+            ?>
+                <div class="item flex flex-col items-center justify-start gap-5 border-l border-[#d5e6e6] <?= $key == get_post_status($order_id) ? "active" : "" ?>">
+                    <i class="icon-<?= @esc_attr($value['icon']) ?> text-[20px]"></i>
+                    <span class='text-[13px] font-bold text-center'>
+                        <?= @esc_attr($value['step']) ?>
+                    </span>
+                </div>
+            <?php } ?>
         </div>
-        <div class="item active flex flex-col items-center justify-start gap-5 border-l border-[#d5e6e6]">
-            <i class="icon-document text-[20px]"></i>
-            <span class='text-[13px] font-bold text-center'>
-                افـزودن بــه سبــــد خرید
-                ثبت درخواست اسـتعلام
-            </span>
-        </div>
-        <div class="item flex flex-col items-center justify-start gap-5 border-l border-[#d5e6e6]">
-            <i class="icon-document text-[20px]"></i>
-            <span class='text-[13px] font-bold text-center'>
-                بررسی درخــواست
-                توسط کارشناسان
-            </span>
-        </div>
-        <div class="item flex flex-col items-center justify-start gap-5 border-l border-[#d5e6e6]">
-            <i class="icon-document text-[20px]"></i>
-            <span class='text-[13px] font-bold text-center'>
-                صدور پیش
-                فاکتــــــــــور
-            </span>
-        </div>
-        <div class="item flex flex-col items-center justify-start gap-5 border-l border-[#d5e6e6]">
-            <i class="icon-document text-[20px]"></i>
-            <span class='text-[13px] font-bold text-center'>
-                پرداخت آنلاین
-                پیــش پرداخت
-            </span>
-        </div>
-        <div class="item flex flex-col items-center justify-start gap-5 border-l border-[#d5e6e6]">
-            <i class="icon-document text-[20px]"></i>
-            <span class='text-[13px] font-bold text-center'>
-                تایید سفارش
-                و تســویه بـــار
-            </span>
-        </div>
-        <div class="item flex flex-col items-center justify-start gap-5 border-l border-[#d5e6e6]">
-            <i class="icon-document text-[20px]"></i>
-            <span class='text-[13px] font-bold text-center'>
-                بارگیری و حمل کالا
-                (صـدور بــــارنــــامه)
-            </span>
-        </div>
-        <div class="item flex flex-col items-center justify-start gap-5 border-l border-[#d5e6e6]">
-            <i class="icon-document text-[20px]"></i>
-            <span class='text-[13px] font-bold text-center'>
-                دریــافت بــــار و
-                تکمیل سفارش </span>
-        </div>
-    </div>
-    <div class="flex items-center justify-between pl-28 lx:pl-10 a-md:flex-col a-md:pl-0">
+    <?php } ?>
+    <div class="flex items-center justify-between pl-28 lx:pl-10 a-md:flex-col a-md:pl-0 mb-9">
         <table class="table-product-panel" style="width: 100%;">
             <thead class='text-[13px] text-[#86a4a4] font-bold'>
                 <th class="py-3 px-12 whitespace-nowrap">لیست محصولات</th>
@@ -143,5 +114,10 @@ $list_cat = json_decode(get_post_meta($order_id, 'list_cat_order', true), true);
             </tbody>
         </table>
         <i class="icon-document text-[#f2f8f8] text-[135px] a-md:hidden"></i>
+    </div>
+    <div class="flex items-center gap-5 flex-wrap mx-11 tab:mx-4 a-md:gap-2 a-md:justify-center">
+        <span class='text-[14px] text-[#ffffff] font-bold rounded-[12px] bg-[#233564] px-5 py-4 a-md:px-3'>مشاهده پیش فاکتور </span>
+        <span class='text-[14px] text-[#ffffff] font-bold rounded-[12px] bg-[#0cc574] px-6 py-4 a-md:px-3'>پرداخت آنلاین </span>
+        <span class='text-[14px] text-[#a2bdbd] font-bold rounded-[12px] bg-[#fff] border border-[#ddecec] px-6 py-4 a-md:px-3'>Connect To Ton Coin</span>
     </div>
 </div>

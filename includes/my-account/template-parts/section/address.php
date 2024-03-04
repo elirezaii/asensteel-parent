@@ -35,7 +35,7 @@ $active_address = get_user_meta(get_current_user_id(), 'active_address', true);
                             </a>
                         </div>
                     </div>
-                    <div data-lat="<?= @esc_attr($item['lat']) ?>" data-lng="<?= @esc_attr($item['lng']) ?>" class="map_location w-[375px] h-[174px] lg:w-[240px] md:w-full rounded-[10px] bg-[#233564] a-lg:w-full a-lg:mb-5">
+                    <div data-pic="<?= THEME_URL ?>/assets/img/map.png"  data-lat="<?= @esc_attr($item['lat']) ?>" data-lng="<?= @esc_attr($item['lng']) ?>" class="map_location w-[375px] h-[174px] lg:w-[240px] md:w-full rounded-[10px] bg-[#233564] a-lg:w-full a-lg:mb-5">
                     </div>
                 </li>
             <?php } ?>
