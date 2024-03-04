@@ -7,7 +7,7 @@ $args = array(
     'meta_key' => 'user_id',
     'meta_value' => $user_id,
     'meta_compare' => '=',
-    'posts_per_page' => 1,
+    'posts_per_page' => 6,
     'paged' => $page ? $page : 1
 );
 if ($post_status == 'all') {
@@ -27,13 +27,15 @@ $query_orders = new WP_Query($args);
                 <span class="text text-[13px] text-[#6c8c8c] font-bold">همه</span>
                 <i class="icon-arrow-btn text-[7px] text-[#233564]"></i>
             </div>
-            <ul class="tab-title-select panel-order flex items-center">
-                <li><a class='item text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $post_status == 'all' ? "active" : '' ?>' href="<?= add_query_arg('post_status', 'all', home_url() . "/my-account/orders") ?>"><?= @$value['label'] ?>همه</a></li>
-                <?php foreach ($get_list_order_status as $key => $value) {
-                ?>
-                    <li><a class='item text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $post_status == $value['name'] ? "active" : '' ?>' href="<?= add_query_arg('post_status', $value['name'], home_url() . "/my-account/orders") ?>"><?= @$value['label'] ?></a></li>
-                <?php } ?>
-            </ul>
+            <?php if (isset($get_list_order_status) && !empty($get_list_order_status)) { ?>
+                <ul class="tab-title-select panel-order flex items-center">
+                    <li><a class='item text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $post_status == 'all' ? "active" : '' ?>' href="<?= add_query_arg('post_status', 'all', home_url() . "/my-account/orders") ?>"><?= @$value['label'] ?>همه</a></li>
+                    <?php foreach ($get_list_order_status as $key => $value) {
+                    ?>
+                        <li><a class='item text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $post_status == $value['name'] ? "active" : '' ?>' href="<?= add_query_arg('post_status', $value['name'], home_url() . "/my-account/orders") ?>"><?= @$value['label'] ?></a></li>
+                    <?php } ?>
+                </ul>
+            <?php } ?>
         </div>
     </div>
     <?php if ($query_orders->have_posts()) { ?>

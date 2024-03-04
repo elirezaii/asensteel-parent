@@ -49,9 +49,10 @@ function func_wp_active_address() {
 add_action("wp_ajax_{$action_active_address}", 'func_wp_active_address');
 
 
-function get_address_uniq_id($url = null) {
+function extract_unique_param_id($url = null, $dynamic_pattern = null) {
     $url = $url == null ? $_SERVER['REQUEST_URI'] : $url;
     $pattern = '/\/address\/([^\/]+)/';
+    $pattern = '/\/' . ($dynamic_pattern ? $dynamic_pattern : 'address') . '\/([^\/]+)/';
     preg_match($pattern, $url, $matches);
     $address_id = $matches[1];
     return $address_id;

@@ -438,7 +438,7 @@ var tables = $('.table-order-panel').DataTable({
     // searching: false,
     lengthChange: false,
     info: false,
-    pageLength: 5,
+    pageLength: 999,
     "paging": false,
     responsive: true,
     columnDefs: [{
@@ -804,7 +804,14 @@ $("#mask-special").click(function () {
 
 })
 $("#mask , .close-box").click(function () {
-
+    $("#mask").fadeOut(500);
+    $("body").removeClass("overflow-hidden");
+    $(".box-poupup").removeClass("active");
+    $(".box-all-menu").removeClass("z99999");
+    $(".box-menu-absolute").fadeOut();
+    $(".box-hover-call-header-open").removeClass("active");
+    $(".box-search-ajax-main").fadeOut();
+    $(".box-all-search").removeClass('z99999');
 })
 $(".box-form-search input").on("click foucs", function () {
     $("#mask").fadeIn(500);

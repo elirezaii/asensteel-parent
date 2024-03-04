@@ -2276,7 +2276,8 @@ table.product-list {
         a {
             transition: all 0.3s;
 
-            &:hover {
+            &:hover,
+            &.active {
                 color: #233564;
 
                 i {
@@ -2296,6 +2297,7 @@ table.product-list {
                 padding-bottom: 0;
             }
         }
+
     }
 }
 
@@ -2463,7 +2465,8 @@ table.product-list {
         filter: drop-shadow(0px 2px 0px rgba(62, 108, 108, 0.23));
         transition: all 0.3s;
 
-        &:hover {
+        &:hover,
+        &.active {
             filter: drop-shadow(0px 2px 0px rgba(246, 250, 251, 0.23));
             background-color: #f6fafb;
         }
@@ -3327,6 +3330,18 @@ input:checked+.item-special-fillter::before {
     left: unset;
 }
 
+.item-ticket.supporter {
+    justify-content: end;
+    flex-direction: row-reverse;
+    align-items: end;
+    flex-direction: column;
+    gap: 13px;
+
+    .box-attach {
+        justify-content: end;
+    }
+}
+
 @media (max-width: 1499.98px) {
     .container-list-tab-p-index {
         grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -3710,4 +3725,17 @@ input:checked+.item-special-fillter::before {
         }
     }
 
+}
+
+
+.status-ticket {
+    color: #233564;
+
+    &.status_2 {
+        color: #06a35e;
+    }
+
+    &.status_0 {
+        color: #93a5a5;
+    }
 }

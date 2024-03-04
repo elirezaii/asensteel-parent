@@ -25,10 +25,10 @@ $list_navigation = [
         'title' => 'ویجت اعلان کاهش قیمت',
         'icon' => 'icon-statistics text-[10px] '
     ],
-    // 'tickets' => [
-    //     'title' => 'تیکت های پشتیبانی',
-    //     'icon' => 'icon-chat2 text-[15px]'
-    // ],
+    'tickets' => [
+        'title' => 'تیکت های پشتیبانی',
+        'icon' => 'icon-chat2 text-[15px]'
+    ],
     'edit-account' => [
         'title' => 'تنظیمات حساب کاربری',
         'icon' => 'icon-setting text-[17px]'

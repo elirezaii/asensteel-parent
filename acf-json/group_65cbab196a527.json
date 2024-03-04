@@ -2602,6 +2602,46 @@
             "max_size": "",
             "mime_types": "",
             "preview_size": "medium"
+        },
+        {
+            "key": "field_65e5a0a25dd25",
+            "label": "تنظیمات تیکت",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_65e5a0c05dd26",
+            "label": "دپارتمان تیکت",
+            "name": "ticket_department",
+            "aria-label": "",
+            "type": "checkbox",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": [],
+            "default_value": [],
+            "return_format": "value",
+            "allow_custom": 1,
+            "save_custom": 0,
+            "layout": "vertical",
+            "toggle": 0,
+            "custom_choice_button_text": "درج انتخاب جدید"
         }
     ],
     "location": [
@@ -2622,5 +2662,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1709305455
+    "modified": 1709547778
 }

@@ -91,3 +91,17 @@ function ivahid_scripts() {
     wp_localize_script('main', 'theme_data', $data);
 }
 add_action('wp_enqueue_scripts', 'ivahid_scripts', 999);
+
+
+function map_user_administrator_id($item) {
+    return ($item->ID);
+}
+function get_user_administrator_id() {
+    $get_user_administrator_id = get_users(
+        [
+            'role' => 'Administrator'
+        ]
+    );
+    $list_admin_user_id = array_map("map_user_administrator_id", $get_user_administrator_id);
+    return $list_admin_user_id;
+}

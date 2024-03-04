@@ -1,5 +1,5 @@
 <?php
-$address_id = get_address_uniq_id();
+$address_id = extract_unique_param_id();
 $get_address_User = get_user_meta(get_current_user_id(), 'list_address', true);
 $address_user = json_decode($get_address_User, JSON_UNESCAPED_UNICODE);
 $current_address = $address_user["$address_id"];

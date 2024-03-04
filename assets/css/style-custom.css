@@ -1890,10 +1890,10 @@ s .list-access-single-blog .item:first-child {
 .menu-sidebar-panel li a {
   transition: all 0.3s;
 }
-.menu-sidebar-panel li a:hover {
+.menu-sidebar-panel li a:hover, .menu-sidebar-panel li a.active {
   color: #233564;
 }
-.menu-sidebar-panel li a:hover i {
+.menu-sidebar-panel li a:hover i, .menu-sidebar-panel li a.active i {
   color: #233564;
 }
 .menu-sidebar-panel li:first-child a {
@@ -2037,7 +2037,7 @@ s .list-access-single-blog .item:first-child {
   filter: drop-shadow(0px 2px 0px rgba(62, 108, 108, 0.23));
   transition: all 0.3s;
 }
-.list-adress-panel > li:hover {
+.list-adress-panel > li:hover, .list-adress-panel > li.active {
   filter: drop-shadow(0px 2px 0px rgba(246, 250, 251, 0.23));
   background-color: #f6fafb;
 }
@@ -2756,6 +2756,17 @@ input:checked + .item-special-fillter::before {
   left: unset;
 }
 
+.item-ticket.supporter {
+  justify-content: end;
+  flex-direction: row-reverse;
+  align-items: end;
+  flex-direction: column;
+  gap: 13px;
+}
+.item-ticket.supporter .box-attach {
+  justify-content: end;
+}
+
 @media (max-width: 1499.98px) {
   .container-list-tab-p-index {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -3043,4 +3054,13 @@ input:checked + .item-special-fillter::before {
   .wave-footer img {
     margin-top: 2px;
   }
+}
+.status-ticket {
+  color: #233564;
+}
+.status-ticket.status_2 {
+  color: #06a35e;
+}
+.status-ticket.status_0 {
+  color: #93a5a5;
 }/*# sourceMappingURL=style-custom.css.map */
