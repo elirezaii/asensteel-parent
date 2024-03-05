@@ -166,7 +166,7 @@ $social_connect = get_user_meta($user_id, "social_connect", true) ? json_decode(
             <input name="city" type="text" value="<?= @esc_attr($city) ?>" placeholder="شهــــر" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
             <input name="postal_code" type="text" value="<?= @esc_attr($postal_code) ?>" placeholder="کدپستی" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
             <input name="address" type="text" value="<?= @esc_attr($address) ?>" placeholder="آدرس" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none col-span-2'>
-            <div class="bg-[#eff6f6] rounded-[16px] border border-[#eff6f6] text-[13px] text-[#6c8c8c] px-5 flex items-center gap-7 tab:cols-span-2">
+            <div class="bg-[#eff6f6] rounded-[16px] border border-[#eff6f6] text-[13px] text-[#6c8c8c] px-5 flex items-center gap-7 tab:col-span-2 tab:py-3">
                 دریافت اعلانات از طریق
                 <ul class="list-filter-item panel-f flex items-center gap-6">
                     <li>

@@ -5128,6 +5128,10 @@ video {
     grid-column: span 3 / span 3;
   }
 
+  .tab\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+
   .tab\:m-0 {
     margin: 0px;
   }
