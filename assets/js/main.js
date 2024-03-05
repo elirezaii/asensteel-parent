@@ -1644,7 +1644,8 @@ $('input[type="file"][name="file_attachment"]').on('change', function () {
 //ajax user update panel
 $(".quick_price_inquiry").submit(function (event) {
     event.preventDefault();
-    let form = $(this);
+    let form_parent = $(this);
+    console.log(form_parent);
     let receive_notifications_inquiry = [];
     let statue = true;
     $("input[name=receive_notifications_inquiry]").each(function () {
@@ -1690,14 +1691,15 @@ $(".quick_price_inquiry").submit(function (event) {
             processData: false,
             async: false,
             success(data) {
-                if (data.msg) {
-                    form.find(".send-request-success span").text(data.msg)
+                if (data.message) {
+                    form_parent.find(".send-request-success span").text(data.message)
                     if (data.success == true) {
-                        form.find(".send-request-success").addClass("success")
+                        form_parent.find(".send-request-success").addClass("success")
                     } else {
-                        form.find(".send-request-success").addClass("error")
+                        form_parent.find(".send-request-success").addClass("error")
                     }
-                    form.find(".send-request-success").addClass("active")
+                    form_parent.find(".send-request-success").addClass("active")
+                    form_parent.find(".send-request-success").removeClass("hidden")
                 }
             },
             error(error) {
@@ -1752,7 +1754,6 @@ if ($(".access-mobile").length) {
         console.log((documentHeight));
         if ((windowHeight + scrollTop) + 10 >= documentHeight) {
             $(".access-mobile").addClass("hide");
-            console.log("sss");
         } else {
             $(".access-mobile ").removeClass("hide");
         }
@@ -1795,14 +1796,15 @@ $(".quick-send-request").submit(function (e) {
             },
             async: false,
             success(data) {
-                if (data.msg) {
-                    form_action.find(".send-request-success span").text(data.msg)
+                if (data.message) {
+                    form_action.find(".send-request-success span").text(data.message)
                     if (data.success == true) {
                         form_action.find(".send-request-success").addClass("success")
                     } else {
                         form_action.find(".send-request-success").addClass("error")
                     }
                     form_action.find(".send-request-success").addClass("active")
+                    form_action.removeClass("hidden")
                 }
             },
             error(error) {

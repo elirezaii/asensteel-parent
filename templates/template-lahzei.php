@@ -5,7 +5,7 @@ get_header();
 <?php
 $get_list_updated_today = get_list_updated_date_range('', 20, 1);
 ?>
-<div class="container 2xl m-auto pt-10">
+<div class="container 2xl m-auto pt-10 a-md:pt-6">
 	<div class="flex items-center gap-7 pb-10 ml:pb-1 ml:flex-col ml:items-start ml:gap-3">
 		<div>
 			<nav aria-label="breadcrumbs" class="rank-math-breadcrumb">
@@ -38,7 +38,7 @@ $get_list_updated_today = get_list_updated_date_range('', 20, 1);
 	</div>
 </div>
 
-<main class="container 2xl m-auto py-12 ml:py-5 box-list-lahzei">
+<main class="container 2xl m-auto py-12 a-md:py-8 a-md:pt-6 box-list-lahzei">
 	<?php if (isset($get_list_updated_today) && !empty($get_list_updated_today)) {
 		$prev_time = date('Y.m.d', strtotime($get_list_updated_today[0]->created_at));
 	?>

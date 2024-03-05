@@ -33,7 +33,7 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
 ?>
 <?php get_header(); ?>
 <?php get_template_part('template-parts/poupup-add-product'); ?>
-<main class="container 2xl m-auto py-12">
+<main class="container 2xl m-auto py-12 a-md:py-8 a-md:pt-6">
     <div class="flex items-center gap-7 mb-10 a-xl:mb-4">
         <nav aria-label="breadcrumbs" class="rank-math-breadcrumb">
             <?php custom_display_breadcrumb() ?>

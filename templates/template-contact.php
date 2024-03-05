@@ -16,7 +16,7 @@ $banner = get_field("banner");
 ?>
 <?php get_header(); ?>
 
-<main class="container 2xl m-auto py-12">
+<main class="container 2xl m-auto py-12 a-md:py-8 a-md:pt-6">
     <div class="flex items-stretch gap-12 a-sxl:gap-5 lx:flex-col">
         <div class="grow">
             <div class="flex flex-col">

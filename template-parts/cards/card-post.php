@@ -5,7 +5,7 @@ $term = get_first_taxonomy_term(get_the_ID(), 'category');
     <a href="<?php the_permalink() ?>" class="pic bg-[#eee] rounded-[15px] h-[180px] overflow-hidden mb-7 flex">
         <?= get_the_post_thumbnail(get_the_ID(), 'full', ['class' => 'object-cover h-full w-full']) ?>
     </a>
-    <a href="<?php the_permalink() ?>" class='text-[18px] text-[#233564] font-bold mb-8 line-clamp-1 a-lg:text-[15px]'>
+    <a href="<?php the_permalink() ?>" class='text-[18px] text-[#233564] font-bold mb-8 line-clamp-1 a-lg:text-[15px] a-md:mb-4'>
         <?php the_title() ?>
     </a>
     <div class="flex items-stretch gap-2">

@@ -107,17 +107,15 @@ function func_quick_price_inquiry() {
     if (isset($mobile) && !empty($mobile)) {
         if (!validatePhoneNumber($mobile)) {
             // Invalid mobile number
-            $validation_result['status'] = false;
-            $validation_result['message'][] = '';
             $result = [
                 "success" => false,
-                "msg" => "فرمت شماره موبایل اشتباه است",
+                "message" => "فرمت شماره موبایل اشتباه است",
             ];
         }
     } else {
         $result = [
             "success" => false,
-            "msg" => " شماره موبایل نمی تواند خالی باشد",
+            "message" => " شماره موبایل نمی تواند خالی باشد",
         ];
     }
 
@@ -126,13 +124,13 @@ function func_quick_price_inquiry() {
         if (!($len > 2 && $len < 400)) {
             $result = [
                 "success" => false,
-                "msg" => 'نام نمایشی شما باید بیشتر از 2 کاراکتر و کمتر از 400 کاراکتر باشد',
+                "message" => 'نام نمایشی شما باید بیشتر از 2 کاراکتر و کمتر از 400 کاراکتر باشد',
             ];
         }
     } else {
         $result = [
             "success" => false,
-            "msg" => 'نام نمایشی نمی تواند خالی باشد',
+            "message" => 'نام نمایشی نمی تواند خالی باشد',
         ];
     }
 
@@ -226,12 +224,12 @@ function func_quick_price_inquiry() {
 
             $result = [
                 "success" => true,
-                "msg" => "درخواست شما با موفقیت ثبت شد کارشناسان ما به در اسرع وقت با شما تماس خواهند گرفت",
+                "message" => "درخواست شما با موفقیت ثبت شد کارشناسان ما به در اسرع وقت با شما تماس خواهند گرفت",
             ];
         } else {
             $result = [
                 "success" => false,
-                "msg" => "شما قبلاً درخواست ثبت کرده اید. لطفاً " . get_remaining_time($key) . " ثانیه دیگر تا ثبت درخواست بعدی منتظر بمانید.",
+                "message" => "شما قبلاً درخواست ثبت کرده اید. لطفاً " . get_remaining_time($key) . " ثانیه دیگر تا ثبت درخواست بعدی منتظر بمانید.",
             ];
         }
     }
@@ -240,6 +238,10 @@ function func_quick_price_inquiry() {
     wp_send_json($result, 200);
 }
 add_action("wp_ajax_{$action_quick_price_inquiry}", 'func_quick_price_inquiry');
+add_action("wp_ajax_nopriv_{$action_quick_price_inquiry}", 'func_quick_price_inquiry');
+
+
+
 
 //show link file in edit post consultation
 add_action('edit_form_after_title', 'display_custom_meta_as_link');
