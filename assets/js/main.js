@@ -466,7 +466,7 @@ var tables = $('.table-product-panel').DataTable({
 });
 
 if ($(".select-vip.addtocart").length) {
-    $("body").on("click", '.select-vip ul li', function () {
+    $("body").on("click", '.select-vip.addtocart ul li', function () {
         $(".tab-title-select li").removeClass("active")
         $(this).addClass("active")
         let parent = $(this).parents(".select-vip")
@@ -476,10 +476,9 @@ if ($(".select-vip.addtocart").length) {
         parent.find(".select-onclick").removeClass("active")
     })
 
-    $("body").on("click", '.select-onclick', function () {
+    $("body").on("click", '.select-vip.addtocart .select-onclick', function () {
         let list = $(this).siblings("ul")
         if ($(this).hasClass("active")) {
-            list.fadeOut();
             $(this).removeClass("active")
         } else {
             list.fadeIn()
@@ -1603,10 +1602,10 @@ $(".share-single-event").click(function name(params) {
     let title = $(this).data("title");
     let homeurl = $(this).data("homeurl");
     $(".box-poupup.social").remove()
-    $("#mask").fadeIn()
+    $("#mask-special").fadeIn()
     $("body").append(`
         <div class="box-poupup social active">
-            <div class="flex items-center justify-between pb-8 cursor-pointer close-action-box-social">
+            <div class="flex items-center justify-between pb-8 cursor-pointer close-action-box-social a-md:pb-4">
                 <span class='text-[15px] text-[#143a6b] font-bold'>اشتراک با دیگران</span>
                 <i class="icon-close text-[8px] text-[#8b9caa] w-9 h-9 rounded-xl border border-[#d4dde6] bg-white icon-close-social-box flex items-center justify-center"></i>
             </div>
@@ -1622,7 +1621,7 @@ $(".share-single-event").click(function name(params) {
 })
 
 $("body").on("click", ".close-action-box-social", function () {
-    $("#mask").fadeOut()
+    $("#mask-special").fadeOut()
     $(".box-poupup.social").remove()
 })
 
@@ -1724,6 +1723,8 @@ if ($(".mobile-menu").length) {
         $(".mobile-menu").removeClass("active");
         $(".sub-menu").removeClass("come-submenu");
         $("body").removeClass("overflow-hidden");
+        $(".box-poupup.social").removeClass("active");
+
     });
 
     $(".mobile-menu .sub-closer").click(function () {
