@@ -140,7 +140,7 @@ $fluctuations_header = get_field("fluctuations_header", 'option');
             </div>
 
             <div class="relative box-all-search">
-                <form action="" class="box-form-search rounded-xl min-w-[400px] flex items-center justify-between box-search-header pl-3 lx:min-w-0">
+                <form action="" class="box-form-search main rounded-xl min-w-[400px] flex items-center justify-between box-search-header pl-3 lx:min-w-0">
                     <input type="text" class='text-[14px] text-[#a7c1c1] font-bold pr-6 py-4 bg-transparent grow focus:outline-none lx:max-w-[250px] lx:min-w-[250px]' placeholder="اگـــر پیدا نشد ، جستجو کنید ... ">
                     <i class="search-loading"></i>
                     <button type="submit" class="w-9 h-9 rounded-lg flex items-center justify-center mr-3"><i class="icon-search text-[13px] text-[#233564]"></i></button>
@@ -187,8 +187,6 @@ $get_count_product_cart = OrderManager::GetCountProductCart();
         </a>
     </div>
 </header>
-
-
 
 
 <div class="relative box-all-search box-poupup">

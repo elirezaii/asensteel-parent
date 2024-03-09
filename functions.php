@@ -107,3 +107,92 @@ function get_user_administrator_id() {
     $list_admin_user_id = array_map("map_user_administrator_id", $get_user_administrator_id);
     return $list_admin_user_id;
 }
+
+
+
+add_action('wp_ajax_get_result_search_compare_ajax', 'get_result_search_compare_ajax');
+add_action('wp_ajax_nopriv_get_result_search_compare_ajax', 'get_result_search_compare_ajax');
+
+function get_result_search_compare_ajax() {
+    $status_code = 200;
+    $page_id = find_page_id('templates/template-compare.php');
+    if (isset($_POST['search']) && !empty($_POST['search'])) {
+        $search = $_POST['search'] ?? '';
+        $args_product = [
+            'post_type' => 'product',
+            'post_status' => 'publish',
+            'posts_per_page' => 10,
+            'order' => 'DESC',
+            'orderby' => 'date',
+            's' => sanitize_text_field($search),
+        ];
+        $query_product = new WP_Query($args_product);
+        ob_start();
+?>
+        <?php if ($query_product->have_posts()) { ?>
+            <div class="mb-8">
+                <div class="title-special-content overflow-hidden flex items-center mb-4">
+                    <span class='text-[13px] text-[#618989] font-bold bg-white z-10 pl-4'>
+                        محصولات
+                    </span>
+                </div>
+                <ul class="list-product-search">
+                    <?php while ($query_product->have_posts()) {
+                        $query_product->the_post(); ?>
+                        <li>
+                            <a href="<?= get_the_permalink($page_id) . "?add_compare=" . get_the_ID() ?>" class='text-[13px] text-[#233564] font-bold py-[10px] border-b border-[#e5f1f1] flex items-center justify-between'>
+                                <span class="line-clamp-1"><?php the_title() ?></span>
+                                <i class="icon-plus-box text-[17px] text-[#b8cece] transition-3s"></i>
+                            </a>
+                        </li>
+                    <?php } ?>
+                </ul>
+            </div>
+        <?php
+            wp_reset_postdata();
+            wp_reset_query();
+        }
+        ?>
+<?php
+        $output_string =  ob_get_clean();
+        if (empty($output_string)) {
+            $output_string = ' <span class="text-[15px] text-red-600 text-center flex justify-center mb-4">هیچ نتیجه ای یافت نشد<span>';
+        }
+    } else {
+        $status_code = 400;
+    }
+
+    wp_send_json([
+        "html" => @$output_string,
+    ], $status_code);
+}
+
+
+function remove_query_params_from_url($url, $params_to_remove) {
+    // Parse the URL into components
+    $url_parts = parse_url($url);
+
+    // If there are no query parameters, return the original URL
+    if (!isset($url_parts['query'])) {
+        return $url;
+    }
+
+    // Parse the query string into an associative array
+    parse_str($url_parts['query'], $query_params);
+
+    // Remove the specified parameters from the query array
+    foreach ($params_to_remove as $param) {
+        unset($query_params[$param]);
+    }
+
+    // Rebuild the query string
+    $new_query_string = http_build_query($query_params);
+
+    // Rebuild the URL without the removed parameters
+    $new_url = $url_parts['scheme'] . '://' . $url_parts['host'] . $url_parts['path'];
+    if (!empty($new_query_string)) {
+        $new_url .= '?' . $new_query_string;
+    }
+
+    return $new_url;
+}

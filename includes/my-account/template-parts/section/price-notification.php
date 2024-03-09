@@ -50,7 +50,7 @@ $the_query = new WP_Query($args_list_save);
                                 <i class="icon-arrow-btn-s text-[6px]"></i>
                             </div>
                             <div class="flex items-center gap-1">
-                                <ins class='text-[17px] font-bold no-underline'><?= @number_format($get_price_change_info->price_difference) ?></ins>
+                                <ins class='text-[17px] font-bold no-underline'><?= @$get_price_change_info->price_difference ?></ins>
                                 <span class='text-[11px] font-bold'>تومان</span>
                             </div>
                         </div>

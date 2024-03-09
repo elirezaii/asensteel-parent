@@ -825,8 +825,10 @@ $("#mask , .close-box").click(function () {
     $(".box-hover-call-header-open").removeClass("active");
     $(".box-search-ajax-main").fadeOut();
     $(".box-all-search").removeClass('z99999');
+    $(".box-all-compare-search").removeClass('z99999');
+
 })
-$(".box-form-search input").on("click foucs", function () {
+$(".box-form-search.main input").on("click foucs", function () {
     $("#mask").fadeIn(500);
     $(".box-search-ajax-main").fadeIn(500);
     $(".box-all-search").addClass("z99999");
@@ -919,6 +921,62 @@ if ($(".box-all-search")) {
 
 }
 
+if ($(".box-all-compare-search ")) {
+    let parent = $(".box-all-compare-search")
+    $(".SwiperHashtagSearch .swiper-slide").click(function () {
+        let search_word = $(this).text().trim("")
+        $(".box-form-search input").val(search_word);
+        args = {
+            'data': {
+                'action': "get_result_search_ajax",
+                'search': search_word,
+            },
+        }
+        get_result_search_ajax(args);
+    })
+
+    function get_result_search_ajax(args) {
+        let parent = args.parent;
+        $.ajax(theme_data.ajax_url, {
+            dataType: 'json',
+            data: args.data,
+            method: "POST",
+            async: false,
+            success: function (data, status, xhr) {
+                parent.find(".box-search-append").html(data.html).show()
+                parent.find(".box-search-ajax-main").show()
+            },
+            error: function (jqXhr, textStatus, errorMessage) { // error callback 
+
+            }, complete: function () {
+                parent.find(".close-box-search  span").text(args.data.search)
+                parent.find(".search-loading").hide()
+            },
+        })
+    }
+
+    var AjaxSearchTimeOut;
+    parent.find("input").on('keypress keydown keyup', function () {
+        parent.find(".search-loading").show()
+        let search_word = $(this).val();
+        if (search_word.length > 2) {
+            clearTimeout(AjaxSearchTimeOut);
+            AjaxSearchTimeOut = setTimeout(() => {
+                args = {
+                    'data': {
+                        'action': "get_result_search_compare_ajax",
+                        'search': search_word,
+                    },
+                    'parent': parent
+                }
+                get_result_search_ajax(args);
+            }, 1000);
+        }
+    });
+
+}
+
+
 $("body").on('click', '.close-box-search', function () {
     $("#mask").fadeOut(500);
     $(".box-search-ajax-main").fadeOut();
@@ -959,6 +1017,15 @@ if ($(".section-tab-product").length) {
 $(".icon-search").click(function () {
     $(".box-all-search.box-poupup").addClass('active')
 })
+
+$(".input-search-compare-focus").click(function () {
+    $("#mask").show()
+    $(".box-all-compare-search.box-poupup").addClass('active')
+    $(".box-all-compare-search input").click();
+})
+
+
+
 
 $(".increace_font_size_post").on('click', '.minus , .plus', function (e) {
     e.preventDefault();
