@@ -1,3 +1,4 @@
+
 //register Toast 
 const Toast = Swal.mixin({
     toast: true,
@@ -339,6 +340,19 @@ const SwiperFluctuationsHeader = new Swiper('.SwiperFluctuationsHeader', {
     },
 });
 
+const SwiperPopularProduct = new Swiper('.SwiperPopularProduct', {
+    slidesPerView: 'auto',
+    spaceBetween: 5,
+    navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+    },
+    breakpoints: {
+        420: {
+            spaceBetween: 32,
+        }
+    }
+});
 
 
 
@@ -1644,7 +1658,6 @@ $('input[type="file"][name="file_attachment"]').on('change', function () {
 $(".quick_price_inquiry").submit(function (event) {
     event.preventDefault();
     let form_parent = $(this);
-    console.log(form_parent);
     let receive_notifications_inquiry = [];
     let statue = true;
     $("input[name=receive_notifications_inquiry]").each(function () {
@@ -2388,3 +2401,108 @@ $(".row-product .chart-event").click(function (e) {
     }
 })
 
+
+if ($("input[name=originId]").length) {
+    function get_result_search_taraabar_ajax(args) {
+        $.ajax(theme_data.ajax_url, {
+            dataType: 'json',
+            data: args.data,
+            method: "POST",
+            async: false,
+            success: function (data, status, xhr) {
+                let select = $(args.this).siblings(".tab-title-select-transport")
+                select.empty()
+                $.map(data.data, function (elementOrValue, indexOrKey) {
+                    select.append(`
+                        <li class="item tab text-[13px] text-[#233564] font-bold px-4 cursor-pointer" data-id="${elementOrValue.originId}" data-name="${elementOrValue.name}">
+                            ${elementOrValue.name}
+                        </li>
+                    `);
+                });
+                select.show()
+            },
+            error: function (jqXhr, textStatus, errorMessage) { // error callback 
+
+            }, complete: function () {
+                $(args.this).parents(".box-input").find(".search-loading").hide()
+            },
+        })
+    }
+
+    var AjaxSearchTimeOut;
+    $(".box-select-transport .search").on('keypress keydown keyup', function () {
+        $(this).parents(".box-input").find(".search-loading").show()
+        let search_word = $(this).val();
+        if (search_word.length > 1) {
+            clearTimeout(AjaxSearchTimeOut);
+            AjaxSearchTimeOut = setTimeout(() => {
+                args = {
+                    'data': {
+                        'action': "get_result_search_taraabar_ajax",
+                        'search': search_word,
+                    },
+                    'this': $(this)
+                }
+                get_result_search_taraabar_ajax(args);
+            }, 1000);
+        }
+    });
+
+    $("body").on("click", ".tab-title-select-transport li", function () {
+        let name = $(this).attr("data-name")
+        let id = $(this).attr("data-id")
+        let input_hidden = $(this).parents(".box-input").find("input[type=hidden]")
+        let input_text = $(this).parents(".box-input").find("input[type=text]")
+        let select = $(this).parents(".box-input").find("ul")
+        select.hide()
+        input_hidden.val(id)
+        input_text.val(name)
+    })
+
+    $(".calculate-transport").submit(function (e) {
+        e.preventDefault();
+        let originId = $(this).find("input[name=originId]");
+        let originId_val = originId.val();
+        let destinationId = $(this).find("input[name=destinationId]");
+        let destinationId_val = destinationId.val();
+        let select = $("select[name=taraabarLoaderTypeIds]")
+        let captcha = $('.calculate-transport [name=g-recaptcha-response]');
+        let status = true;
+
+        if (!originId_val.length) {
+            originId.parents(".box-input").addClass("error")
+            status = false;
+        }
+        if (!destinationId_val.length) {
+            destinationId.parents(".box-input").addClass("error")
+            status = false;
+        }
+        if (!captcha.val().length) {
+            captcha.parents(".g-recaptcha").addClass("error")
+            status = false;
+        }
+
+        if (status) {
+            $.ajax(theme_data.ajax_url, {
+                dataType: 'json',
+                data: {
+                    "action": "send_request_taraabar",
+                    originId: originId_val,
+                    destinationId: destinationId_val,
+                    taraabarLoaderTypeIds: select.val(),
+                    recaptcha: captcha.val()
+                },
+                async: false,
+                method: "POST",
+                success: function (data, status, xhr) {
+                    if (data.price) {
+                        $(".price-transport").html((data.price).toLocaleString())
+                    }
+                },
+                error: function (jqXhr, textStatus, errorMessage) { // error callback 
+                }
+            })
+
+        }
+    })
+}

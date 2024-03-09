@@ -28,7 +28,7 @@ function send_code_mobile($mobile) {
     if (false === $get_transient) {
         $code = rand(1000, 9999);
         $kavenegarApi = new KavenegarApi(API_KAVEH_NEGAR);
-        $result = $kavenegarApi->VerifyLookup($mobile, $code, null, null, 'loginverify');
+        $result = $kavenegarApi->VerifyLookup($mobile, $code, null, null, 'loginverifyasen');
         if ($result) {
             $_SESSION[VERIFICATION_CODE] = $code;
             $_SESSION[MOBILE_SEND_CODE] = $mobile;

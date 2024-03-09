@@ -147,7 +147,7 @@ if (empty($pic_producer)) {
                             <span class="text-[10px]">%</span>
                         </div>
                         <div class="flex items-center gap-1 price_difference color">
-                            <span class="text-[17px]"> <?= @$get_price_change_info->price_difference ?></span>
+                            <span class="text-[17px]"><?= @number_format($get_price_change_info->price_difference) ?></span>
                             <span class="text-[11px]">تـــومـان</span>
                         </div>
                     </div>
