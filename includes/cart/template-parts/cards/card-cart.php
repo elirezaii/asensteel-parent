@@ -16,7 +16,7 @@ $get_price_change_info = get_price_change_info(get_the_ID());
 $term_first = get_first_taxonomy_term(get_the_ID(), 'product_category');
 $pic = get_info_shop_page($term_first->term_id, 'cart_pic', '');
 ?>
-<li class="item-cart flex items-center rounded-2xl border border-[#e7f2f2] p-8 drop-shadow-cart a-sxl:flex-wrap tab:py-4 item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>" data-kg="<?= @esc_attr($kg) ?>" data-price="<?= @esc_attr($get_price_change_info->latest_price) ?>">
+<li class="item-cart flex items-center rounded-2xl border border-[#e7f2f2] p-8 drop-shadow-cart a-sxl:flex-wrap tab:py-4 item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>" data-kg="<?= $kg ? @esc_attr($kg) : 1 ?>" data-price="<?= @esc_attr($get_price_change_info->latest_price) ?>">
     <?= @wp_get_attachment_image($pic, 'full', false, ['class' => 'w-20 h-20 object-contain ml-14 tab:m-auto tab:mb-3']) ?>
     <div class="tab:w-full">
         <a href="<?= the_permalink() ?>" class="text-[21px] text-[#233564] font-black flex mb-5 tab:text-[18px] tab:mb-3">

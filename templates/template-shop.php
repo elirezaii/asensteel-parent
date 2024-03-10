@@ -191,13 +191,14 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
                             $two_communication = get_field('two_communication', 'user_' . $value);
                             $pic = get_field('pic', 'user_' . $value);
                             $categories = get_field('categories', 'user_' . $value);
+                            $expert_post_type = get_field('expert_post_type', 'user_' . $value);
                         ?>
                             <div class="swiper-slide w-full a-xl:w-max">
                                 <div class="border border-[#e8f1f1] rounded-[22px] px-4 py-9 flex items-stretch justify-between gap-5">
                                     <div class="flex flex-col items-start">
-                                        <span class="text-[16px] text-[#6f9292] font-bold mb-1 line-clamp-1">
+                                        <a href="<?= $expert_post_type ? get_the_permalink($expert_post_type) : "#" ?>" class="text-[16px] text-[#6f9292] font-bold mb-1 line-clamp-1">
                                             <?= @esc_attr($user->display_name) ?>
-                                        </span>
+                                        </a>
                                         <?php if (isset($categories) && !empty($categories)) { ?>
                                             <ul class="flex items-center gap-2">
                                                 <?php foreach ($categories as $key => $item) {

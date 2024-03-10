@@ -9,7 +9,7 @@ $main_menu = get_field("main_menu", 'option');
                     <?php foreach ($main_menu as $key => $value) { ?>
                         <li data-item="<?= $key ?>">
                             <a href="<?= @esc_attr($value['link']['url']) ?>" class='text-[13px] text-[#233564] font-bold py-[10px] flex items-center gap-3 rounded-[8px] transition-3s'>
-                                <?php @wp_get_attachment_image($value['pic'], 'full', false, ['class' => 'w-3 h-3 object-contain mix-blend-darken']) ?>
+                                <?= @wp_get_attachment_image($value['pic'], 'full', false, ['class' => 'w-3 h-3 object-contain mix-blend-darken']) ?>
                                 <span class="line-clamp-1 grow"><?= @esc_attr($value['link']['title']) ?></span>
                                 <i class="icon-arrrow-left text-[7px] text-[#b8cece] transition-3s"></i>
                             </a>

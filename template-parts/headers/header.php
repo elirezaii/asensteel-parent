@@ -19,11 +19,11 @@ $fluctuations_header = get_field("fluctuations_header", 'option');
                                     $get_price_change_info = get_price_change_info($item->product_id);
                                 ?>
                                     <div class="swiper-slide">
-                                        <a href="<?= get_the_permalink($item->product_id) ?>" class="flex items-center gap-3">
+                                        <a href="<?= get_the_permalink($item->product_id) ?>" class="flex items-center gap-3 item-navasan <?= @$get_price_change_info->price_change ?>">
                                             <span class='text-[12px] text-[#233564] font-bold flex items-center gap-1 line-clamp-1 whitespace-nowrap'>
                                                 <?= @title_generator($item->post_title, 'text-[14px] text-[#FFFFFF] font-bold bg-[#f23248] rounded-md px-[6px] leading-[1] pt-[2px]') ?>
                                             </span>
-                                            <i class="icon-arrow-top-s text-[7px] item-slider-top-header <?= @$get_price_change_info->price_change ?>"></i>
+                                            <i class="icon-arrow-top-s text-[7px] item-slider-top-header color"></i>
                                         </a>
                                     </div>
                                 <?php  } ?>
@@ -201,3 +201,5 @@ $get_count_product_cart = OrderManager::GetCountProductCart();
     </form>
     <?php get_template_part('template-parts/search/box-search', 'ajax') ?>
 </div>
+
+<?php get_template_part("template-parts/responsive-menu") ?>

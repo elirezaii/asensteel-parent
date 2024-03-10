@@ -5,25 +5,32 @@ $search = get_query_var('search');
 $term = get_queried_object();
 $list_link_bpv = get_field("list_link_bpv", "option");
 $title_main = $term->post_title;
-$args = array(
-	'post_type' => 'podcast',
-	'paged' => $paged,
-	'posts_per_page' => 1,
-	'post_status ' => 'publish',
-);
-if (isset($search) && !empty($search)) {
-	$args["s"] = esc_attr($search);
-	$title_main = "جست و جو شده برای : $search : ";
-}
-if (isset($term->term_id) && !empty($term->term_id)) {
-	$args['tax_query'] = array(
-		array(
-			'taxonomy' => $term->taxonomy,
-			'field' => 'term_id',
-			'terms' => $term->term_id,
-		),
+if (!is_singular('podcast')) {
+	$args = array(
+		'post_type' => 'podcast',
+		'paged' => $paged,
+		'posts_per_page' => 8,
+		'post_status ' => 'publish',
 	);
-	$title_main = $term->name;
+	if (isset($search) && !empty($search)) {
+		$args["s"] = esc_attr($search);
+		$title_main = "جست و جو شده برای : $search : ";
+	}
+	if (isset($term->term_id) && !empty($term->term_id)) {
+		$args['tax_query'] = array(
+			array(
+				'taxonomy' => $term->taxonomy,
+				'field' => 'term_id',
+				'terms' => $term->term_id,
+			),
+		);
+		$title_main = $term->name;
+	}
+} else {
+	$args = array(
+		'post_type' => 'podcast',
+		'post__in' => array(get_the_ID()),
+	);
 }
 $list_posts = new WP_Query($args);
 ?>

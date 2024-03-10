@@ -225,4 +225,3 @@ $fluctuations_footer = get_field("fluctuations_footer", 'option');
         </div>
     </div>
 </footer>
-<?php get_template_part("template-parts/responsive-menu") ?>

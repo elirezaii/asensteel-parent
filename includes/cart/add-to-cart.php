@@ -125,7 +125,7 @@ class OrderManager {
         }
     }
 
-    public static function CheckProductsCookie() {
+    public static function CheckProductsCookie($update_count = false) {
         $product_ids = self::GetListProductCart();
         global $wpdb;
         $table_name_posts = $wpdb->prefix . 'posts';
@@ -182,6 +182,12 @@ class OrderManager {
                 }
                 $item_total = self::GetCountProductCartItem($value->ID) * floor($get_price_change_info->latest_price) * $kg;
                 self::$total_cart += $item_total;
+
+                if ($update_count) {
+                    $sales_number = get_post_meta($value->ID, 'sales_number', true);
+                    $sales_number = $sales_number ? $sales_number + 1 : 1;
+                    update_post_meta($value->ID, 'sales_number', $sales_number);
+                }
             }
             self::$list_cat = $list_cat;
         }
@@ -202,7 +208,7 @@ class OrderManager {
             // Save the full name and mobile number as post meta.
             update_post_meta(esc_attr($request_id), 'full_name', sanitize_text_field($full_name));
             update_post_meta(esc_attr($request_id), 'order_status', 'pending');
-            update_post_meta(esc_attr($request_id), 'list_product', json_encode(self::CheckProductsCookie(), JSON_UNESCAPED_UNICODE));
+            update_post_meta(esc_attr($request_id), 'list_product', json_encode(self::CheckProductsCookie(true), JSON_UNESCAPED_UNICODE));
             update_post_meta(esc_attr($request_id), 'user_id', get_current_user_id());
             update_post_meta(esc_attr($request_id), 'name_user', $name_user_cart);
             update_post_meta(esc_attr($request_id), 'phone_user', get_user_meta(get_current_user_id(), USER_PHONE_NUMBER, true));

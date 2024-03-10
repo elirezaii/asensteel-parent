@@ -48,13 +48,14 @@ $list_tab = get_sub_field("list_tab");
                                 $two_communication = get_field('two_communication', 'user_' . $value);
                                 $pic = get_field('pic', 'user_' . $value);
                                 $categories = get_field('categories', 'user_' . $value);
+                                $expert_post_type = get_field('expert_post_type', 'user_' . $value);
                             ?>
                                 <div class="swiper-slide w-max">
                                     <div class="item-expert-home rounded-[22px] px-8 py-9 flex items-stretch justify-between gap-5 w-[350px] a-mob:w-full">
                                         <div class="flex flex-col items-start">
-                                            <span class='text-[16px] text-[#233564] font-bold mb-1 line-clamp-1'>
+                                            <a href="<?= $expert_post_type ? get_the_permalink($expert_post_type) : "#" ?>" class='text-[16px] text-[#233564] font-bold mb-1 line-clamp-1'>
                                                 <?= @$user->display_name ?>
-                                            </span>
+                                            </a>
                                             <?php if (isset($categories) && !empty($categories)) { ?>
                                                 <ul class="flex items-center gap-2">
                                                     <?php foreach ($categories as $key => $item) {

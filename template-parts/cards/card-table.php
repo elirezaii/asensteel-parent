@@ -101,12 +101,16 @@ if (empty($pic_producer)) {
                     $list_unit_product[$key]["name"] = get_term($value['unit'])->name;
                 }
             }
+            $title_custom = get_field("title_custom", get_the_ID());
+            if (empty($title_custom)) {
+                $title_custom = get_the_title(get_the_ID());
+            }
         ?>
             <tr class="text-[13px] text-[#233564] font-bold text-center row-product item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>">
                 <td class="py-[19px] text-right">
                     <a href="<?php the_permalink() ?>" class="title line-clamp-1 text-[13px] max-w-[140px] min-w-[110px]">
                         <span class="line-clamp-1">
-                            <?= title_generator(get_the_title(), 'text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[2px] pb-[1px] leading-[0.7]') ?>
+                            <?= title_generator($title_custom, 'text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[2px] pb-[1px] leading-[0.7]') ?>
                         </span>
                     </a>
                 </td>

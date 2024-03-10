@@ -374,3 +374,46 @@ function get_list_calculate_weight() {
         ],
     ];
 }
+
+function remove_query_params_from_url($url, $params_to_remove) {
+    // Parse the URL into components
+    $url_parts = parse_url($url);
+
+    // If there are no query parameters, return the original URL
+    if (!isset($url_parts['query'])) {
+        return $url;
+    }
+
+    // Parse the query string into an associative array
+    parse_str($url_parts['query'], $query_params);
+
+    // Remove the specified parameters from the query array
+    foreach ($params_to_remove as $param) {
+        unset($query_params[$param]);
+    }
+
+    // Rebuild the query string
+    $new_query_string = http_build_query($query_params);
+
+    // Rebuild the URL without the removed parameters
+    $new_url = $url_parts['scheme'] . '://' . $url_parts['host'] . $url_parts['path'];
+    if (!empty($new_query_string)) {
+        $new_url .= '?' . $new_query_string;
+    }
+
+    return $new_url;
+}
+
+function map_user_administrator_id($item) {
+    return ($item->ID);
+}
+
+function get_user_administrator_id() {
+    $get_user_administrator_id = get_users(
+        [
+            'role' => 'Administrator'
+        ]
+    );
+    $list_admin_user_id = array_map("map_user_administrator_id", $get_user_administrator_id);
+    return $list_admin_user_id;
+}

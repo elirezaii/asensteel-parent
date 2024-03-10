@@ -13,9 +13,9 @@ $parts = get_field("parts", get_the_ID());
             <?php } ?>
             <span class='text-[12px] text-[#97b6b6] font-bold'><?= get_the_date('d . m . Y', get_the_ID()) ?></span>
         </div>
-        <a href="<?php the_permalink() ?>" class='text-[16px] text-[#233564] font-bold line-clamp-1 ml:text-[13px]'>
+        <span class='text-[16px] text-[#233564] font-bold line-clamp-1 ml:text-[13px]'>
             <?php the_title() ?>
-        </a>
+        </span>
     </div>
     <a href="<?= add_query_arg('post_id', get_the_ID()) ?>" class="mr-auto text-[14px] text-[#9eb6b6] flex items-center gap-6 cursor-pointer ml:text-[13px]">
         <span class="ml:hidden">پخش پادکست</span>

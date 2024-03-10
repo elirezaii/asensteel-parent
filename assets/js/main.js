@@ -2071,14 +2071,21 @@ if ($(".cart-page").length) {
             let price = parseInt($(item).attr("data-price"));
             let count = parseInt($(this).find("input").val());
             let total_item = kg * count * price;
+            console.log(kg);
+            console.log(price);
+            console.log(count);
             total_price = total_item + total_price;
             total_weight += kg * count;
 
         })
         let tax = (total_price * 9) / 100;
         let total_final = total_price + tax;
-        $(".total-price").html(total_price.toLocaleString())
-        $(".total-weight").html(total_weight.toLocaleString())
+        if (!isNaN(total_price)) {
+            $(".total-price").html(total_price.toLocaleString())
+        }
+        if (!isNaN(total_weight)) {
+            $(".total-weight").html(total_weight.toLocaleString())
+        }
     }
 
     calculate_cart()

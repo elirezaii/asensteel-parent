@@ -96,21 +96,6 @@ function ivahid_scripts() {
 add_action('wp_enqueue_scripts', 'ivahid_scripts', 999);
 
 
-function map_user_administrator_id($item) {
-    return ($item->ID);
-}
-function get_user_administrator_id() {
-    $get_user_administrator_id = get_users(
-        [
-            'role' => 'Administrator'
-        ]
-    );
-    $list_admin_user_id = array_map("map_user_administrator_id", $get_user_administrator_id);
-    return $list_admin_user_id;
-}
-
-
-
 add_action('wp_ajax_get_result_search_compare_ajax', 'get_result_search_compare_ajax');
 add_action('wp_ajax_nopriv_get_result_search_compare_ajax', 'get_result_search_compare_ajax');
 
@@ -166,66 +151,4 @@ function get_result_search_compare_ajax() {
     wp_send_json([
         "html" => @$output_string,
     ], $status_code);
-}
-
-
-function remove_query_params_from_url($url, $params_to_remove) {
-    // Parse the URL into components
-    $url_parts = parse_url($url);
-
-    // If there are no query parameters, return the original URL
-    if (!isset($url_parts['query'])) {
-        return $url;
-    }
-
-    // Parse the query string into an associative array
-    parse_str($url_parts['query'], $query_params);
-
-    // Remove the specified parameters from the query array
-    foreach ($params_to_remove as $param) {
-        unset($query_params[$param]);
-    }
-
-    // Rebuild the query string
-    $new_query_string = http_build_query($query_params);
-
-    // Rebuild the URL without the removed parameters
-    $new_url = $url_parts['scheme'] . '://' . $url_parts['host'] . $url_parts['path'];
-    if (!empty($new_query_string)) {
-        $new_url .= '?' . $new_query_string;
-    }
-
-    return $new_url;
-}
-
-
-
-add_action('comment_post', 'add_meta_to_comment_submit', 10, 3);
-function add_meta_to_comment_submit($comment_id, $approved, $commentdata) {
-    $rating = 5;
-    if (isset($_POST['rating']) && !empty($_POST['rating'])) {
-        if (is_numeric($_POST['rating']) && ($_POST['rating'] <= 5 && $_POST['rating'] >= 1)) {
-            $rating = $_POST['rating'];
-        }
-    }
-    update_comment_meta($comment_id, 'rating', sanitize_text_field($rating));
-}
-
-function get_average_comment_post($id) {
-    global $wpdb;
-    $table_commentmeta = $wpdb->prefix . 'commentmeta';
-    $table_comments = $wpdb->prefix . 'comments';
-    $result = $wpdb->prepare("
-		 SELECT COUNT(*) as count  , SUM($table_commentmeta.meta_value) / COUNT(*) as avg
-         FROM $table_comments  
-         INNER JOIN $table_commentmeta  
-		 ON $table_comments.comment_ID = $table_commentmeta.comment_id
-		 WHERE $table_comments.comment_post_ID = %d AND $table_commentmeta.meta_key = 'rating'; 
-	", $id);
-    $result = $wpdb->get_results($result)[0];
-    return $result;
-}
-
-function round_special($number) {
-    return round($number * 2) / 2;
 }
