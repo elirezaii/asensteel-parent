@@ -112,8 +112,8 @@ $the_query_video = new WP_Query($args_video);
                             $parts = get_field("parts", get_the_ID());
                         ?>
                             <div class="items-tab-content items-center <?= $i == 0 ? 'active' : '' ?>" data-tabc="podcast_<?= @$i ?>" data-parent="podcast">
-                                <div class="w-[72px] h-[72px] bg-[#eee] m-auto rounded-xl mb-12">
-                                    <?= get_the_post_thumbnail(get_the_ID(), 'full', ['class' => 'object-cover']) ?>
+                                <div class="w-[72px] h-[72px] bg-[#eee] m-auto rounded-xl mb-12 overflow-hidden">
+                                    <?= get_the_post_thumbnail(get_the_ID(), 'full', ['class' => 'object-cover w-full h-full']) ?>
                                 </div>
                                 <div class="box-audio-index relative">
                                     <div class="flex flex-col absolute -top-[3px] z-10">
@@ -135,7 +135,9 @@ $the_query_video = new WP_Query($args_video);
                     </div>
                     <ul class="tab-title flex flex-col gap-3">
                         <?php while ($the_query_podcast->have_posts()) {
-                            $the_query_podcast->the_post(); ?>
+                            $the_query_podcast->the_post();
+                            $parts = get_field("parts", get_the_ID());
+                        ?>
                             <li class="text-[12px] text-[#233564] font-bold flex items-center justify-between gap-4 cursor-pointer tab <?= $j == 0 ? 'active' : '' ?>" data-tab="podcast_<?= @$j ?>" data-parent="podcast">
                                 <?php if (isset($parts) && !empty($parts)) { ?>
                                     <span class="whitespace-nowrap">شماره <?= @esc_attr($parts) ?></span>

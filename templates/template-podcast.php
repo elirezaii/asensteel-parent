@@ -8,7 +8,7 @@ $title_main = $term->post_title;
 $args = array(
 	'post_type' => 'podcast',
 	'paged' => $paged,
-	'posts_per_page' => 8,
+	'posts_per_page' => 1,
 	'post_status ' => 'publish',
 );
 if (isset($search) && !empty($search)) {
@@ -23,7 +23,7 @@ if (isset($term->term_id) && !empty($term->term_id)) {
 			'terms' => $term->term_id,
 		),
 	);
-	$title_main = $term->cat_name;
+	$title_main = $term->name;
 }
 $list_posts = new WP_Query($args);
 ?>
@@ -66,105 +66,33 @@ $list_posts = new WP_Query($args);
 <div class="py-12 ml:py-4">
 	<main class="container 2xl m-auto">
 		<?php if ($list_posts->have_posts()) {
-			$list_posts
-			?>
+			$i = 0;
+			$sidebar_id = $_GET['post_id'] ?? $list_posts->posts[0];
+			$prev_post_special = null;
+			$next_post_special = null;
+		?>
 			<div class="flex items-start gap-6 a-lg:flex-col-reverse ml:gap-3">
 				<div class="grow a-lg:w-full">
 					<ul class="list-items-podcast flex flex-col gap-4 ml:gap-2">
 						<?php while ($list_posts->have_posts()) {
 							$list_posts->the_post();
-							$parts = get_field("parts", get_the_ID());
+							if ($sidebar_id == get_the_ID()) {
+								$prev_post_special = $list_posts->posts[$i - 1]->ID ?? null;
+								$next_post_special = $list_posts->posts[$i + 1]->ID ?? null;
+							}
 						?>
-							<li class="item rounded-[16px] border border-[#e7f2f2] bg-white p-5 pl-10 flex items-stretch gap-9 ml:px-4 ml:py-4 ml:gap-3">
-								<div class="w-[51px] h-[51px] bg-[#93adad] rounded-[9px]">
-									<?= get_the_post_thumbnail(get_the_ID(), 'full', ['class' => 'object-cover']) ?>
-								</div>
-								<div class="flex flex-col justify-between">
-									<div class="flex items-center gap-8 ml:gap-4">
-										<?php if (isset($parts) && !empty($parts)) { ?>
-											<span class='text-[12px] text-[#97b6b6] font-bold'>پادکست شماره
-												<?= @esc_attr($parts) ?></span>
-										<?php } ?>
-										<span class='text-[12px] text-[#97b6b6] font-bold'><?= get_the_date('d . m . Y', get_the_ID()) ?></span>
-									</div>
-									<span class='text-[16px] text-[#233564] font-bold line-clamp-1 ml:text-[13px]'>
-										<?php the_title() ?>
-									</span>
-								</div>
-								<div class="mr-auto text-[14px] text-[#9eb6b6] flex items-center gap-6 cursor-pointer ml:text-[13px]">
-									<span class="ml:hidden">پخش پادکست</span>
-									<i class="icon-play text-[17px] text-[#c2d8d8]"></i>
-								</div>
-							</li>
-						<?php } ?>
+							<?php get_template_part('template-parts/cards/card', 'podcast'); ?>
+						<?php $i++;
+						} ?>
 					</ul>
 				</div>
 				<div class="rounded-[30px]  min-w-[435px] max-w-[435px] border border-[#e3eeee] px-10 pt-24 pb-11 overflow-hidden a-lg:max-w-full a-lg:min-w-full ml:pt-6 ml:pb-4 ml:px-4 ml:rounded-xl">
-					<div class="flex items-center justify-center gap-12 mb-20 ml:mb-3">
-						<i class="icon-return-right text-[20px] text-[#d0e3e3]"></i>
-						<div class="w-[72px] h-[72px] bg-[#eee] rounded-xl">
-							<img src="http://asensteels.ivahid.com/wp-content/uploads/2023/10/podcast.png" class="object-cover wp-post-image">
-						</div>
-						<i class="icon-return-left text-[20px] text-[#4e6b6b]"></i>
-					</div>
-					<div class="box-audio-index archive relative mb-12 ml:mb-3">
-						<div class="flex flex-col absolute -top-[3px] z-10">
-							<span class='text-[12px] text-[#4e6b6b] font-bold'>پادکست شماره
-								39</span>
-							<span class='text-[16px] text-[#4e6b6b] font-bold line-clamp-1 ml:text-[14px]'>چگونه
-								یه پادکستر
-								حرفه ایی شویم
-								...</span>
-						</div>
-						<audio class="player">
-							<source src="https://dl.mokhtalefmusic.com/music/1400/07/22/Sijal%20-%20Seda%20%28Dynatonic%20Remix%29.mp3" type="audio/mp3">
-						</audio>
-					</div>
-					<div class='text-[12px] text-[#4f7272] font-bold leading-[2.1] text-justify mb-12 ml:mb-3 ml:line-clamp-4 ml:leading-[1.8]'>
-						لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.
-						چاپگرها و متون بلکه روزنامه
-						و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای
-						متنوع با هدف بهبود ابزارهای
-						کاربردی می باشد. کتابهای زیادی در شصت و سه درصد گذشته، حال و آینده شناخت فراوان جامعه و
-						متخصصان را می طلبد تا با نرم
-						افزارها شناخت بیشتری را برای طراحان رایانه ای علی الخصوص طراحان خلاقی و فرهنگ پیشرو در زبان
-						فارسی ایجاد کرد. در این صورت
-						می توان امید داشت .
-					</div>
-					<div class="flex items-center gap-7 mb-11 ml:mb-3">
-						<a href="" class='text-[12px] text-[#233564] font-bold flex items-center gap-2'>
-							<i class="icon-share text-[15px]"></i>
-							اشتراک
-						</a>
-						<a href="" class='text-[12px] text-[#233564] font-bold flex items-center gap-2'>
-							<i class="icon-save text-[15px]"></i>
-							دانلود
-						</a>
-						<div class="leading-[1] mr-auto">
-							<i class="icon-menu2 text-[18px] text-[#ff6600] pr-2"></i>
-							<ins class="text-[40px] text-[#233564] font-bold no-underline avgRating">4</ins>
-							<span class="text-[14px] text-[#b4bdd4] font-bold">/</span>
-							<ins class="text-[16px] text-[#233564] font-bold no-underline">5</ins>
-						</div>
-					</div>
-					<div>
-						<span class="title-contact text-[13px] text-[#6e8d8d] flex mb-8 ml:mb-3">
-							<span>چه امتیازی به این پست و محتوای آن میدهید</span>
-						</span>
-						<div class="grid grid-cols-3 gap-4 list-item-rating-podcast ml:gap-2">
-							<span class='item text-[14px] text-[#3e6c6c] font-bold grow py-2 px-1 border border-[#e7f2f2] bg-[#f9fafa] rounded-[9px] text-center cursor-pointer'>
-								عالی بود
-							</span>
-							<span class='item text-[14px] text-[#3e6c6c] font-bold grow py-2 px-1 border border-[#e7f2f2] bg-[#f9fafa] rounded-[9px] text-center cursor-pointer'>
-								متوسط بود
-							</span>
-							<span class='item text-[14px] text-[#3e6c6c] font-bold grow py-2 px-1 border border-[#e7f2f2] bg-[#f9fafa] rounded-[9px] text-center cursor-pointer'>بد
-								بود</span>
-						</div>
-					</div>
+					<?php get_template_part("template-parts/sidebar-podcast-archive", null, ['post_id' => $sidebar_id, 'prev_post_special' => $prev_post_special, 'next_post_special' => $next_post_special]) ?>
 				</div>
 			</div>
-			<?= custom_pagination($list_posts) ?>
+			<div class="mt-5">
+				<?= custom_pagination($list_posts) ?>
+			</div>
 		<?php
 			wp_reset_query();
 			wp_reset_postdata();
