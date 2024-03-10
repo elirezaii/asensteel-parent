@@ -212,7 +212,7 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
                                             </ul>
                                         <?php } ?>
                                         <a href="<?= @esc_attr($phone_number['url']) ?>" rel="nofollow" class='text-[19px] text-[#6f9292] font-bold mt-auto'>
-                                            <?= @esc_attr($phone_number['title']) ?>
+                                            <?= @title_generator($phone_number['title']) ?>
                                         </a>
                                         <a href="<?= @esc_attr($internal_number['url']) ?>" rel="nofollow" class='text-[17px] text-[#ffffff] font-bold bg-[#29cd8d] rounded-md flex items-center justify-between px-1 min-w-[83px] leading-[1] pt-[3px] pb-[2px] shadow-[0px_11px_11px_-9px_#29cd8d]'>
                                             <span class='text-[11px]'>داخلی</span>

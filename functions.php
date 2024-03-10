@@ -30,6 +30,7 @@ require_once 'includes/search-ajax/search.php';
 require_once 'includes/customer_consultation/customer_consultation.php';
 require_once 'includes/font-wp-admin/font-wp-admin.php';
 require_once 'includes/taraabar/taraabar.php';
+require_once 'includes/expert/expert.php';
 
 
 if (!function_exists('ahan_layouts_page_builder')) {
@@ -195,4 +196,36 @@ function remove_query_params_from_url($url, $params_to_remove) {
     }
 
     return $new_url;
+}
+
+
+
+add_action('comment_post', 'add_meta_to_comment_submit', 10, 3);
+function add_meta_to_comment_submit($comment_id, $approved, $commentdata) {
+    $rating = 5;
+    if (isset($_POST['rating']) && !empty($_POST['rating'])) {
+        if (is_numeric($_POST['rating']) && ($_POST['rating'] <= 5 && $_POST['rating'] >= 1)) {
+            $rating = $_POST['rating'];
+        }
+    }
+    update_comment_meta($comment_id, 'rating', sanitize_text_field($rating));
+}
+
+function get_average_comment_post($id) {
+    global $wpdb;
+    $table_commentmeta = $wpdb->prefix . 'commentmeta';
+    $table_comments = $wpdb->prefix . 'comments';
+    $result = $wpdb->prepare("
+		 SELECT COUNT(*) as count  , SUM($table_commentmeta.meta_value) / COUNT(*) as avg
+         FROM $table_comments  
+         INNER JOIN $table_commentmeta  
+		 ON $table_comments.comment_ID = $table_commentmeta.comment_id
+		 WHERE $table_comments.comment_post_ID = %d AND $table_commentmeta.meta_key = 'rating'; 
+	", $id);
+    $result = $wpdb->get_results($result)[0];
+    return $result;
+}
+
+function round_special($number) {
+    return round($number * 2) / 2;
 }

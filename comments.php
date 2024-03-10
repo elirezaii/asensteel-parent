@@ -60,14 +60,15 @@ if ($account_page_url) {
     $comment_form['must_log_in'] = '<p class="must-log-in">' . sprintf(esc_html__('You must be %1$slogged in%2$s to post a review.', 'woocommerce'), '<a href="' . esc_url($account_page_url) . '">', '</a>') . '</p>';
 }
 
+if (is_singular('experts')) {
+    $comment_form['comment_field'] .=  '<div class="box-rating-comment px-4 py-2 rounded-[15px] border border-[#e7f2f2] flex items-center gap-1 justify-between"><input type="hidden" name="rating" value="5"><span class="text-[13px] text-[#91afaf] font-bold">امتیاز شما نسبت به نحوه ارائه خدمات</span><div class="flex items-center gap-2"><div class="rating-comment"><span class="item star-comment-icon"></span><span class="item star-comment-icon"></span><span class="item star-comment-icon"></span><span class="item star-comment-icon"></span><span class="item star-comment-icon"></span></div><ins class="text-[22px] text-[#233564] font-bold leading-[1]">5</ins><i class="icon-menu2 text-[13px] text-[#ff6600] "></i></div></div>';
+}
 $comment_form['comment_field'] .= '<p class="comment-form-comment textarea-wrap"><textarea class="rounded-[15px] border border-[#e7f2f2] px-6 py-8 text-[#91afaf] text-[12px] font-bold focus:outline-none w-full min-h-[45px] shadow-comment-input h-36" placeholder="دیدگاه خود را اینجا وارد نمایید ...." id="comment" name="comment" cols="45" rows="5" required></textarea></p>';
 
 $comment_form["fields"]["cookies"] = '';
 ?>
 <div class="comment-wrap">
-
     <div class="send-comment-wrap border-b border-[#e9edf3] pb-12 mb-12">
-
         <div class="flex items-center gap-3 mb-9 a-sm:mb-4">
             <span class='text-[26px] text-[#4e6b6b] font-black ml-4 a-sm:text-[18px]'>ارسال
                 دیدگاه</span>

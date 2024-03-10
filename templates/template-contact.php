@@ -11,7 +11,6 @@ $social = get_field("social");
 $barcode = get_field("barcode");
 $title_contact_form = get_field("title_contact_form");
 $banner = get_field("banner");
-
 ?>
 <?php get_header(); ?>
 <main class="container 2xl m-auto py-12 a-md:py-8 a-md:pt-6">

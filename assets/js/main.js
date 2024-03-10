@@ -2468,7 +2468,6 @@ $(".row-product .chart-event").click(function (e) {
     }
 })
 
-
 if ($("input[name=originId]").length) {
     function get_result_search_taraabar_ajax(args) {
         $.ajax(theme_data.ajax_url, {
@@ -2573,3 +2572,31 @@ if ($("input[name=originId]").length) {
         }
     })
 }
+
+if ($('.star-comment-icon').length) {
+    var stars = $(".star-comment-icon");
+    stars.hover(function () {
+        if (!$(this).parent().hasClass("clicked")) {
+            $(this).addClass("hover-color-change");
+            $(this).prevAll().addClass("hover-color-change");
+        }
+    }, function () {
+        if (!$(this).parent().hasClass("clicked")) {
+            stars.removeClass("hover-color-change");
+        }
+    });
+
+    stars.click(function () {
+        var index = $(this).index() + 1;
+        if (!$(this).parent().hasClass("clicked")) {
+            console.log(index);
+            $(this).parents(".box-rating-comment").find("input[name=rating]").val(index)
+            $(this).addClass("click-color-change");
+            $(this).prevAll().addClass("click-color-change");
+            stars.removeClass("hover-color-change");
+            $(this).parents().addClass("clicked")
+        }
+    });
+}
+
+
