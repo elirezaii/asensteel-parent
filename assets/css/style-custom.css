@@ -686,6 +686,12 @@ input[type=number] {
   z-index: -1;
   border-radius: 5px;
 }
+.box-video-index.single-video .plyr__control--overlaid {
+  left: 50%;
+}
+.box-video-index.single-video > .plyr::before {
+  opacity: 0;
+}
 
 .plyr__sr-only {
   clip: unset;
@@ -3476,8 +3482,11 @@ input:checked + .item-special-fillter::before {
   .rating-comment .item {
     width: 24px;
   }
-  #commentform .comment-form-author,
+  s #commentform .comment-form-author,
   #commentform .comment-form-email {
     grid-column: span 4/span 4;
   }
+}
+.box-img-video {
+  filter: drop-shadow(0px 5px 12.5px rgba(143, 179, 179, 0.45));
 }/*# sourceMappingURL=style-custom.css.map */

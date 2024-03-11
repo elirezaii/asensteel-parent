@@ -89,11 +89,9 @@ function filter_scroll_heading_content($content) {
         // Make Help Box by headings
         $re = '/<h([1-3])[^>]*>(.*)<\/h([1-3])>/msU';
         preg_match_all($re, $content, $matches, PREG_SET_ORDER, 0);
-        if (is_array($matches)) {
-            $help_heading = '';
-            $help_heading_2 = '';
-            $help_heading .= '<ul class="ListScrollContentTitle pt-5">';
-            $help_heading_2 .= '<ul class="flex flex-col gap-3">';
+        if (is_array($matches) && !empty($matches)) {
+            $help_heading = '<div class="bg-[#f5f7f7] rounded-2xl px-8 py-7 mb-14 box-table-contents a-xl:mb-5 a-md:p-5"><div class="flex items-center justify-between cursor-pointer box-head"><span class="flex items-center gap-6 text-[13px] text-[#233564] font-bold"><i class="icon-menu text-[15px] text-[#233564]"></i>فهرست عناوین</span><i class="icon-arrow-btn text-[#233564] text-[6px] rounded-[10px] bg-[#ffffff] w-8 h-8 flex items-center justify-center cursor-pointer"></i></div><ul class="ListScrollContentTitle pt-5">';
+            $help_heading_2 = '<div class="pr-11 absolute min-w-[300px] max-w-[300px] box-table-contents-sticky left-0 -translate-x-full a-xl:hidden  a-xl:p-0"><span class="flex items-center gap-4 mb-5 text-[13px] text-[#233564]"><i class="icon-menu text-[15px]"></i>فهرست عناوین</span><ul class="flex flex-col gap-3">';
             $i = 1;
             foreach ($matches as $heading) {
                 $num = $i++;
@@ -113,8 +111,8 @@ function filter_scroll_heading_content($content) {
                 $help_heading_2 .= "</a>";
                 $help_heading_2 .= "</li>";
             }
-            $help_heading .= "</ul>";
-            $help_heading_2 .= "</ul>";
+            $help_heading .= "</ul></div>";
+            $help_heading_2 .= "</ul></div>";
         }
         add_action('single_help_post', function () use ($help_heading) {
             echo $help_heading;
@@ -185,7 +183,6 @@ function count_post_like($id = null, $status = 'like') {
     // Return zero if post_views is not set or is empty
     return $count !== '' ? $count : 0;
 }
-
 
 //ajax fav,like => post,comment,product 
 $action_user_list_id_count = "action_user_list_id_count";
@@ -293,4 +290,60 @@ function has_in_list_fl($id, $type) {
     } else {
         return false;
     }
+}
+
+function setPostViews($postID) {
+    // Validate and sanitize postID
+    if (!is_numeric($postID)) {
+        return;
+    }
+
+    // Validate IP address
+    if (isset($_SERVER['REMOTE_ADDR'])) {
+        $user_ip = sanitize_text_field($_SERVER['REMOTE_ADDR']);
+    } else {
+        return;
+    }
+
+    // Combine post ID & IP to form unique key
+    $key = 'post_views_' . $user_ip . '_post_' . $postID;
+
+    // Get transient and store in variable
+    $visited = get_transient($key);
+
+    // Check if the Post ID/IP ($key) address is currently stored as a transient
+    if (false === $visited) {
+        // Store the unique key, Post ID & IP address for 12 hours if it does not exist
+        set_transient($key, true, 60 * 60 * 12);
+
+        // Now run post views function
+        $count_key = 'views';
+        $count = get_post_meta($postID, $count_key, true);
+
+        if ($count === '') {
+            // If the count doesn't exist, initialize it
+            update_post_meta($postID, $count_key, 1);
+        } else {
+            // Increment the count
+            $count++;
+            update_post_meta($postID, $count_key, $count);
+        }
+    }
+}
+
+function custom_single_post_view_count() {
+    if (is_single()) {
+        $post_id = get_the_ID();
+        setPostViews($post_id);
+    }
+}
+add_action('wp', 'custom_single_post_view_count');
+
+function count_post_views($post_id = null) {
+    $post_id = $post_id ?? get_the_ID();
+    $count_key = 'views';
+    $post_views = get_post_meta($post_id, $count_key, true);
+
+    // Return zero if post_views is not set or is empty
+    return $post_views !== '' ? $post_views : 0;
 }
