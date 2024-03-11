@@ -2090,10 +2090,12 @@ table.product-list {
 
     .comment-form-author {
         order: -1;
+        grid-column: span 2 / span 2;
     }
 
     .comment-form-email {
         order: -1;
+        grid-column: span 2 / span 2;
     }
 
     .box-rating-comment {
@@ -2102,10 +2104,12 @@ table.product-list {
 
     .comment-form-comment {
         order: 1;
+        grid-column: span 4 / span 4;
     }
 
     .submit_field_box_comment {
         order: 2;
+        grid-column: span 4 / span 4;
     }
 
     .submit_field_box_comment input {
@@ -4237,5 +4241,10 @@ input:checked+.item-special-fillter::before {
 
     .rating-comment .item {
         width: 24px;
+    }
+
+    #commentform .comment-form-author,
+    #commentform .comment-form-email {
+        grid-column: span 4/span 4;
     }
 }
