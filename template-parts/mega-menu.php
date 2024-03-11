@@ -1,5 +1,6 @@
 <?php
 $main_menu = get_field("main_menu", 'option');
+$list_link_bottom_main_menu = get_field("list_link_bottom_main_menu", 'option');
 ?>
 <div class="absolute right-0 top-full z-50 translate-y-[10px] min-w-[806px] box-menu-absolute hidden">
     <div class="box-menu-shadow rounded-[10px]">
@@ -80,17 +81,22 @@ $main_menu = get_field("main_menu", 'option');
                 </div>
             </div>
         </div>
-        <div class="px-7 border-t border-[#e3efef] overflow-hidden">
-            <div class="swiper SwiperProducerMenu py-9 w-full max-w-[806px]">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide w-max">
-                        <a href="#" class='text-[13px] text-[#233564] font-bold flex items-center gap-3'>
-                            <img src="<?= THEME_URL ?>/assets/img/compony (1).jpg" alt="" class="w-6 h-6 object-contain">
-                            <span>فولادر راد</span>
-                        </a>
+        <?php if (isset($list_link_bottom_main_menu) && !empty($list_link_bottom_main_menu)) { ?>
+            <div class="px-7 border-t border-[#e3efef] overflow-hidden ">
+                <div class="swiper SwiperProducerMenu py-9 w-full max-w-[806px]">
+                    <div class="swiper-wrapper">
+                        <?php foreach ($list_link_bottom_main_menu as $key => $value) {
+                        ?>
+                            <div class="swiper-slide w-max">
+                                <a href="<?= $value['link']['url'] ? esc_attr($value['link']['url']) : "#" ?>" target="<?= $value['link']['target'] ? esc_attr($value['link']['target']) : "#" ?>" class='text-[13px] text-[#233564] font-bold flex items-center gap-3'>
+                                    <?= @wp_get_attachment_image($value['pic'], 'full', false, ['class' => 'w-6 h-6 object-contain']) ?>
+                                    <span><?= @esc_attr($value['link']['title']) ?></span>
+                                </a>
+                            </div>
+                        <?php } ?>
                     </div>
                 </div>
             </div>
-        </div>
+        <?php } ?>
     </div>
 </div>

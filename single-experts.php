@@ -35,7 +35,7 @@ $banner = get_field('banner', 'user_' . $user_id);
                         <a href="<?= @esc_attr($phone_number['url']) ?>" rel="nofollow"><i class="icon-call1 text-[21px] text-[#29cd8d] tab:text-[15px]"></i></a>
                     </li>
                     <?php if (isset($barcode) && !empty($barcode)) { ?>
-                        <li>
+                        <li class="open_barcode_poupup cursor-pointer" data-img="<?= @wp_get_attachment_image_url($barcode, 'full', false) ?>">
                             <?= wp_get_attachment_image($barcode, 'full', false, ['class' => 'w-6 h-6 object-contain tab:w-4 tab:h-4']) ?>
                         </li>
                     <?php } ?>

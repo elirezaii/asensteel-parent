@@ -116,7 +116,7 @@ $fluctuations_header = get_field("fluctuations_header", 'option');
                             <?php } ?>
                         <?php } ?>
                         <?php if (isset($info_call_header['barcode']) && !empty($info_call_header['barcode'])) { ?>
-                            <span class="flex items-center justify-center bg-[#d9eaea] rounded-xl w-[48px] h-[48px]">
+                            <span class="open_barcode_poupup flex items-center justify-center bg-[#d9eaea] rounded-xl w-[48px] h-[48px] cursor-pointer" data-img="<?= @wp_get_attachment_image_url($info_call_header['barcode'], 'full', false) ?>">
                                 <?= @wp_get_attachment_image($info_call_header['barcode'], 'full , false', ['max-w-[26px] max-h-[26px] object-contain mix-blend-darken']) ?>
                             </span>
                         <?php  } ?>

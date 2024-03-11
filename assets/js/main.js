@@ -2606,4 +2606,24 @@ if ($('.star-comment-icon').length) {
     });
 }
 
+$(".open_barcode_poupup").click(function name(params) {
+    let img = $(this).attr("data-img");
+    $(".box-poupup.barcode").remove()
+    $("#mask-special").fadeIn()
+    $("body").append(`
+        <div class="box-poupup barcode active">
+            <div class="flex items-center justify-between pb-8 cursor-pointer close-action-box-barcode a-md:pb-4">
+                <span class='text-[14px] text-[#779494] font-bold'>بستن</span>
+                <i class="icon-close text-[11px] text-[#f23248] w-9 h-9 rounded-xl bg-white flex items-center justify-center"></i>
+            </div>
+            <div class="">
+                <img src="${img}" alt="barcode" class="w-36 h-36 object-contain m-auto">
+            </div>
+        </div>
+    `);
+})
 
+$("body").on("click", ".close-action-box-barcode", function () {
+    $("#mask-special").fadeOut()
+    $(".box-poupup.barcode").remove()
+})

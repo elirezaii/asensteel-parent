@@ -2294,6 +2294,12 @@ s .list-access-single-blog .item:first-child {
   padding: 33px 28px;
   min-width: unset;
 }
+.box-poupup.barcode {
+  border-radius: 22px;
+  background-color: #ffffff;
+  padding: 40px 40px 70px;
+  min-width: 427px;
+}
 
 .drop-shadow-send-request-input {
   filter: drop-shadow(0px 2px 0px rgba(74, 113, 113, 0.25));
@@ -3083,6 +3089,21 @@ input:checked + .item-special-fillter::before {
   }
   .box-poupup.social .list-social-pop-share a:last-child {
     grid-column: span 2/span 2;
+  }
+  .box-poupup.barcode {
+    top: 70px;
+    left: 15px;
+    right: 15px;
+    bottom: 87px;
+    position: fixed;
+    border-radius: 10px;
+    background-color: #ffffff;
+    z-index: 999;
+    transition: all 0.5s;
+    min-width: unset;
+    max-width: unset;
+    width: unset;
+    padding: 20px 14px;
   }
   .comments-wrap .comment > .children {
     margin-right: 40px;

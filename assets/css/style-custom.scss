@@ -2781,6 +2781,13 @@ table.product-list {
         padding: 33px 28px;
         min-width: unset;
     }
+
+    &.barcode {
+        border-radius: 22px;
+        background-color: #ffffff;
+        padding: 40px 40px 70px;
+        min-width: 427px;
+    }
 }
 
 .drop-shadow-send-request-input {
@@ -3757,6 +3764,22 @@ input:checked+.item-special-fillter::before {
                     }
                 }
             }
+        }
+
+        &.barcode {
+            top: 70px;
+            left: 15px;
+            right: 15px;
+            bottom: 87px;
+            position: fixed;
+            border-radius: 10px;
+            background-color: #ffffff;
+            z-index: 999;
+            transition: all 0.5s;
+            min-width: unset;
+            max-width: unset;
+            width: unset;
+            padding: 20px 14px;
         }
     }
 
