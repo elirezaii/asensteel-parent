@@ -1,6 +1,6 @@
 <?php
 $data = $args;
-$post_id_passed = $data['post_id']->ID;
+$post_id = $data['post_id'];
 $prev_post_id_passed = $data['prev_post_special'];
 $next_post_id_passed = $data['next_post_special'];
 $parts_post_first = get_field("parts", $post_id);
@@ -51,7 +51,7 @@ $podcast_media = get_field("podcast_media", $post_id);
         <span class="title-contact text-[13px] text-[#6e8d8d] flex mb-8 ml:mb-3">
             <span>چه امتیازی به این پست و محتوای آن میدهید</span>
         </span>
-        <div class="grid grid-cols-3 gap-4 list-item-rating-podcast ml:gap-2 rating-list-text" data-id="<?= $post_id ?>">
+        <div class="grid grid-cols-3 gap-4 list-item-rating-podcast ml:gap-2 rating-list-text" data-id="<?= @esc_attr($post_id) ?>">
             <span class='item text-[14px] text-[#3e6c6c] font-bold grow py-2 px-1 border border-[#e7f2f2] bg-[#f9fafa] rounded-[9px] text-center cursor-pointer' data-count="5">
                 عالی بود
             </span>

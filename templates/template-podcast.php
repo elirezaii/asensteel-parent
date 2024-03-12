@@ -74,7 +74,7 @@ $list_posts = new WP_Query($args);
 	<main class="container 2xl m-auto">
 		<?php if ($list_posts->have_posts()) {
 			$i = 0;
-			$sidebar_id = $_GET['post_id'] ?? $list_posts->posts[0];
+			$sidebar_id = $_GET['post_id'] ?? $list_posts->posts[0]->ID;
 			$prev_post_special = null;
 			$next_post_special = null;
 		?>
