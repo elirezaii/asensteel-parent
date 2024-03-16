@@ -29,10 +29,10 @@ $query_orders = new WP_Query($args);
             </div>
             <?php if (isset($get_list_order_status) && !empty($get_list_order_status)) { ?>
                 <ul class="tab-title-select panel-order flex items-center">
-                    <li><a class='item text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $post_status == 'all' ? "active" : '' ?>' href="<?= add_query_arg('post_status', 'all', home_url() . "/my-account/orders") ?>"><?= @$value['label'] ?>همه</a></li>
+                    <li><a class='item item-css text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $post_status == 'all' ? "active" : '' ?>' href="<?= add_query_arg('post_status', 'all', home_url() . "/my-account/orders") ?>"><?= @$value['label'] ?>همه</a></li>
                     <?php foreach ($get_list_order_status as $key => $value) {
                     ?>
-                        <li><a class='item text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $post_status == $value['name'] ? "active" : '' ?>' href="<?= add_query_arg('post_status', $value['name'], home_url() . "/my-account/orders") ?>"><?= @$value['label'] ?></a></li>
+                        <li><a class='item item-css text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $post_status == $value['name'] ? "active" : '' ?>' href="<?= add_query_arg('post_status', $value['name'], home_url() . "/my-account/orders") ?>"><?= @$value['label'] ?></a></li>
                     <?php } ?>
                 </ul>
             <?php } ?>

@@ -2203,6 +2203,73 @@
             ]
         },
         {
+            "key": "field_65f6047660d1f",
+            "label": "لیست دسته ها",
+            "name": "list_category_blog",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "category",
+            "add_term": 1,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id",
+            "field_type": "multi_select",
+            "allow_null": 0,
+            "bidirectional": 0,
+            "multiple": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_65f609bba203b",
+            "label": "تنظیمات پادکست",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_65f609cea203c",
+            "label": "لیست دسته ها",
+            "name": "list_category_podcast",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "podcast_category",
+            "add_term": 1,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id",
+            "field_type": "multi_select",
+            "allow_null": 0,
+            "bidirectional": 0,
+            "multiple": 0,
+            "bidirectional_target": []
+        },
+        {
             "key": "field_65d7a653db91d",
             "label": "تنظیمات صفحه تکی مقاله",
             "name": "",
@@ -2664,6 +2731,25 @@
             "custom_choice_button_text": "درج انتخاب جدید"
         },
         {
+            "key": "field_65f5cf8223b99",
+            "label": "ایمیل دریافت درخواست های ارسال شده",
+            "name": "email_send_notification_request",
+            "aria-label": "",
+            "type": "email",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_65e1ed8761d8e",
             "label": "تنظیمات سبد خرید",
             "name": "",
@@ -2817,6 +2903,63 @@
             "placeholder": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_65f60ce710bf1",
+            "label": "تنظیمات صفحه مقایسه",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_65f60cfa10bf2",
+            "label": "عنوان محصولات مرتبط 2",
+            "name": "title_related_product_2",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_65f60d1610bf3",
+            "label": "دسته بندی محصولات مرتبط 2",
+            "name": "taxonomy_related_product_2",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "برای مثال : product_category",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -2837,5 +2980,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1710185386
+    "modified": 1710624287
 }

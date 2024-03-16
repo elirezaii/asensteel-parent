@@ -4,6 +4,7 @@ $paged = get_query_var('paged') ? get_query_var('paged') : 1;
 $search = get_query_var('search');
 $term = get_queried_object();
 $list_link_bpv = get_field("list_link_bpv", "option");
+$list_category = get_field("list_category_podcast", "option");
 $title_main = $term->post_title;
 if (!is_singular('podcast')) {
 	$args = array(
@@ -38,7 +39,7 @@ $list_posts = new WP_Query($args);
 <div class="container 2xl m-auto">
 	<div class="border-t border-[#e2eeee] pt-12 mt-12 ml:pt-6 ml:mt-0 ml:border-none">
 		<div class="flex items-center gap-7 lx:flex-wrap ml:gap-4">
-			<div>
+			<div class="ml-auto">
 				<nav aria-label="breadcrumbs" class="rank-math-breadcrumb mb-3">
 					<?= custom_display_breadcrumb() ?>
 				</nav>
@@ -53,7 +54,28 @@ $list_posts = new WP_Query($args);
 					</span>
 				</div>
 			</div>
-			<form action="" class='rounded-[20px] bg-[#eaf1f1] min-w-[260px] mr-auto a-md:w-full'>
+			<?php if (isset($list_category) && !empty($list_category)) { ?>
+				<div class="select-vip normal blog min-w-[240px] tab:min-w-full">
+					<div class="select-onclick hidden flex items-center justify-between text-[13px] border rounded-lg">
+						<span class="text text-[13px] text-[#6c8c8c] font-bold">
+							همه
+						</span>
+						<i class="icon-arrow-btn text-[7px] text-[#233564]"></i>
+					</div>
+					<ul class="tab-title home flex items-center">
+						<?php foreach ($list_category as $key => $item) {
+							$term_c = get_term($item);
+						?>
+							<?php if (isset($term_c) && !empty($term_c)) { ?>
+								<li class="item <?= $term->term_id == $term_c->term_id ? 'active' : '' ?>">
+									<a class="item-css" href="<?= get_term_link($term_c) ?>"><?= @esc_attr($term_c->name) ?></a>
+								</li>
+							<?php } ?>
+						<?php } ?>
+					</ul>
+				</div>
+			<?php } ?>
+			<form action="" class='rounded-[20px] bg-[#eaf1f1] min-w-[260px] a-md:w-full'>
 				<input name="search" value="<?= @esc_attr($search)  ?>" type="text" class='text-[13px] text-[#8da5a5] font-bold bg-transparent focus:outline-none px-6 py-5 w-full a-md:py-4' placeholder="برای جستجو کلمه مورد نظر را وارد نمایید ....">
 			</form>
 			<?php if (isset($list_link_bpv) && !empty($list_link_bpv)) { ?>

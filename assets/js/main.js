@@ -252,6 +252,10 @@ const SwiperSliderBlog = new Swiper('.SwiperSliderHome', {
 const SwiperNavasanFooter = new Swiper('.SwiperNavasanFooter', {
     slidesPerView: "auto",
     spaceBetween: 30,
+    autoplay: {
+        delay: 1000,
+        disableOnInteraction: true
+    },
 });
 
 const SwiperProducerHome = new Swiper('.SwiperProducerHome', {
@@ -335,7 +339,7 @@ const SwiperFluctuationsHeader = new Swiper('.SwiperFluctuationsHeader', {
     slidesPerView: 1,
     direction: 'vertical',
     autoplay: {
-        delay: 5000,
+        delay: 1500,
         disableOnInteraction: true
     },
 });
@@ -479,8 +483,8 @@ var tables = $('.table-product-panel').DataTable({
     responsive: true,
 });
 
-if ($(".select-vip.addtocart").length) {
-    $("body").on("click", '.select-vip.addtocart ul li', function () {
+if ($(".select-vip.normal").length) {
+    $("body").on("click", '.select-vip.normal ul li', function () {
         $(".tab-title-select li").removeClass("active")
         $(this).addClass("active")
         let parent = $(this).parents(".select-vip")
@@ -490,7 +494,7 @@ if ($(".select-vip.addtocart").length) {
         parent.find(".select-onclick").removeClass("active")
     })
 
-    $("body").on("click", '.select-vip.addtocart .select-onclick', function () {
+    $("body").on("click", '.select-vip.normal .select-onclick', function () {
         let list = $(this).siblings("ul")
         if ($(this).hasClass("active")) {
             $(this).removeClass("active")
@@ -509,7 +513,9 @@ function checkWindowSize() {
                 if (!text) {
                     text = $(this).find("ul li a.active").text()
                 }
-                $(this).find(".text").html(text);
+                if (text.length != 0) {
+                    $(this).find(".text").html(text);
+                }
             })
 
             $(".select-vip ul li").click(function () {
@@ -814,7 +820,7 @@ $("#mask-special").click(function () {
         $(this).removeClass("active");
     })
     $("body").addClass("overflow-hidden");
-
+    $(".box-poupup.barcode").removeClass("active")
 })
 $("#mask , .close-box").click(function () {
     $("#mask").fadeOut(500);
@@ -826,7 +832,9 @@ $("#mask , .close-box").click(function () {
     $(".box-search-ajax-main").fadeOut();
     $(".box-all-search").removeClass('z99999');
     $(".box-all-compare-search").removeClass('z99999');
-
+    $(".box-list-fillter").animate({
+        bottom: "-200%",
+    }, 0)
 })
 $(".box-form-search.main input").on("click foucs", function () {
     $("#mask").fadeIn(500);
@@ -1554,8 +1562,8 @@ function extractColumnData() {
         });
 
         let select = `
-            <div data-item="${item_td}" class="item-fillter-tax item-fillter-tax-special rounded-[20px] bg-white border border-[#e8f1f1] mb-5 px-7 2xl:border-0 2xl:px-2 2xl:border-b 2xl:border-[#e0e0e0] 2xl:rounded-[0px] 2xl:mb-0 ">
-                            <div class="widget-title flex items-center justify-between cursor-pointer py-8 border-b border-[#eaf3f3] 2xl:py-5 2xl:border-0">
+            <div data-item="${item_td}" class="item-fillter-tax item-fillter-tax-special rounded-[20px] bg-white border border-[#e8f1f1] mb-4 px-7 2xl:border-0 2xl:px-2 2xl:border-b 2xl:border-[#e0e0e0] 2xl:rounded-[0px] 2xl:mb-0 ">
+                            <div class="widget-title flex items-center justify-between cursor-pointer py-4 border-b border-[#eaf3f3] 2xl:py-5 2xl:border-0">
                                 <span class='text-[13px] text-[#6c8c8c] font-bold'>${columnName}</span>
                                 <i class="arrow-fillter icon-arrow-btn text-[#9cb5b5] text-[6px] transition-3s"></i>
                             </div>
@@ -1572,7 +1580,7 @@ function extractColumnData() {
         select += `</ul>
             </div>`;
 
-        $(".box-list-fillter").append(select);
+        $(".box-list-fillter .list-scroll").append(select);
 
     }
 }
@@ -1605,11 +1613,26 @@ function filter_last_category(value, columnIndexBox) {
     }
 }
 
-$("body").on('change', '.item-fillter-tax-special input', function (e) {
+var list_active = {};
+$("body").on('click', '.item-fillter-tax-special li', function (e) {
     e.preventDefault();
-    let value = $(this).val().trim();
-    let columnIndexBox = $(this).parents(".item-fillter-tax-special").attr("data-item")
-    filter_last_category(value, columnIndexBox)
+    let input_special = $(this).find("input");
+    let name = input_special.attr('name');
+    let value = input_special.val().trim();
+    let selectedValue = value;
+    if (list_active[name] !== value) {
+        list_active[name] = value;
+        selectedValue = value;
+        input_special.prop('checked', true);
+    } else {
+        delete list_active[name];
+        input_special.parents(".list-filter-item").find("input[value='0']").prop('checked', true);
+        selectedValue = 0;
+    }
+
+    let columnIndexBox = input_special.parents(".item-fillter-tax-special").attr("data-item")
+    filter_last_category(selectedValue, columnIndexBox)
+    console.log(list_active);
 });
 
 function show_hidden_item_table(selectedValue) {
@@ -1624,10 +1647,13 @@ function show_hidden_item_table(selectedValue) {
     }
 }
 
-$(".producer-fillter input").on('change', function (event) {
-    let selectedValue = $(this).val()
-    show_hidden_item_table(selectedValue)
+
+$(".producer-fillter input").on('change', function (e) {
+    e.preventDefault();
+    let selectedValue = $(this).val();
+    show_hidden_item_table(selectedValue);
 });
+
 
 $("body").on("click", ".excel-export", function (e) {
     e.preventDefault();
@@ -1735,6 +1761,7 @@ $(".quick_price_inquiry").submit(function (event) {
     $(this).find(".error").removeClass("error")
     let displayname = $(this).find("input[name=displayname]");
     let mobile = $(this).find("input[name=mobile]");
+    let email = $(this).find("input[name=email]");
     let description = $(this).find("textarea[name=description]");
     if (displayname.val().length == 0) {
         displayname.addClass("error")
@@ -1759,6 +1786,7 @@ $(".quick_price_inquiry").submit(function (event) {
         //data
         postData.append("displayname", displayname.val());
         postData.append("mobile", mobile.val());
+        postData.append("email", email.val());
         postData.append("description", description.val());
         postData.append("receive_notifications_inquiry", receive_notifications_inquiry);
 
@@ -1966,7 +1994,7 @@ $(".openPoupupAddToCart").click(function () {
         poupup.find(".tab-title-select").empty()
         units.map(function (value, key) {
             poupup.find(".tab-title-select").append(`
-                <li class="item tab ${key == 0 ? "active" : ''}" data-id="${value.unit}" data-name="${value.name}" data-kg="${value.kg}">
+                <li class="item tab item-css ${key == 0 ? "active" : ''}" data-id="${value.unit}" data-name="${value.name}" data-kg="${value.kg}">
                    ${value.name}
                 </li>
             `)
@@ -2626,4 +2654,25 @@ $(".open_barcode_poupup").click(function name(params) {
 $("body").on("click", ".close-action-box-barcode", function () {
     $("#mask-special").fadeOut()
     $(".box-poupup.barcode").remove()
+})
+
+$(".mobile-filter").click(function () {
+    $("#mask").fadeIn()
+    $(".box-list-fillter").animate({
+        bottom: "0px",
+    }, 500)
+})
+$(".close-fillter-box-shop").click(function () {
+    $("#mask").hide()
+    $(".box-list-fillter").animate({
+        bottom: "-200%",
+    }, 0)
+})
+
+$("#mask").hover(function () {
+    if ($(".box-all-menu").hasClass("z99999")) {
+        $(".box-menu-absolute").hide()
+        $("#mask").hide()
+        $(".box-all-menu").removeClass("z99999")
+    }
 })

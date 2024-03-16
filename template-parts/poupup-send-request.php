@@ -11,7 +11,8 @@ $receive_notifications_inquiry = get_field("receive_notifications_inquiry", 'opt
             <div class="min-w-[362px] flex flex-col gap-4 a-md:min-w-full a-md:gap-2">
                 <input name="displayname" type="text" placeholder="نام و نام خانوادگی" class="drop-shadow-send-request-input text-[13px] text-[#839f9f] font-bold border border-[#d6e7e7] px-[24px] py-[21px] rounded-[10px] focus:outline-none w-full a-md:py-3 a-md:px-4">
                 <input name="mobile" type="text" placeholder="شماره تماس" class="drop-shadow-send-request-input text-[13px] text-[#839f9f] font-bold border border-[#d6e7e7] px-[24px] py-[21px] rounded-[10px] focus:outline-none w-full a-md:py-3 a-md:px-4">
-                <textarea name="description" placeholder="درخواست خود را وارد کنید ..." class="drop-shadow-send-request-input text-[13px] text-[#839f9f] font-bold border border-[#d6e7e7] px-[24px] py-[27px] rounded-[10px] focus:outline-none w-full min-h-[190px] a-md:min-h-[120px] a-md:py-3 a-md:px-4"></textarea>
+                <input name="email" type="text" placeholder="ایمیل" class="drop-shadow-send-request-input text-[13px] text-[#839f9f] font-bold border border-[#d6e7e7] px-[24px] py-[21px] rounded-[10px] focus:outline-none w-full a-md:py-3 a-md:px-4">
+                <textarea name="description" placeholder="درخواست خود را وارد کنید ..." class="drop-shadow-send-request-input text-[13px] text-[#839f9f] font-bold border border-[#d6e7e7] px-[24px] py-[27px] rounded-[10px] focus:outline-none w-full min-h-[140px] a-md:min-h-[120px] a-md:py-3 a-md:px-4"></textarea>
             </div>
             <div class="flex flex-col grow">
                 <div class="flex items-center justify-between mb-5 a-md:mb-2">
@@ -33,7 +34,7 @@ $receive_notifications_inquiry = get_field("receive_notifications_inquiry", 'opt
             </div>
         </div>
         <?php if (isset($receive_notifications_inquiry) && !empty($receive_notifications_inquiry)) { ?>
-            <div class="py-4 mb-11 border-y border-[#e7f0f0] flex items-center gap-6 a-md:mb-3 a-md:py-2 a-md:gap-4 a-md:flex-wrap">
+            <div class="py-4 mb-6 border-y border-[#e7f0f0] flex items-center gap-6 a-md:mb-3 a-md:py-2 a-md:gap-4 a-md:flex-wrap">
                 <span class='text-[13px] text-[#6c8c8c] font-bold'>دریافت اعلانات از طریق :</span>
                 <?php foreach ($receive_notifications_inquiry as $key => $value) { ?>
                     <div class="">

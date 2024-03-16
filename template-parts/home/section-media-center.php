@@ -48,7 +48,7 @@ $the_query_video = new WP_Query($args_video);
     <div class="flex items-stretch gap-7 a-sxl:grid a-sxl:grid-cols-2 a-md:grid-cols-1">
         <?php if ($the_query_post->have_posts()) { ?>
             <div class="min-w-[564px] max-w-[564px] a-sxl:max-w-full a-sxl:min-w-full">
-                <div class="flex items-center justify-between mb-7">
+                <div class="flex items-center justify-between mb-7 a-md:mb-4">
                     <?php if (isset($blog['title']) && !empty($blog['title'])) { ?>
                         <span class="flex items-center gap-3 text-[14px] text-[#233564] font-bold">
                             <i class="icon-edit1 text-[#233564] text-[17px]"></i>
@@ -61,7 +61,7 @@ $the_query_video = new WP_Query($args_video);
                         </a>
                     <?php } ?>
                 </div>
-                <ul class="list-item-blog-index flex flex-col gap-5">
+                <ul class="list-item-blog-index flex flex-col gap-5 a-md:gap-3">
                     <?php while ($the_query_post->have_posts()) {
                         $the_query_post->the_post(); ?>
                         <li class="item-first-blog relative rounded-[14px] overflow-hidden h-[150px]">
@@ -91,7 +91,7 @@ $the_query_video = new WP_Query($args_video);
             $i = 0;
             $j = 0; ?>
             <div class="min-w-[293px] max-w-[293px] flex flex-col a-sxl:max-w-full a-sxl:min-w-full">
-                <div class="flex items-center justify-between mb-7">
+                <div class="flex items-center justify-between mb-7 a-md:mb-4">
                     <?php if (isset($podcast['title']) && !empty($podcast['title'])) { ?>
                         <span class="flex items-center gap-3 text-[14px] text-[#233564] font-bold">
                             <i class="icon-podcast text-[#233564] text-[17px]"></i>
@@ -160,7 +160,7 @@ $the_query_video = new WP_Query($args_video);
             $video_media = get_field("video_media", $id_video);
         ?>
             <div class="grow box-content flex flex-col col-span-2 a-md:col-span-1">
-                <div class="flex items-center justify-between mb-7">
+                <div class="flex items-center justify-between mb-7 a-md:mb-4">
                     <?php if (isset($video['title']) && !empty($video['title'])) { ?>
                         <span class="flex items-center gap-3 text-[14px] text-[#233564] font-bold">
                             <i class="icon-paly-box text-[#233564] text-[17px]"></i>

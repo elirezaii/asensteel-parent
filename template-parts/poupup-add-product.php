@@ -7,7 +7,7 @@
         <span class="icon-positive increase text-[18px] text-[#29cd8d] flex items-center justify-center cursor-pointer min-w-[85px] a-md:min-w-max a-md:px-4"></span>
         <div class="border-x border-[#c1d9d9] px-4 grow flex items-center justify-between ">
             <input type="number" value="1" placeholder="1" min="1" class='text-[29px] text-[#233564] font-bold h-full focus:outline-none max-w-[50px]'>
-            <div class="select-vip addtocart">
+            <div class="select-vip addtocart normal">
                 <div class="select-onclick hidden flex items-center justify-between text-[13px] border rounded-lg">
                     <span class="text text-[12px] text-[#233564] font-bold"></span>
                     <i class="icon-arrow-btn text-[7px] text-[#233564]"></i>

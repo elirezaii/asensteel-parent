@@ -171,7 +171,7 @@ $fluctuations_header = get_field("fluctuations_header", 'option');
 $get_count_product_cart = OrderManager::GetCountProductCart();
 ?>
 <header class="container 2xl m-auto hidden ml:flex header-responsive-shadow sticky top-0 z-[999] bg-white">
-    <div class="flex items-center py-5 gap-4 w-full">
+    <div class="flex items-center py-5 gap-5 w-full">
         <i class="icon-menu icon-menu-mobile text-[14px] text-[#233564] cursor-pointer"></i>
         <a href="<?= home_url() . "/cart" ?>" class="cursor-pointer relative">
             <svg width="19" height="21">
@@ -181,7 +181,7 @@ $get_count_product_cart = OrderManager::GetCountProductCart();
                 <?= @esc_attr($get_count_product_cart) ?>
             </span>
         </a>
-        <i class="icon-search text-[14px] text-[#233564] cursor-pointer"></i>
+        <i class="icon-search text-[17px] text-[#233564] cursor-pointer mr-[7px]"></i>
         <a href="<?= home_url() ?>" class="mr-auto inline-flex ">
             <?= @wp_get_attachment_image($logo_main_res, 'full', false, ['class' => 'max-h-[23px] object-contain w-auto']) ?>
         </a>

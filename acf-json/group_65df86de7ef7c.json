@@ -23,6 +23,25 @@
             "append": ""
         },
         {
+            "key": "field_65f5c736043f4",
+            "label": "email",
+            "name": "email",
+            "aria-label": "",
+            "type": "email",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_65df86f8896a3",
             "label": "displayname",
             "name": "displayname",
@@ -101,5 +120,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1709229864
+    "modified": 1710606156
 }

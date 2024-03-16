@@ -11,7 +11,7 @@
                             <i class="icon-arrow-btn text-[7px] text-[#233564]"></i>
                         </div>
                         <ul class="tab-title tab-title-select home flex items-center">
-                            <li class='item tab text-[13px] text-[#233564] font-bold px-4 cursor-pointer active' data-tab="experts_1" data-parent="expert-tab">تیر
+                            <li class='item tab item-css text-[13px] text-[#233564] font-bold px-4 cursor-pointer active' data-tab="experts_1" data-parent="expert-tab">تیر
                                 آهن</li>
                             <li class='item tab text-[13px] text-[#233564] font-bold px-4 cursor-pointer' data-tab="experts_2" data-parent="expert-tab">پروفیل</li>
                         </ul>

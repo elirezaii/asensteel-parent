@@ -2,7 +2,7 @@
 $main_menu = get_field("main_menu", 'option');
 $list_link_bottom_main_menu = get_field("list_link_bottom_main_menu", 'option');
 ?>
-<div class="absolute right-0 top-full z-50 translate-y-[10px] min-w-[806px] box-menu-absolute hidden">
+<div class="absolute right-0 top-full z-50 pt-2 min-w-[806px] box-menu-absolute hidden">
     <div class="box-menu-shadow rounded-[10px]">
         <div class="py-8 px-7">
             <div class="flex items-start box-start-menu-swich gap-10 item-special-menu min-h-[350px]">

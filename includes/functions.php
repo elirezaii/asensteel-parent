@@ -417,3 +417,42 @@ function get_user_administrator_id() {
     $list_admin_user_id = array_map("map_user_administrator_id", $get_user_administrator_id);
     return $list_admin_user_id;
 }
+
+
+function send_email_request_record($consultation_id) {
+    $to = get_field("email_send_notification_request", 'option') ?? 'fatehiali7466@gmail.com';
+    if ($consultation_id) {
+        $mobile = get_field("mobile", $consultation_id) ?? '';
+        $user_email = get_field("email", $consultation_id) ?? '';
+        $displayname = get_field("displayname", $consultation_id) ?? '';
+        $description = get_field("description", $consultation_id) ?? '';
+        $receive_notifications_inquiry = get_field("receive_notifications_inquiry", $consultation_id) ?? '';
+        $link_edit = get_edit_post_link($consultation_id);
+        $subject = 'درخواست مشاوره جدید';
+        $body = "مشتری گرامی،\n\n";
+        $body .= "درخواست مشاوره جدیدی دریافت شده است. جزئیات زیر را بررسی کنید:\n\n";
+        $body .= "نام: $displayname\n";
+        $body .= "ایمیل: $user_email\n";
+        $body .= "تلفن همراه: $mobile\n";
+        $body .= "توضیحات: $description\n\n";
+        $body .= "راه ارتباطی: $receive_notifications_inquiry\n\n";
+        $body .= "لینک در سایت: $link_edit\n\n";
+        $body .= "با تشکر";
+
+        $headers[] = 'Content-type: text/plain; charset=utf-8';
+        $headers[] = 'From:' . "imomid@gmail.com";
+
+        $statusEmail = wp_mail($to, $subject, $body, $headers);
+    }
+    if ($statusEmail) {
+        return [
+            "success" => true,
+            "msg" => "درخواست مشاوره جدید ارسال شد ",
+        ];
+    } else {
+        return [
+            "success" => false,
+            "msg" => "مشکلی به وجود امده ",
+        ];
+    }
+}

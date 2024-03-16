@@ -20,7 +20,7 @@ $list_tab = get_sub_field("list_tab");
                     </div>
                     <ul class="tab-title tab-title-select home flex items-center">
                         <?php foreach ($list_tab as $key => $value) { ?>
-                            <li class='item tab text-[13px] text-[#233564] font-bold px-4 cursor-pointer <?= $key == 0 ? 'active' : '' ?>' data-tab="experts_<?= @$key ?>" data-parent="expert-tab">
+                            <li class='item tab item-css text-[13px] text-[#233564] font-bold px-4 cursor-pointer <?= $key == 0 ? 'active' : '' ?>' data-tab="experts_<?= @$key ?>" data-parent="expert-tab">
                                 <?= @esc_attr($value['tab']) ?>
                             </li>
                         <?php } ?>

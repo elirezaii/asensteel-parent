@@ -11,7 +11,7 @@ if (empty($formula))
 
 $list_select = get_list_calculate_weight()[$formula];
 ?>
-<div class="pt-5 weight-table" data-formula="<?= @esc_attr($list_select['formula']) ?>">
+<div class="pt-5 weight-table 2xl:hidden" data-formula="<?= @esc_attr($list_select['formula']) ?>">
     <?php if (isset($list_select['title']) && !empty($list_select['title'])) { ?>
         <div class="flex items-center gap-4 mb-7">
             <i class="icon-scan text-[18px] text-[#a4bebe]"></i>

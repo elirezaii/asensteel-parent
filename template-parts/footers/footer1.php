@@ -15,7 +15,7 @@ $list_nemads = get_field("list_nemads", 'option');
 $list_link_footer = get_field("list_link_footer", 'option');
 $fluctuations_footer = get_field("fluctuations_footer", 'option');
 ?>
-<footer class="bg-[#92a6a6] pt-10 py-10 relative overflow-hidden">
+<footer class="bg-[#92a6a6] pt-10 py-10 relative overflow-hidden a-md:pb-20">
     <?php if (!empty($fluctuations_footer)) {
         $get_latest_products_cat = get_latest_products_in_category_from_pricing_table('product_producer', $fluctuations_footer, 8);
         if (!empty($get_latest_products_cat)) {
@@ -155,7 +155,7 @@ $fluctuations_footer = get_field("fluctuations_footer", 'option');
                         <?php } ?>
                     </div>
                 <?php } ?>
-                <ul class="flex flex-col gap-8 leading-[1]">
+                <ul class="flex flex-col gap-8 leading-[1] tab:gap-6">
                     <?php if (isset($adress_footer) && !empty($adress_footer)) { ?>
                         <li class="flex items-center gap-3 tab:flex-wrap">
                             <div class="flex items-center gap-4 tab:w-full">

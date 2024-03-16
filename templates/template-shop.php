@@ -110,8 +110,8 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
         </div>
     <?php } ?>
     <div class="flex items-start gap-7 a-xl:gap-3 lx:flex-col">
-        <div class="min-w-[238px] max-w-[238px] sticky top-2 2xl:min-w-[0px] 2xl:fixed 2xl:hidden">
-            <label class="switch-button-wrap flex items-center justify-between mb-4" for="ShowPriceTax">
+        <div class="box-fillter-sidebar min-w-[238px] max-w-[238px] sticky top-2 2xl:min-w-[0px] 2xl:z-[99999]">
+            <label class="switch-button-wrap flex items-center justify-between mb-4 2xl:hidden" for="ShowPriceTax">
                 <span class='text-[13px] text-[#6c8c8c] font-bold'>نمایش قیمت با ارزش افزوده</span>
                 <div class="button-s ">
                     <span class="circle"></span>
@@ -119,30 +119,36 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
                 <input type="checkbox" name="ShowPriceTax" id="ShowPriceTax">
             </label>
             <div class="box-list-fillter">
-                <div class="fillter-category-product overflow-y-scroll">
-                    <div class="head-fillter hidden">
+                <div class="fillter-category-product">
+                    <div class="head-fillter cursor-pointer hidden close-fillter-box-shop">
                         <span class="box-title">
-                            <div class="sidebar-close"><i class="icon-arrow-right"></i></div>
                             فیلترها
                         </span>
+                        <i class="icon-close-box1"></i>
                     </div>
-                    <div class="2xl:px-4">
-                        <div class="item-fillter-tax rounded-[20px] bg-white border border-[#e8f1f1] mb-5 px-7 2xl:border-0 2xl:px-2 2xl:border-b 2xl:border-[#e0e0e0] 2xl:rounded-[0px] 2xl:mb-0 ">
-                            <div class="widget-title flex items-center justify-between cursor-pointer py-8 border-b border-[#eaf3f3] 2xl:py-5 2xl:border-0">
-                                <span class='text-[13px] text-[#6c8c8c] font-bold'> کارخانه ها</span>
-                                <i class="arrow-fillter icon-arrow-btn text-[#9cb5b5] text-[6px] transition-3s"></i>
-                            </div>
-                            <ul class="list-filter-item mb-7 mt-8 max-h-[195px] overflow-y-scroll hidden producer-fillter">
-                                <?php foreach ($list_producer as $key => $value) { ?>
-                                    <li>
-                                        <input name="brand_filter" type="radio" id="producer_<?= @$value->producer_id ?>" class="hidden" value="<?= @$value->producer_id ?>">
-                                        <label for="producer_<?= @$value->producer_id ?>" class="item line-clamp-1 flex items-center">
-                                            <span class="line-clamp-1 text-[12px] text-[#6c8c8c]"><?= @$value->producer_name ?></span>
-                                        </label>
-                                    </li>
-                                <?php }  ?>
-                            </ul>
+                </div>
+                <div class="list-scroll 2xl:overflow-scroll 2xl:h-[90%]">
+                    <div class="item-fillter-tax rounded-[20px] bg-white border border-[#e8f1f1] mb-4 px-7 2xl:border-0 2xl:px-2 2xl:border-b 2xl:border-[#e0e0e0] 2xl:rounded-[0px] 2xl:mb-0">
+                        <div class="widget-title flex items-center justify-between cursor-pointer py-4 border-b border-[#eaf3f3] 2xl:py-5 2xl:border-0">
+                            <span class='text-[13px] text-[#6c8c8c] font-bold'> کارخانه ها</span>
+                            <i class="arrow-fillter icon-arrow-btn text-[#9cb5b5] text-[6px] transition-3s"></i>
                         </div>
+                        <ul class="list-filter-item mb-7 mt-8 max-h-[195px] overflow-y-scroll hidden producer-fillter">
+                            <li>
+                                <input name="brand_filter" type="radio" id="producer_0" class="hidden" value="0">
+                                <label for="producer_0" class="item line-clamp-1 flex items-center">
+                                    <span class="line-clamp-1 text-[12px] text-[#6c8c8c]">همه</span>
+                                </label>
+                            </li>
+                            <?php foreach ($list_producer as $key => $value) { ?>
+                                <li>
+                                    <input name="brand_filter" type="radio" id="producer_<?= @$value->producer_id ?>" class="hidden" value="<?= @$value->producer_id ?>">
+                                    <label for="producer_<?= @$value->producer_id ?>" class="item line-clamp-1 flex items-center">
+                                        <span class="line-clamp-1 text-[12px] text-[#6c8c8c]"><?= @$value->producer_name ?></span>
+                                    </label>
+                                </li>
+                            <?php }  ?>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -239,6 +245,12 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
                 </div>
             <?php } ?>
         </div>
+    </div>
+    <div class="mobile-filter cursor-pointer bg-slate-100 w-10 h-10 rounded-full hidden items-center justify-center fixed right-[15px] bottom-[85px] z-[999] 2xl:flex">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1.5 2.64286C1.5 3.01057 1.5 4.70931 1.5 5.87377C1.5 6.57346 1.86565 7.22137 2.46419 7.58375L4.90316 9.06035C5.42264 9.37486 5.77109 9.90835 5.85028 10.5104L6.22751 13.3786C6.30587 13.9744 6.88821 14.367 7.46988 14.2162L9.26154 13.7518C9.67371 13.645 9.97303 13.2889 10.0074 12.8645L10.1925 10.5776C10.2443 9.93727 10.6006 9.3608 11.1501 9.02808L13.5358 7.58375C14.1344 7.22137 14.5 6.57329 14.5 5.8736C14.5 4.83391 14.5 3.34771 14.5 2.64286M1.5 2.64286C1.5 3.7888 5 4.5 8 4.5C11 4.5 14.5 3.21737 14.5 2.64286M1.5 2.64286C1.5 2.07143 3.86364 1 8 1C12.143 1 14.5 2.07143 14.5 2.64286" stroke="#233564" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M7.9668 3.78571C3.85099 3.78572 1.5 3.78573 1.5 2.64286C1.5 2.07143 3.86364 1.5 8 1.5C12.143 1.5 14.5 2.07143 14.5 2.64286C14.5 3.21737 12.1364 3.78571 8 3.78571H7.9668Z" fill="#233564" stroke="#233564" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
     </div>
 </main>
 <?php get_footer(); ?>

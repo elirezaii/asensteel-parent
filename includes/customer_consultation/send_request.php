@@ -96,6 +96,7 @@ add_action('successful_request_action', 'save_meta_consultation_request', 10, 4)
 $action_quick_price_inquiry = "action_quick_price_inquiry";
 function func_quick_price_inquiry() {
     $mobile = sanitize_text_field($_POST['mobile']);
+    $email = sanitize_text_field($_POST['email']);
     $displayname = sanitize_text_field($_POST['displayname']);
     $description = sanitize_text_field($_POST['description']);
     $receive_notifications_inquiry = sanitize_text_field($_POST['receive_notifications_inquiry']);
@@ -162,6 +163,11 @@ function func_quick_price_inquiry() {
                     update_post_meta($request_id, 'receive_notifications_inquiry', $receive_notifications_inquiry);
                 }
             }
+            if (is_email($email)) {
+                update_post_meta($request_id, 'email', $email);
+            }
+
+            send_email_request_record($request_id);
 
             //start files
             if ($_FILES['file_attachment']) {

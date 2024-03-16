@@ -7,7 +7,7 @@ $first_in_chart = null;
 ?>
 <?php if (isset($list) && !empty($list)) { ?>
     <section class="section-base section-tab-product" data-tabindex-o="list_tab_product">
-        <div class="flex items-center gap-x-6 gap-y-4 mb-8 a-lg:flex-wrap ">
+        <div class="flex items-center gap-x-6 gap-y-4 mb-8 a-lg:flex-wrap a-md:mb-4">
             <?php if (isset($title) && !empty($title)) { ?>
                 <span class='text-[18px] text-[#233564] font-bold flex items-center gap-5 a-md:gap-3 a-md:text-[15px]'>
                     <i class="icon-menu text-[16px]"></i>

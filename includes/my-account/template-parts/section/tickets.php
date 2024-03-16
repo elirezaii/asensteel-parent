@@ -33,7 +33,7 @@ $fillter = [
                     <?php foreach ($fillter as $key => $value) {
                     ?>
                         <li>
-                            <a class='item text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $status == $key ? "active" : '' ?>' href="<?= add_query_arg('status', $key, home_url() . "/my-account/tickets") ?>"><?= @$value ?></a>
+                            <a class='item item-css text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $status == $key ? "active" : '' ?>' href="<?= add_query_arg('status', $key, home_url() . "/my-account/tickets") ?>"><?= @$value ?></a>
                         </li>
                     <?php } ?>
                 </ul>
