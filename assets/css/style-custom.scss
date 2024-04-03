@@ -4166,6 +4166,78 @@ input:checked+.item-special-fillter::before {
     transition: all 3s !important;
 }
 
+//single product
+.drop-shadow-add-to-cart-single {
+    filter: drop-shadow(0px 5px 6.5px rgba(35, 53, 100, 0.25));
+    transition: all 0.3s;
+
+    &:hover {
+        filter: drop-shadow(0px 0px 6.5px rgba(35, 53, 100, 0.25));
+
+        .icon-arrrow-left {
+            transform: translateX(2px);
+        }
+    }
+}
+
+.list-tab-single-pro {
+
+    span {
+        transition: all 0.3s;
+
+        &.active {
+            color: #f23248;
+            border-bottom: 3px solid #f23248;
+        }
+    }
+}
+
+.shadow-box-tab-single {
+    filter: drop-shadow(0px 2px 0px rgba(62, 108, 108, 0.23));
+    background: #fff;
+}
+
+.title-contact.experts-single-title span {
+    padding-left: 0;
+}
+
+.action-best-price-single {
+    background: rgb(255, 108, 32);
+    background-image: linear-gradient(0deg, #ff6124 0%, #f13147 100%);
+    // background: linear-gradient(0deg, rgba(255, 108, 32, 1) 0%, rgba(255, 67, 77, 1) 100%);
+    filter: drop-shadow(0px 2px 0px #c9520e);
+    transition: all 0.3s;
+
+    &:hover {
+        transform: translateY(1px);
+    }
+}
+
+.action-vip-single {
+    transition: all 0.3s;
+    filter: drop-shadow(0px 2px 0px rgba(62, 108, 108, 0.23));
+    background: #fff;
+
+    &:hover {
+        transform: translateY(1px);
+    }
+}
+
+.shadow-connection-experts .item {
+    filter: drop-shadow(0px 2px 0px rgba(62, 108, 108, 0.23));
+    background-color: #ffffff;
+    border: 1px solid #e7f2f2;
+    transition: all 0.3s;
+
+    &:hover {
+        filter: drop-shadow(0px 3px 0px rgba(62, 108, 108, 0.23));
+    }
+}
+
+.favorites-event-post.active {
+    color: #29cd8d;
+}
+
 @media (max-width: 1499.98px) {
     .box-fillter-sidebar {
         position: unset;

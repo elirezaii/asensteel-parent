@@ -31,6 +31,7 @@ require_once 'includes/customer_consultation/customer_consultation.php';
 require_once 'includes/font-wp-admin/font-wp-admin.php';
 require_once 'includes/taraabar/taraabar.php';
 require_once 'includes/expert/expert.php';
+require_once 'includes/best-price/best-price.php';
 
 
 if (!function_exists('ahan_layouts_page_builder')) {

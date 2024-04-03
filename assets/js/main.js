@@ -1632,7 +1632,6 @@ $("body").on('click', '.item-fillter-tax-special li', function (e) {
 
     let columnIndexBox = input_special.parents(".item-fillter-tax-special").attr("data-item")
     filter_last_category(selectedValue, columnIndexBox)
-    console.log(list_active);
 });
 
 function show_hidden_item_table(selectedValue) {
@@ -1859,8 +1858,6 @@ if ($(".access-mobile").length) {
         var windowHeight = $(window).height();
         var documentHeight = $(document).height();
         var scrollTop = $(window).scrollTop();
-        console.log((windowHeight + scrollTop));
-        console.log((documentHeight));
         if ((windowHeight + scrollTop) + 10 >= documentHeight) {
             $(".access-mobile").addClass("hide");
         } else {
@@ -1985,9 +1982,12 @@ $(".openPoupupAddToCart").click(function () {
     price = parseFloat(price)
     poupup.find(".per_unit").text(price.toLocaleString())
 
-    if (description) {
+    if (description.length) {
         poupup.find(".description").text(description)
         poupup.find(".description").css('display', 'flex');
+    } else {
+        poupup.find(".description").text('')
+        poupup.find(".description").css('display', 'none');
     }
     units = JSON.parse(units);
     if (units != null) {
@@ -2062,13 +2062,11 @@ function AddToCartProductAjax(args) {
 
 function AddToCartProduct(args) {
     // Validate the value of ProductId to ensure it is a valid number
-    console.log(args.post_id);
     if (isNaN(args.post_id)) {
         return;
     }
 
     // Validate the value of ProductId to ensure it is greater than zero
-    console.log(parseInt(args.post_id) <= 0);
     if (parseInt(args.post_id) <= 0) {
         return;
     }
@@ -2099,9 +2097,6 @@ if ($(".cart-page").length) {
             let price = parseInt($(item).attr("data-price"));
             let count = parseInt($(this).find("input").val());
             let total_item = kg * count * price;
-            console.log(kg);
-            console.log(price);
-            console.log(count);
             total_price = total_item + total_price;
             total_weight += kg * count;
 
@@ -2624,7 +2619,6 @@ if ($('.star-comment-icon').length) {
     stars.click(function () {
         var index = $(this).index() + 1;
         if (!$(this).parent().hasClass("clicked")) {
-            console.log(index);
             $(this).parents(".box-rating-comment").find("input[name=rating]").val(index)
             $(this).addClass("click-color-change");
             $(this).prevAll().addClass("click-color-change");
@@ -2662,6 +2656,7 @@ $(".mobile-filter").click(function () {
         bottom: "0px",
     }, 500)
 })
+
 $(".close-fillter-box-shop").click(function () {
     $("#mask").hide()
     $(".box-list-fillter").animate({
@@ -2675,4 +2670,20 @@ $("#mask").hover(function () {
         $("#mask").hide()
         $(".box-all-menu").removeClass("z99999")
     }
+})
+
+$(".best-price-tap").click(function () {
+    $(".tab-title .tab-best-price").click()
+    Section = $(".tab-content")
+    $('html, body').animate({
+        scrollTop: Section.offset().top - 100
+    }, 1000);
+})
+
+$(".share-tap-single").click(function () {
+    $(".tab-title .tab-contents").click()
+    Section = $("#Box-rating-Share")
+    $('html, body').animate({
+        scrollTop: Section.offset().top - 100
+    }, 1000);
 })

@@ -1,5 +1,5 @@
 /*
-! tailwindcss v3.4.1 | MIT License | https://tailwindcss.com
+! tailwindcss v3.4.3 | MIT License | https://tailwindcss.com
 */
 
 /*
@@ -211,6 +211,8 @@ textarea {
   /* 1 */
   line-height: inherit;
   /* 1 */
+  letter-spacing: inherit;
+  /* 1 */
   color: inherit;
   /* 1 */
   margin: 0;
@@ -234,9 +236,9 @@ select {
 */
 
 button,
-[type='button'],
-[type='reset'],
-[type='submit'] {
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
   -webkit-appearance: button;
   /* 1 */
   background-color: transparent;
@@ -492,6 +494,10 @@ video {
   --tw-backdrop-opacity:  ;
   --tw-backdrop-saturate:  ;
   --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
 }
 
 ::backdrop {
@@ -542,6 +548,10 @@ video {
   --tw-backdrop-opacity:  ;
   --tw-backdrop-saturate:  ;
   --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
 }
 
 .container {
@@ -807,6 +817,11 @@ video {
   margin-right: 15px;
 }
 
+.my-3 {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
 .-mt-3 {
   margin-top: -0.75rem;
 }
@@ -971,6 +986,10 @@ video {
   margin-top: 3rem;
 }
 
+.mt-14 {
+  margin-top: 3.5rem;
+}
+
 .mt-4 {
   margin-top: 1rem;
 }
@@ -1045,6 +1064,10 @@ video {
 
 .grid {
   display: grid;
+}
+
+.contents {
+  display: contents;
 }
 
 .hidden {
@@ -1207,6 +1230,10 @@ video {
   max-height: 125px;
 }
 
+.max-h-\[130px\] {
+  max-height: 130px;
+}
+
 .max-h-\[150px\] {
   max-height: 150px;
 }
@@ -1217,6 +1244,10 @@ video {
 
 .max-h-\[195px\] {
   max-height: 195px;
+}
+
+.max-h-\[200px\] {
+  max-height: 200px;
 }
 
 .max-h-\[23px\] {
@@ -1412,6 +1443,10 @@ video {
   min-width: 1170px;
 }
 
+.min-w-\[1270px\] {
+  min-width: 1270px;
+}
+
 .min-w-\[140px\] {
   min-width: 140px;
 }
@@ -1536,6 +1571,10 @@ video {
   min-width: 435px;
 }
 
+.min-w-\[440px\] {
+  min-width: 440px;
+}
+
 .min-w-\[44px\] {
   min-width: 44px;
 }
@@ -1594,6 +1633,14 @@ video {
 
 .max-w-\[1170px\] {
   max-width: 1170px;
+}
+
+.max-w-\[1270px\] {
+  max-width: 1270px;
+}
+
+.max-w-\[130px\] {
+  max-width: 130px;
 }
 
 .max-w-\[140px\] {
@@ -1684,6 +1731,10 @@ video {
   max-width: 435px;
 }
 
+.max-w-\[440px\] {
+  max-width: 440px;
+}
+
 .max-w-\[45px\] {
   max-width: 45px;
 }
@@ -1730,6 +1781,11 @@ video {
 
 .max-w-\[830px\] {
   max-width: 830px;
+}
+
+.max-w-max {
+  max-width: -moz-max-content;
+  max-width: max-content;
 }
 
 .max-w-xs {
@@ -1900,6 +1956,14 @@ video {
 
 .gap-9 {
   gap: 2.25rem;
+}
+
+.gap-\[18px\] {
+  gap: 18px;
+}
+
+.gap-\[210px\] {
+  gap: 210px;
 }
 
 .gap-\[26px\] {
@@ -2219,6 +2283,11 @@ video {
   border-color: rgb(216 232 226 / var(--tw-border-opacity));
 }
 
+.border-\[\#d9e8e8\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(217 232 232 / var(--tw-border-opacity));
+}
+
 .border-\[\#d9f1e8\] {
   --tw-border-opacity: 1;
   border-color: rgb(217 241 232 / var(--tw-border-opacity));
@@ -2381,6 +2450,11 @@ video {
 .border-\[\#f4f9f9\] {
   --tw-border-opacity: 1;
   border-color: rgb(244 249 249 / var(--tw-border-opacity));
+}
+
+.border-\[\#fff\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(255 255 255 / var(--tw-border-opacity));
 }
 
 .border-green-500 {
@@ -2779,6 +2853,11 @@ video {
   padding-right: 0.5rem;
 }
 
+.px-20 {
+  padding-left: 5rem;
+  padding-right: 5rem;
+}
+
 .px-3 {
   padding-left: 0.75rem;
   padding-right: 0.75rem;
@@ -2832,6 +2911,11 @@ video {
 .px-\[2px\] {
   padding-left: 2px;
   padding-right: 2px;
+}
+
+.px-\[3px\] {
+  padding-left: 3px;
+  padding-right: 3px;
 }
 
 .px-\[49px\] {
@@ -3050,6 +3134,10 @@ video {
   padding-bottom: 2px;
 }
 
+.pl-0 {
+  padding-left: 0px;
+}
+
 .pl-10 {
   padding-left: 2.5rem;
 }
@@ -3074,12 +3162,20 @@ video {
   padding-left: 1rem;
 }
 
+.pl-5 {
+  padding-left: 1.25rem;
+}
+
 .pl-6 {
   padding-left: 1.5rem;
 }
 
 .pl-8 {
   padding-left: 2rem;
+}
+
+.pl-9 {
+  padding-left: 2.25rem;
 }
 
 .pl-\[22px\] {
@@ -3122,6 +3218,10 @@ video {
   padding-right: 1.5rem;
 }
 
+.pr-7 {
+  padding-right: 1.75rem;
+}
+
 .pr-8 {
   padding-right: 2rem;
 }
@@ -3132,6 +3232,10 @@ video {
 
 .pr-\[14\%\] {
   padding-right: 14%;
+}
+
+.pr-\[22px\] {
+  padding-right: 22px;
 }
 
 .pt-0 {
@@ -3406,6 +3510,10 @@ video {
   line-height: 2.1;
 }
 
+.leading-\[2\.2\] {
+  line-height: 2.2;
+}
+
 .leading-\[2\.3\] {
   line-height: 2.3;
 }
@@ -3508,6 +3616,11 @@ video {
   color: rgb(35 53 100 / var(--tw-text-opacity));
 }
 
+.text-\[\#23cb83\] {
+  --tw-text-opacity: 1;
+  color: rgb(35 203 131 / var(--tw-text-opacity));
+}
+
 .text-\[\#264747\] {
   --tw-text-opacity: 1;
   color: rgb(38 71 71 / var(--tw-text-opacity));
@@ -3576,6 +3689,11 @@ video {
 .text-\[\#48a275\] {
   --tw-text-opacity: 1;
   color: rgb(72 162 117 / var(--tw-text-opacity));
+}
+
+.text-\[\#49bee9\] {
+  --tw-text-opacity: 1;
+  color: rgb(73 190 233 / var(--tw-text-opacity));
 }
 
 .text-\[\#4b6363\] {
@@ -3673,6 +3791,11 @@ video {
   color: rgb(110 141 141 / var(--tw-text-opacity));
 }
 
+.text-\[\#6e8e8e\] {
+  --tw-text-opacity: 1;
+  color: rgb(110 142 142 / var(--tw-text-opacity));
+}
+
 .text-\[\#6f9292\] {
   --tw-text-opacity: 1;
   color: rgb(111 146 146 / var(--tw-text-opacity));
@@ -3681,6 +3804,11 @@ video {
 .text-\[\#708e8e\] {
   --tw-text-opacity: 1;
   color: rgb(112 142 142 / var(--tw-text-opacity));
+}
+
+.text-\[\#717f94\] {
+  --tw-text-opacity: 1;
+  color: rgb(113 127 148 / var(--tw-text-opacity));
 }
 
 .text-\[\#749595\] {
@@ -3751,6 +3879,11 @@ video {
 .text-\[\#808c9e\] {
   --tw-text-opacity: 1;
   color: rgb(128 140 158 / var(--tw-text-opacity));
+}
+
+.text-\[\#809e9e\] {
+  --tw-text-opacity: 1;
+  color: rgb(128 158 158 / var(--tw-text-opacity));
 }
 
 .text-\[\#819d9d\] {
@@ -3861,6 +3994,11 @@ video {
 .text-\[\#94b4b4\] {
   --tw-text-opacity: 1;
   color: rgb(148 180 180 / var(--tw-text-opacity));
+}
+
+.text-\[\#96b2b2\] {
+  --tw-text-opacity: 1;
+  color: rgb(150 178 178 / var(--tw-text-opacity));
 }
 
 .text-\[\#97b6b6\] {
@@ -4071,6 +4209,11 @@ video {
 .text-\[\#e20c0c\] {
   --tw-text-opacity: 1;
   color: rgb(226 12 12 / var(--tw-text-opacity));
+}
+
+.text-\[\#e73636\] {
+  --tw-text-opacity: 1;
+  color: rgb(231 54 54 / var(--tw-text-opacity));
 }
 
 .text-\[\#e82537\] {
