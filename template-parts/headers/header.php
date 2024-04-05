@@ -14,7 +14,7 @@ $fluctuations_header = get_field("fluctuations_header", 'option');
                     if (!empty($get_latest_products_cat)) {
                 ?>
                         <div class="swiper h-4  SwiperFluctuationsHeader pl-8 ml-8 mr-0 box-content border-l border-[#e2e9e9] max-w-[160px] lx:border-0">
-                            <div class="swiper-wrapper">
+                            <div class="swiper-wrapper flex flex-col">
                                 <?php foreach ($get_latest_products_cat as $key => $item) {
                                     $get_price_change_info = get_price_change_info($item->product_id);
                                 ?>
@@ -35,7 +35,15 @@ $fluctuations_header = get_field("fluctuations_header", 'option');
                     <ul class="list-menu-top flex items-center lx:hidden">
                         <?php foreach ($list_link_header as $key => $value) { ?>
                             <li>
-                                <a href="<?= @esc_attr($value['link']['url']) ?>" target="<?= @esc_attr($value['link']['target']) ?>" class='item text-[12px] text-[#A7C1C1] font-bold'><?= @esc_attr($value['link']['title']) ?></a>
+                                <a href="<?= @esc_attr($value['link']['url']) ?>" target="<?= @esc_attr($value['link']['target']) ?>" class='item text-[12px] text-[#A7C1C1] font-bold flex items-center gap-2'>
+                                    <?php if (isset($value['play']) && !empty($value['play'])) { ?>
+                                        <i class="paly w-4 h-4 bg-[#f23248] icon-play text-white text-[7px] flex items-center justify-center rounded-full"></i>
+                                    <?php } ?>
+                                    <?php if (isset($value['new']) && !empty($value['new'])) { ?>
+                                        <span class='new text-[12px] text-[#ffffff] font-bold bg-[#f23248] rounded-[4px] px-[2px] leading-[1.2]'>جدید</span>
+                                    <?php } ?>
+                                    <?= @esc_attr($value['link']['title']) ?>
+                                </a>
                             </li>
                         <?php } ?>
                     </ul>

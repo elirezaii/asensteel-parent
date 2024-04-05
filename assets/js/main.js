@@ -2,15 +2,16 @@
 //register Toast 
 const Toast = Swal.mixin({
     toast: true,
-    position: 'top-end',
+    position: window.innerWidth <= 768 ? 'bottom-end' : 'top-end',
     showConfirmButton: false,
-    timer: 3000,
+    timer: 2500,
     timerProgressBar: true,
     didOpen: (toast) => {
         toast.addEventListener('mouseenter', Swal.stopTimer)
         toast.addEventListener('mouseleave', Swal.resumeTimer)
     }
 })
+
 
 //Cookie
 function getCookie(cookieName) {
@@ -322,11 +323,11 @@ const SwiperPriceDropWidgetDashbord = new Swiper('.SwiperPriceDropWidgetDashbord
 
 const SwiperListExpertSidebar = new Swiper('.SwiperListExpertSidebar', {
     slidesPerView: 'auto',
-    spaceBetween: 33,
+    spaceBetween: 10,
     direction: 'horizontal',
     breakpoints:
     {
-        1278: { direction: 'vertical', }
+        1278: { direction: 'vertical', spaceBetween: 33, }
     }
 });
 
@@ -822,6 +823,7 @@ $("#mask-special").click(function () {
     $("body").addClass("overflow-hidden");
     $(".box-poupup.barcode").removeClass("active")
 })
+
 $("#mask , .close-box").click(function () {
     $("#mask").fadeOut(500);
     $("body").removeClass("overflow-hidden");
@@ -835,7 +837,12 @@ $("#mask , .close-box").click(function () {
     $(".box-list-fillter").animate({
         bottom: "-200%",
     }, 0)
+    $(".weight-table").animate({
+        bottom: "-200%",
+    }, 0)
+
 })
+
 $(".box-form-search.main input").on("click foucs", function () {
     $("#mask").fadeIn(500);
     $(".box-search-ajax-main").fadeIn(500);
@@ -1686,7 +1693,10 @@ function calc_weight(ele) {
     });
     result = eval(formula);
     result = naiveRound(result, 3);
-    weight_table.find(".weight-table__result-val").html(result ?? 0);
+    if (isNaN(result)) {
+        result = 0;
+    }
+    weight_table.find(".weight-table__result-val").html(result);
 }
 
 $(".weight-table__field-input").on("change", function () {
@@ -2664,6 +2674,20 @@ $(".close-fillter-box-shop").click(function () {
     }, 0)
 })
 
+$(".open-calculator-action").click(function () {
+    $("#mask").fadeIn()
+    $(".weight-table").animate({
+        bottom: "0px",
+    }, 500)
+})
+
+$(".head-weight-table").click(function () {
+    $("#mask").hide()
+    $(".weight-table").animate({
+        bottom: "-200%",
+    }, 0)
+})
+
 $("#mask").hover(function () {
     if ($(".box-all-menu").hasClass("z99999")) {
         $(".box-menu-absolute").hide()
@@ -2687,3 +2711,26 @@ $(".share-tap-single").click(function () {
         scrollTop: Section.offset().top - 100
     }, 1000);
 })
+
+$(".items-tab-content").each(function () {
+    if ($(this).text().trim() == '') {
+        let data_tab = $(this).attr("data-tabc");
+        $(`.item-tab-single[data-tab=${data_tab}]`).hide();
+    }
+});
+
+
+if ($('.error404').length) {
+    const span = $('.error404 ').find('.counter-timer');
+    let counter = span.attr("data-time");
+    const myTimer = setInterval(function () {
+        if (counter >= 0) {
+            span.html(counter);
+        }
+        counter--;
+        if (counter <= 0) {
+            clearInterval(myTimer);
+            window.location.href = '/';
+        }
+    }, 1000);
+}

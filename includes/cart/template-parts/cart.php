@@ -22,8 +22,8 @@ $get_list_order_status = get_list_order_status();
 ?>
 <?php get_template_part('template-parts/headers/header-head'); ?>
 <div class="bg-[#f6fafb] login-info cart-page">
-    <div class="container 2xl m-auto pt-9 pb-[270px] a-md:pb-24 lx:pb-24">
-        <div class="bg-white rounded-[22px] px-5 py-5 grid grid-cols-12 shadow-box-header-cart">
+    <div class="container 2xl m-auto pt-9 pb-[270px] a-md:pb-24 lx:pb-24 tab:pt-4">
+        <div class="bg-white rounded-[22px] px-5 py-5 grid grid-cols-12 shadow-box-header-cart tab:py-3 tab:rounded-xl">
             <a href="<?= home_url() ?>" class="flex items-center px-4 py-2 col-span-5 ml:col-span-3">
                 <i class="icon-arrow-right text-[17px] text-[#233564]"></i>
                 <span class="text-[15px] text-[#233564] font-bold pr-6 mr-6 border-r border-[#deebee] ml:hidden">بازگشت
@@ -94,7 +94,7 @@ $get_list_order_status = get_list_order_status();
                         </a>
                     </div>
                 <?php } else { ?>
-                    <div class="rounded-[30px] px-7 py-9 mb-4 border border-[#e7f2f2] drop-shadow-cart list-summary-cart">
+                    <div class="rounded-[30px] px-7 py-9 mb-4 border border-[#e7f2f2] drop-shadow-cart list-summary-cart tab:rounded-xl">
                         <div class="flex items-center justify-between text-[#067d4f] pb-6 mb-7 border-b border-[#d9f1e8]">
                             <span class="text-[14px] font-bold">قیمت تقریبی</span>
                             <span class="text-[29px] font-bold flex items-center gap-3">

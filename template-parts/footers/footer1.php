@@ -210,12 +210,12 @@ $fluctuations_footer = get_field("fluctuations_footer", 'option');
         </div>
         <div class="footer-bottom flex items-center justify-between a-md:flex-col-reverse a-md:gap-8">
             <div class="flex items-center gap-7">
-                <img src="<?= THEME_URL ?>/assets/img/ivahid.png" alt="" width="38px" height="38px">
+                <a href="https://ivahid.com/" target="_blank" rel="nofollow"><img src="<?= THEME_URL ?>/assets/img/ivahid.png" alt="" width="38px" height="38px"></a>
                 <div class="flex flex-col gap-2">
                     <span class='text-[11px] text-[#ffffff] font-bold'>اين وبسايت متعلق به شــرکت آسن استیل ميباشد و
                         تمامی
                         حقوق آن محفوظ ميباشد.</span>
-                    <span class='text-[11px] text-[#ffffff] font-bold opacity-60'>© 2023 ASENSTEELCOMPANY</span>
+                    <span class='text-[11px] text-[#ffffff] font-bold opacity-60'>© 2024 ASENSTEELCOMPANY</span>
                 </div>
             </div>
             <div class="border border-[#a0bbbb] rounded-[10px] flex items-stretch news-letter">

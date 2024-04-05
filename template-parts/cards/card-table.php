@@ -44,7 +44,7 @@ if (empty($pic_producer)) {
     $pic_producer = get_field("pic_producer", "option");
 }
 ?>
-<div class="flex items-center gap-7 pb-8 border-b border-[#ebf5f5] mx-8 py-9 a-md:mx-4 a-md:gap-4 a-md:py-5" data-count="<?= @esc_attr($query_post->found_posts) ?>">
+<div class="flex items-center gap-7 pb-8 border-b border-[#ebf5f5] mx-8 py-9 a-md:mx-0 a-md:px-4 a-md:gap-4 a-md:py-5" data-count="<?= @esc_attr($query_post->found_posts) ?>">
     <?= @wp_get_attachment_image($pic_producer, 'full', false, ['class' => 'w-11 h-11 object-contain ']) ?>
     <h2 class='text-[15px] text-[#233564] font-bold grow'><?= @esc_attr($item_producer->producer_name) ?></h2>
     <?php if (isset($time_last_table) && !empty($time_last_table)) { ?>
@@ -107,8 +107,8 @@ if (empty($pic_producer)) {
             }
         ?>
             <tr class="text-[13px] text-[#233564] font-bold text-center row-product item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>">
-                <td class="py-[19px] text-right">
-                    <a href="<?php the_permalink() ?>" class="title line-clamp-1 text-[13px] max-w-[140px] min-w-[110px]">
+                <td class="py-[19px] text-right tab:py-4">
+                    <a href="<?php the_permalink() ?>" class="title line-clamp-1 text-[13px] max-w-[140px] min-w-[110px] tab:text-[12px]">
                         <span class="line-clamp-1">
                             <?= title_generator($title_custom, 'text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[2px] pb-[1px] leading-[0.7]') ?>
                         </span>
@@ -136,33 +136,33 @@ if (empty($pic_producer)) {
                 <td data-title="قیمت : " data-order="<?= @floor($get_price_change_info->latest_price) ?>">
                     <div class="flex items-center justify-center gap-1">
                         <?php if ($get_price_change_info->latest_price != 0) { ?>
-                            <span class="text-[15px] text-[#1f4983] price"><?= @number_format($get_price_change_info->latest_price) ?></span>
-                            <span class="text-[11px] text-[#7f92ab]">تـــومـان</span>
+                            <span class="text-[15px] text-[#1f4983] price tab:text-[13px]"><?= @number_format($get_price_change_info->latest_price) ?></span>
+                            <span class="text-[11px] text-[#7f92ab] tab:text-[10px]">تـــومـان</span>
                         <?php } else { ?>
-                            <span class='text-[13px] text-[#7f92ab] whitespace-nowrap'>تماس بگیرید</span>
+                            <span class='text-[13px] text-[#7f92ab] whitespace-nowrap tab:text-[12px]'>تماس بگیرید</span>
                         <?php } ?>
                     </div>
                 </td>
                 <td data-title="نوسان : " data-order="<?= $get_price_change_info->price_change == "decrease" ? '-' : '+' ?><?= @$get_price_change_info->percentage_change ?? 0 ?>">
-                    <div class=" flex items-center justify-center gap-3">
+                    <div class=" flex items-center justify-center gap-3 tab:gap-1">
                         <div class="flex items-center gap-[2px] color">
                             <i class="icon-arrow-top-s text-[6px]"></i>
-                            <span class="text-[17px]"><?= @$get_price_change_info->percentage_change ?></span>
+                            <span class="text-[17px] tab:text-[14px]"><?= @$get_price_change_info->percentage_change ?></span>
                             <span class="text-[10px]">%</span>
                         </div>
                         <div class="flex items-center gap-1 price_difference color">
-                            <span class="text-[17px]"><?= @$get_price_change_info->price_difference ?></span>
-                            <span class="text-[11px]">تـــومـان</span>
+                            <span class="text-[17px] tab:text-[13px]"><?= @$get_price_change_info->price_difference ?></span>
+                            <span class="text-[11px] tab:text-[10px]">تـــومـان</span>
                         </div>
                     </div>
                 </td>
                 <td class="">
-                    <div class="flex items-center justify-center gap-4">
+                    <div class="flex items-center justify-center gap-4 tab:gap-1">
                         <span data-price="<?= @(int)($get_price_change_info->latest_price) ?>" data-description="<?= @esc_attr($description_unit) ?>" data-units='<?= json_encode($list_unit_product) ?>' class='text-[12px] text-[#233564] font-bold flex items-center gap-2 cursor-pointer whitespace-nowrap openPoupupAddToCart'>
-                            ثبت سفارش
+                            <span class="tab:hidden"> ثبت سفارش</span>
                             <i class="icon-cart1 text-[17px] text-[#0de692]"></i>
                         </span>
-                        <i class="chart-icon  icon-chart1 text-[17px] text-[#87a5a5] cursor-pointer transition-3s hover:text-[#f23248]"></i>
+                        <i class="chart-icon icon-chart1 text-[17px] text-[#87a5a5] cursor-pointer transition-3s hover:text-[#f23248] tab:hidden"></i>
                     </div>
                 </td>
             </tr>

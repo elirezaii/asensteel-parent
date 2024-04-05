@@ -2,7 +2,7 @@
 $title_link_cart_empty = get_field("title_link_cart_empty", "option");
 $link_cart_empty = get_field("link_cart_empty", "option");
 ?>
-<div class="flex items-stretch border border-[#e7f2f2] rounded-[30px] drop-shadow-cart p-24 mb-4 a-xl:p-10 a-md:flex-col tab:p-7">
+<div class="flex items-stretch border border-[#e7f2f2] rounded-[30px] drop-shadow-cart p-24 mb-4 a-xl:p-10 a-md:flex-col tab:p-7 tab:rounded-xl">
     <div class="grow flex items-center justify-center a-md:mb-6">
         <div class="relative w-max">
             <i class="icon-cart text-[227px] text-[#d1e6e6] tab:text-[180px]"></i>

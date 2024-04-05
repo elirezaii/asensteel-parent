@@ -16,7 +16,9 @@ $pic = get_info_shop_page($term_first->term_id, 'pic_special', '');
                 </a>
                 <span class='text-[12px] text-[#a9c4c4] font-bold'></span>
             </div>
-            <?= @wp_get_attachment_image($pic, 'full', false, ['class' => 'max-w-[55px] max-h-[55px] object-contain']) ?>
+            <div class="max-w-[55px] max-h-[55px] min-w-[55px] min-h-[55px]">
+                <?= @wp_get_attachment_image($pic, 'full', false, ['class' => 'object-contain']) ?>
+            </div>
         </div>
         <div class="flex items-center justify-between">
             <div class="flex flex-col font-bold">

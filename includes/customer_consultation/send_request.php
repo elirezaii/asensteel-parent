@@ -229,6 +229,7 @@ function func_quick_price_inquiry() {
             }
 
             $result = [
+                '$request_id', $request_id,
                 "success" => true,
                 "message" => "درخواست شما با موفقیت ثبت شد کارشناسان ما به در اسرع وقت با شما تماس خواهند گرفت",
             ];
