@@ -201,7 +201,7 @@ $list_tab = [
             </div>
         </div>
     </div>
-    <div class="container 2xl m-auto overflow-hiddesn">
+    <div class="container 2xl m-auto overflow-hidden">
         <?php if (isset($list_tab) && !empty($list_tab)) {
             $i = 0;
             $k = 0; ?>

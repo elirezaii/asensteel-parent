@@ -45,7 +45,7 @@ $first_in_chart = null;
                     } ?>
                 </ul>
             </div>
-            <div class="col-shadow col-list-product-tab-index bg-white rounded-[20px] p-[2px] 2xl:col-span-9 a-lg:col-span-12">
+            <div class="col-shadow col-list-product-tab-index bg-white rounded-[20px] p-[2px] 2xl:col-span-9 a-lg:col-span-12 a-md:p-0">
                 <div class="tab-content-o overflow-hidden">
                     <?php foreach ($list as $key => $value) {
                         $query_post = query_product_generator_home("product", 5, $value);
@@ -75,9 +75,17 @@ $first_in_chart = null;
                                                 <th class=""><?= get_post_by_slug($value['taxonomy']) ?></th>
                                             <?php } ?>
                                             <th class="">تاریخ بروزرسانی</th>
-                                            <th class="">قیمت</th>
+                                            <th class="">
+                                                <div class="flex items-center justify-center whitespace-nowrap">
+                                                    قیمت
+                                                    <span class="text-white font-bold bg-[#c2c9d3] rounded-2xl hidden tab:block tab:px-[3px] tab:rotate-[270deg] tab:text-[9px]">تومان</span>
+                                                </div>
+                                            </th>
                                             <th class="">میزان نوسان</th>
-                                            <th class="">خرید و چارت</th>
+                                            <th class="">
+                                                <span class="tab:hidden">خرید و چارت</span>
+                                                <span class="hidden tab:block">خرید</span>
+                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -126,18 +134,18 @@ $first_in_chart = null;
                                                     <div class="flex items-center justify-center gap-1">
                                                         <?php if ($get_price_change_info->latest_price != 0) { ?>
                                                             <span class="text-[15px] text-[#1f4983] price tab:text-[13px]"><?= @number_format($get_price_change_info->latest_price) ?></span>
-                                                            <span class="text-[11px] text-[#7f92ab] tab:text-[10px]">تـــومـان</span>
+                                                            <span class="text-[11px] text-[#7f92ab] tab:hidden">تـــومـان</span>
                                                         <?php } else { ?>
-                                                            <span class='text-[13px] text-[#7f92ab] whitespace-nowrap tab:text-[12px]'>تماس بگیرید</span>
+                                                            <span class='text-[13px] text-[#7f92ab] whitespace-nowrap tab:text-[11px]'>تماس بگیرید</span>
                                                         <?php } ?>
                                                     </div>
                                                 </td>
                                                 <td class="">
                                                     <div class="flex items-center justify-center gap-3 tab:gap-1">
                                                         <?php if ($get_price_change_info->percentage_change != 0) { ?>
-                                                            <div class="flex items-center gap-[2px] color">
+                                                            <div class="flex items-center gap-[2px] color tab:hidden">
                                                                 <i class="icon-arrow-top-s text-[6px]"></i>
-                                                                <span class="text-[17px] tab:text-[14px]"><?= @$get_price_change_info->percentage_change ?></span>
+                                                                <span class="text-[17px] tab:text-[13px]"><?= @$get_price_change_info->percentage_change ?></span>
                                                                 <span class="text-[10px]">%</span>
                                                             </div>
                                                             <div class="flex items-center gap-1 price_difference color">

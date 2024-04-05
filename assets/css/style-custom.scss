@@ -4291,6 +4291,26 @@ input:checked+.item-special-fillter::before {
     color: #29cd8d;
 }
 
+.item-expert-archive {
+    filter: drop-shadow(0px 2px 0px rgba(62, 108, 108, 0.23));
+    background: #fff;
+}
+
+.list-access-404 .item {
+    filter: drop-shadow(0px 2px 0px rgba(148, 183, 183, 0.27));
+    border: 1px solid rgba(148, 183, 183, 0.27);
+    transition: all 0.3s;
+    cursor: pointer;
+
+    &:hover {
+        background: #f6fafb;
+    }
+}
+
+.swal2-popup.swal2-toast .swal2-title {
+    font-size: 14px !important;
+}
+
 @media (max-width: 1499.98px) {
     .box-fillter-sidebar {
         position: unset;
@@ -4526,24 +4546,10 @@ input:checked+.item-special-fillter::before {
     table.product-list thead tr th::after {
         font-size: 3px;
     }
-}
 
-.item-expert-archive {
-    filter: drop-shadow(0px 2px 0px rgba(62, 108, 108, 0.23));
-    background: #fff;
-}
-
-.list-access-404 .item {
-    filter: drop-shadow(0px 2px 0px rgba(148, 183, 183, 0.27));
-    border: 1px solid rgba(148, 183, 183, 0.27);
-    transition: all 0.3s;
-    cursor: pointer;
-
-    &:hover {
-        background: #f6fafb;
+    .section-tab-product .col-shadow {
+        border: 1px solid #f6f9f9;
+        overflow: hidden;
+        box-shadow: unset;
     }
-}
-
-.swal2-popup.swal2-toast .swal2-title {
-    font-size: 14px !important;
 }
