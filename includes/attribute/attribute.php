@@ -76,7 +76,7 @@ add_action('init', function () {
     while ($query_post->have_posts()) {
         $query_post->the_post();
         $taxonomy_slug = get_post_field('post_name', get_the_ID());
-        register_product_taxonomy($taxonomy_slug,  get_the_title(), 'cb_taxonomy_select_meta_box', false);
+        register_product_taxonomy($taxonomy_slug,  get_the_title(), '', false);
     }
     wp_reset_query();
     wp_reset_postdata();

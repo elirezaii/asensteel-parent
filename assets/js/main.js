@@ -1,4 +1,5 @@
 
+
 //register Toast 
 const Toast = Swal.mixin({
     toast: true,
@@ -364,7 +365,7 @@ const SwiperPopularProduct = new Swiper('.SwiperPopularProduct', {
 //player index
 if ($(".player").length) {
     $(".player").each(function () {
-        new Plyr($(this), {
+        let player = new Plyr($(this), {
         });
     })
 }
@@ -724,10 +725,14 @@ $(".box-password i").click(function () {
 
 function showCurrentLocation(marker, map) {
     if (navigator.geolocation) {
+        console.log(navigator.geolocation);;
         navigator.geolocation.getCurrentPosition(function (position) {
             var lat = position.coords.latitude;
             var lng = position.coords.longitude;
             marker.setLatLng([lat, lng]);
+            console.log(lat);;
+            console.log(lng);;
+
             map.setView([lat, lng], 16);
             $("input[name='lat']").val(lat)
             $("input[name='lng']").val(lng)
@@ -775,7 +780,6 @@ if ($(".map_location").length) {
                     '<img src="' + pic + '" alt="img">',
             }),
         }).addTo(mymap);
-
 
         mymap.on('click', function (e) {
             var lat = e.latlng.lat;
@@ -2038,6 +2042,7 @@ if ($(".box-add-to-cart").length) {
     $(".box-add-to-cart .BoxQuantity .increase ,.box-add-to-cart .BoxQuantity .decrease").click(function (e) {
         calculate_add_to_cart()
     })
+
 }
 
 $(".add-to-cart-poupup-final").click(function () {
@@ -2063,6 +2068,11 @@ function AddToCartProductAjax(args) {
                 title: message,
             });
             $(".count-items-cart").html(count)
+            if ($(".list-items-cart").length) {
+                if (count == 0) {
+                    location.reload()
+                }
+            }
         },
         error: function (jqXhr, textStatus, errorMessage) { // error callback 
 
@@ -2160,6 +2170,13 @@ if ($(".cart-page").length) {
         }, 800);
     })
 
+    $(".select-vip .item").click(function () {
+        let unit_term_id = $(this).attr('data-id')
+        let post_id = $(this).parents('.item-cart').attr('data-id')
+        let count = $(this).parents('.item-cart').find(".change-count-product").val()
+        AddToCartProduct({ "post_id": post_id, "count": count, "term_id": unit_term_id });
+        location.reload();
+    })
 }
 
 if ($(".box-input-search-price-notification")) {
@@ -2734,3 +2751,206 @@ if ($('.error404').length) {
         }
     }, 1000);
 }
+
+$(document).ready(function () {
+    if ($("#app").length) {
+        var lat = $("#app").data("lat");
+        var lng = $("#app").data("lng");
+        if (lat.length == 0) {
+            lat = '32.67237925383597';
+        }
+        if (lng.length == 0) {
+            lng = '51.728525161743164';
+        }
+        let Your_API_Key = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjNmMjUyMmU1Zjk2N2ZmNDY2N2Y2MWQyMDYwN2FlN2ZhNmE5ZDUyMThlODZkMDkyNjlhNjg3N2E3NmUxODUzMGMxMmI2MjVlYzI3OWE2YmRjIn0.eyJhdWQiOiIyNjg5NSIsImp0aSI6IjNmMjUyMmU1Zjk2N2ZmNDY2N2Y2MWQyMDYwN2FlN2ZhNmE5ZDUyMThlODZkMDkyNjlhNjg3N2E3NmUxODUzMGMxMmI2MjVlYzI3OWE2YmRjIiwiaWF0IjoxNzEyNjA1NjE1LCJuYmYiOjE3MTI2MDU2MTUsImV4cCI6MTcxNTE5NzYxNSwic3ViIjoiIiwic2NvcGVzIjpbImJhc2ljIl19.XmasZYcKkuU8GUqua-2Lm0TXKbLxjAs3N1KVBNegqj25YIx827uOJ1eB3R8VH_88cSpZUusNde6bMemfp0xrSqYSdq_P1ZfBTV52kEz9VWhRCssMOuYmUWaVAjALU2jQyAULs2Hvtq1t_p313NgXjpIPsDG1UX6f6_DnSBQ2du9LmXAz5rJBXTKIQT9Lv--l7IyejmebQ7CHLGSYWkFbPW-wRSBdPE3fQKc_IM2J6EtocxOHKY529JOMXjYlv0t-el-2Gj7u9E8FIk429PHqAzH17-IDw28C4Frk6vJtTgCpwOVDmz8RcnxTcKuTElmywOMYu2hqyUEGe3MvB3JEkA';
+        //create map and layers
+        var app = new Mapp({
+            element: '#app',
+            presets: {
+                latlng: {
+                    lat: lat,
+                    lng: lng
+                },
+                zoom: 15
+            },
+            apiKey: Your_API_Key
+        });
+        var crosshairIcon = {
+            iconUrl: theme_data.theme + "/assets/img/map.png",
+            iconSize: [30, 30], // size of the icon
+            iconAnchor: [10, 10], // point of the icon which will correspond to marker's location
+        };
+        app.addMarker({
+            name: 'basic-marker',
+            latlng: {
+                lat: lat,
+                lng: lng,
+            },
+            popup: {
+                title: {
+                    html: 'لوکیشن',
+                },
+                open: true,
+            },
+            icon: crosshairIcon,
+        });
+        app.map.on('click', function (event) {
+            app.addMarker({
+                name: 'basic-marker',
+                latlng: {
+                    lat: event.latlng.lat,
+                    lng: event.latlng.lng,
+                },
+                popup: {
+                    title: {
+                        html: 'لوکیشن',
+                    },
+                    open: true,
+                },
+                icon: crosshairIcon,
+            });
+            $("input[name='lat']").val(event.latlng.lat)
+            $("input[name='lng']").val(event.latlng.lng)
+        });
+
+
+        app.addVectorLayers();
+        app.addGeolocation({
+            history: true,
+            callback: function () {
+                $("input[name='lat']").val(app.states.user.latlng.lat)
+                $("input[name='lng']").val(app.states.user.latlng.lng)
+            },
+        });
+
+        var drawnMarker = new L.LayerGroup();
+        app.map.addLayer(drawnMarker);
+
+        //search object
+        const search = {
+            params: {
+                text: null
+            },
+            search: function (options, calback) {
+                if (options.text === null || options.text === '') {
+                    return null;
+                }
+                //prepare data
+                const data = {};
+                for (let key in options) {
+                    if (options[key] !== null && options[key] !== '') {
+                        data[key] = options[key];
+                    }
+                }
+                calback(null); ///show results
+                $.ajax({
+                    url: `https://map.ir/search/v2/`,
+                    data: JSON.stringify(data),
+                    method: 'POST',
+                    beforeSend: function (request) {
+                        request.setRequestHeader('x-api-key', Your_API_Key);
+                        request.setRequestHeader('content-type', 'application/json');
+                    },
+                    success: function (data, status) {
+                        calback(data); ///show results
+                    },
+                    error: function (error) {
+                        calback({ 'odata.count': 0, value: [] }); /// show results
+                    }
+                });
+            },
+            setParams: function (key, value, onUpdate, calback) {
+                this.params[key] = value;
+                if (onUpdate) {
+                    this.search(this.params, calback);
+                }
+            }
+        };
+
+        function showResults(results) {
+            if (results === null) {
+                $('.search-results').text('در حال جستجو...');
+                $('.search-results').show();
+            } else {
+                let count = results['odata.count'];
+                if (count > 0) {
+                    $('.clear-seach').show();
+                    let html = '';
+                    results['value'].forEach(function (item, index) {
+                        html += `<div data-title="${item.title}" data-address="${item.address
+                            }" data-lat="${item.geom.coordinates[1]}" data-lon="${item.geom.coordinates[0]
+                            }" class="search-result-item">`;
+                        html += `<p class="search-result-item-title"><img src="https://map.ir/css/images/marker-default-white.svg"/>${item.title
+                            }</p>`;
+                        html += `<p class="search-result-item-address">${item.address}</p>`;
+                        html += `</div>`;
+                    });
+                    //show results
+                    $('.search-results').html(html);
+                    $('.search-result-item').on('click', function (e) {
+                        let lat = e.currentTarget.getAttribute('data-lat');
+                        let lng = e.currentTarget.getAttribute('data-lon');
+                        let title = e.currentTarget.getAttribute('data-title');
+                        let address = e.currentTarget.getAttribute('data-address');
+                        app.addMarker({
+                            name: 'basic-marker',
+                            latlng: {
+                                lat,
+                                lng
+                            },
+                            popup: {
+                                title: {
+                                    html: title
+                                },
+                                description: {
+                                    html: address
+                                },
+                                open: true
+                            },
+                            icon: crosshairIcon,
+                        });
+                        app.map.flyTo({
+                            lat,
+                            lng
+                        });
+                        $("input[name='lat']").val(lat)
+                        $("input[name='lng']").val(lng)
+
+                    });
+                    $('.search-results').show();
+                } else {
+                    $('.clear-seach').show();
+                    $('.search-results').html('<p>نتیجه ای یافت نشد</p>');
+                }
+            }
+        }
+
+        //clear search
+        $('.clear-seach').click(function () {
+            search.params = {
+                text: null
+            };
+
+            $('.search-results').html('');
+            $('.search-results').hide();
+            $('.clear-seach').hide();
+            $('input#search').val('');
+            $('.leaflet-container').css('cursor', '');
+
+            if (app.groups.features !== undefined) {
+                app.removeMarkers({
+                    group: app.groups.features.markers
+                });
+            }
+            drawnMarker.clearLayers();
+        });
+
+        //text change event handling
+        $('#search').on('keyup paste', function (e) {
+            let text = $('input#search').val();
+            if (text.length > 1) {
+                search.setParams('text', text, true, showResults);
+            }
+        });
+    }
+});

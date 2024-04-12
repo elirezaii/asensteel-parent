@@ -23,7 +23,7 @@ $podcast_media = get_field("podcast_media", $post_id);
             <?= get_the_title($post_id) ?>
         </span>
     </div>
-    <audio class="player" preload="none" controls>
+    <audio class="player" controls preload="none" <?= $_GET['post_id'] ? 'autoplay' : '' ?>>
         <source src="<?= @$podcast_media['url'] ?>" type="<?= @$podcast_media['mime_type'] ?>" />
     </audio>
 </div>

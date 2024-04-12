@@ -3732,4 +3732,94 @@ input:checked + .item-special-fillter::before {
     overflow: hidden;
     box-shadow: unset;
   }
+}
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+.box-map-address-desult {
+  position: relative;
+}
+.box-map-address-desult * {
+  font-size: 10px;
+}
+.box-map-address-desult input {
+  text-align: right;
+  direction: rtl;
+  border: 0;
+  margin: 10px;
+}
+.box-map-address-desult textarea:focus,
+.box-map-address-desult input:focus {
+  outline: none;
+}
+.box-map-address-desult .container {
+  color: rgba(0, 0, 0, 0.7);
+  background-color: rgba(255, 255, 255, 0);
+  direction: rtl;
+  text-align: right;
+  font-size: 1.4rem;
+}
+.box-map-address-desult .search-box {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 1000;
+  min-width: 250px;
+  max-width: 300px;
+}
+.box-map-address-desult .search-box__item {
+  background-color: white;
+  margin-top: 3px;
+  border-top: none;
+  border: 1px solid #a8a7a7;
+  border-radius: 5px;
+}
+.box-map-address-desult .search-results {
+  overflow: auto;
+  max-height: 40vh;
+  display: none;
+}
+.box-map-address-desult .search-result-item {
+  border-bottom: 1px solid #ccc;
+  padding: 10px;
+  cursor: pointer;
+}
+.box-map-address-desult .search-result-item img {
+  width: 20px;
+  margin-left: 5px;
+}
+.box-map-address-desult .search-result-item-title {
+  font-weight: bolder;
+}
+.box-map-address-desult .search-result-item-address {
+  font-size: 1rem;
+}
+.box-map-address-desult .clear-seach {
+  cursor: pointer;
+  position: absolute;
+  left: 40px;
+  padding: 10px;
+  display: none;
+}
+.box-map-address-desult .btn-seach {
+  background-color: #ff0871;
+  height: 41px;
+  width: 35px;
+  text-align: center;
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+  color: white;
+  cursor: pointer;
+  position: absolute;
+  left: 1px;
+  justify-content: center;
+  align-items: center;
+  padding: 5px;
+  border-right: 1px solid #a8a7a7;
+}
+.box-map-address-desult .flex-row {
+  display: flex;
+  flex-direction: row;
 }/*# sourceMappingURL=style-custom.css.map */

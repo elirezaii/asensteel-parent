@@ -8,10 +8,17 @@ $get_info_product_item = OrderManager::GetInfoProductCartItem(get_the_ID());
 if (isset($get_info_product_item['term_id']) && !empty($get_info_product_item['term_id'])) {
     $term_unit = get_term($get_info_product_item['term_id']);
     $list_unit_product = get_field("list_unit_product");
-    $found_key = array_search($get_info_product_item['term_id'], array_column($list_unit_product, 'unit'));
-    $kg = $list_unit_product[$found_key]['kg'];
-}
+    if (!empty($list_unit_product)) {
+        $found_key = array_search($get_info_product_item['term_id'], array_column($list_unit_product, 'unit'));
+        $kg = $list_unit_product[$found_key]['kg'];
 
+        if (isset($list_unit_product) && !empty($list_unit_product)) {
+            foreach ($list_unit_product as $key => $value) {
+                $list_unit_product[$key]["name"] = get_term($value['unit'])->name;
+            }
+        }
+    }
+}
 $get_price_change_info = get_price_change_info(get_the_ID());
 $term_first = get_first_taxonomy_term(get_the_ID(), 'product_category');
 $pic = get_info_shop_page($term_first->term_id, 'cart_pic', '');
@@ -66,12 +73,25 @@ $pic = get_info_shop_page($term_first->term_id, 'cart_pic', '');
     </div>
     <div class="mr-auto mt-auto a-sxl:m-auto a-sxl:mt-5 tab:w-full">
         <div class="flex items-center mb-1 gap-3">
-            <span class="text-[13px] text-[#a9bfbf] font-bold"> واحد : </span>
-            <div class="text-[13px] text-[#457272] font-bold flex items-center gap-4">
-                <span>
-                    <?= @esc_attr($term_unit->name) ?>
-                </span>
-            </div>
+            <?php if (!empty($list_unit_product)) { ?>
+                <span class="text-[13px] text-[#a9bfbf] font-bold"> واحد : </span>
+                <div class="text-[13px] text-[#457272] font-bold flex items-center gap-4">
+                    <div class="select-vip addtocart normal">
+                        <div class="select-onclick hidden flex items-center justify-between text-[13px] border rounded-lg">
+                            <span class="text text-[12px] text-[#233564] font-bold"> <?= @esc_attr($term_unit->name) ?></span>
+                            <i class="icon-arrow-btn text-[7px] text-[#233564]"></i>
+                        </div>
+                        <ul class="tab-title tab-title-select home flex items-center">
+                            <?php foreach ($list_unit_product as $key => $value) {
+                            ?>
+                                <li class="item tab item-css <?= $value['unit'] == $term_unit->term_id ? 'active' : '' ?>" data-id="<?= @esc_attr($value['unit']) ?>" data-name="<?= @esc_attr($value['name']) ?>" data-kg="<?= @esc_attr($value['kg']) ?>">
+                                    <?= @esc_attr($value['name']) ?>
+                                </li>
+                            <?php } ?>
+                        </ul>
+                    </div>
+                </div>
+            <?php } ?>
         </div>
         <div class="flex items-stretch gap-1 BoxQuantity">
             <span class="increase drop-shadow-cart border border-[#e7f2f2] rounded-[9px] min-w-[40px] h-10 flex items-center justify-center cursor-pointer text-[#8bb9b9] transition-3s hover:bg-[#f6fafb] hover:text-[#233564]"><i class="icon-positive text-[9px]"></i></span>

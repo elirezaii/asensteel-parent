@@ -68,25 +68,28 @@ if (!function_exists('ahan_layouts_page_builder')) {
 function ivahid_scripts() {
 
     wp_deregister_script('jquery');
-    wp_enqueue_script('jquery', THEME_URL . '/assets/js/jquery-2.2.4.min.js', array(), null, true);
+    wp_enqueue_script('jquery', THEME_URL . '/assets/js/jquery-3.2.1.min.js', array(), null, true);
 
-    wp_enqueue_style('leaflet', THEME_URL . "/assets/css/leaflet.css");
-    wp_enqueue_script('leaflet', THEME_URL . '/assets/js/leaflet.js', array(), null, true);
+    $my_account = $_SERVER['REQUEST_URI'];
+    if (is_page_template('templates/template-contact.php') || preg_match('/my-account\/(address)/', $my_account, $matches)) {
+        wp_enqueue_style('mapp-css', THEME_URL . "/assets/css/mapp.min.css");
+        wp_enqueue_style('mapp-fa-css', THEME_URL . '/assets/css/style.css');
+        wp_enqueue_script('mapp-env', THEME_URL . '/assets/js/mapp.env.js', array(), '', true);
+        wp_enqueue_script('mapp', THEME_URL . '/assets/js/mapp.min.js', array('jquery'), '', true);
+    }
+
 
     wp_enqueue_style('plyr', THEME_URL . "/assets/css/plyr.min.css");
     wp_enqueue_script('plyr', THEME_URL . '/assets/js/plyr.min.js', array(), null, true);
 
-
-
     wp_enqueue_style('ahan', THEME_URL . '/style.css');
     wp_enqueue_style('plugins', THEME_URL . "/assets/css/plugins.css");
-    // wp_enqueue_style('styles', THEME_URL . "/assets/css/styles.css");
     wp_enqueue_style('tailwind', THEME_URL . "/assets/css/tailwind.css");
     wp_enqueue_style('style-custom', THEME_URL . "/assets/css/style-custom.css");
 
+
     wp_enqueue_script('plugins', THEME_URL . '/assets/js/plugins.js', array(), null, true);
     wp_enqueue_script('main', THEME_URL . '/assets/js/main.js', array(), null, true);
-
 
     $data = array(
         'ajax_url' => admin_url('admin-ajax.php'),

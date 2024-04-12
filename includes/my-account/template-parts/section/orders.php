@@ -18,6 +18,7 @@ if ($post_status == 'all') {
     $args['post_status'] = array_keys($get_list_order_status);
 }
 $query_orders = new WP_Query($args);
+
 ?>
 <div class="drop-shadow-content-sidebar pt-12 pb-9 mb-9 tab:px-4 tab:py-7">
     <div class="flex items-center gap-10 border-b border-[#d5e6e6] mx-9 pb-10 a-md:flex-col a-md:gap-3 tab:pb-3 tab:m-0">

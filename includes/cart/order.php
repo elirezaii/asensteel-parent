@@ -48,9 +48,31 @@ function display_order_details_after_editor() {
 add_action('edit_form_after_editor', 'display_order_details_after_editor');
 
 
-function save_custom_meta_box($post_id) {
-    if (isset($_POST['order_status'])) {
-        update_post_meta($post_id, 'order_status', $_POST['order_status']);
-    }
+function remove_add_new_shop_order() {
+    remove_submenu_page('edit.php?post_type=shop_order', 'post-new.php?post_type=shop_order');
 }
-add_action('save_post', 'save_custom_meta_box');
+add_action('admin_menu', 'remove_add_new_shop_order');
+
+
+
+function modify_shop_order_labels($labels) {
+    // Set the 'add_new' and 'add_new_item' labels to an empty string to remove them
+    $labels->add_new = '';
+    $labels->add_new_item = '';
+
+    return $labels;
+}
+add_filter('post_type_labels_shop_order', 'modify_shop_order_labels');
+
+function add_custom_css_to_admin() {
+    global $pagenow;
+
+    // Check if we are on the post-new page for the shop_order post type
+    echo '<style>
+            /* Hide the text of the "سفارش جدید" button */
+            .page-title-action[href="' . home_url() . '/wp-admin/post-new.php?post_type=shop_order"] {
+                display : none !important;
+            }
+        </style>';
+}
+add_action('admin_enqueue_scripts', 'add_custom_css_to_admin');

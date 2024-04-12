@@ -69,7 +69,7 @@ $get_list_order_status = get_list_order_status();
                     <?php while ($query_cart->have_posts()) {
                         $query_cart->the_post();
                     ?>
-                        <?php include __DIR__ . "/cards/card-cart.php"; ?>
+                        <?php get_template_part('includes/cart/template-parts/cards/card-cart'); ?>
                     <?php }
                     wp_reset_query();
                     wp_reset_postdata();

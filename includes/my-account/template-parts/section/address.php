@@ -20,9 +20,15 @@ $active_address = get_user_meta(get_current_user_id(), 'active_address', true);
                             <?= @esc_attr($item['address']) ?>
                         </span>
                         <ul class='flex items-center gap-7 text-[13px] text-[#7b9494] font-bold mb-6'>
-                            <li><?= @esc_attr($item['receiver']) ?></li>
-                            <li class='text-[14px] a-md:text-[13px]'><?= @esc_attr($item['postal_code']) ?></li>
-                            <li class='text-[14px] a-md:text-[13px]'><?= @esc_attr($item['mobile']) ?></li>
+                            <?php if (isset($item['receiver']) && !empty($item['receiver'])) { ?>
+                                <li><?= @esc_attr($item['receiver']) ?></li>
+                            <?php } ?>
+                            <?php if (isset($item['postal_code']) && !empty($item['postal_code'])) { ?>
+                                <li class='text-[14px] a-md:text-[13px]'><?= @esc_attr($item['postal_code']) ?></li>
+                            <?php } ?>
+                            <?php if (isset($item['mobile']) && !empty($item['mobile'])) { ?>
+                                <li class='text-[14px] a-md:text-[13px]'><?= @esc_attr($item['mobile']) ?></li>
+                            <?php } ?>
                         </ul>
                         <div class="flex items-center gap-8">
                             <span class='delete text-[13px] text-[#233564] font-bold flex items-center gap-2 cursor-pointer'>
@@ -35,7 +41,7 @@ $active_address = get_user_meta(get_current_user_id(), 'active_address', true);
                             </a>
                         </div>
                     </div>
-                    <div data-pic="<?= THEME_URL ?>/assets/img/map.png"  data-lat="<?= @esc_attr($item['lat']) ?>" data-lng="<?= @esc_attr($item['lng']) ?>" class="map_location w-[375px] h-[174px] lg:w-[240px] md:w-full rounded-[10px] bg-[#233564] a-lg:w-full a-lg:mb-5">
+                    <div data-pic="<?= THEME_URL ?>/assets/img/map.png" data-lat="<?= @esc_attr($item['lat']) ?>" data-lng="<?= @esc_attr($item['lng']) ?>" class="map_location w-[375px] h-[174px] lg:w-[240px] md:w-full rounded-[10px] bg-[#233564] a-lg:w-full a-lg:mb-5">
                     </div>
                 </li>
             <?php } ?>

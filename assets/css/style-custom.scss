@@ -4553,3 +4553,108 @@ input:checked+.item-special-fillter::before {
         box-shadow: unset;
     }
 }
+
+#app {
+    width: 100%;
+    height: 100%;
+}
+
+.box-map-address-desult {
+    position: relative;
+
+    * {
+        font-size: 10px;
+    }
+
+    input {
+        text-align: right;
+        direction: rtl;
+        border: 0;
+        margin: 10px;
+    }
+
+    textarea:focus,
+    input:focus {
+        outline: none;
+    }
+
+    .container {
+        color: rgba(0, 0, 0, 0.7);
+        background-color: rgba(255, 255, 255, 0);
+        direction: rtl;
+        text-align: right;
+        font-size: 1.4rem;
+    }
+
+    .search-box {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        z-index: 1000;
+        min-width: 250px;
+        max-width: 300px;
+    }
+
+    .search-box__item {
+        background-color: white;
+        margin-top: 3px;
+        border-top: none;
+        border: 1px solid #a8a7a7;
+        border-radius: 5px;
+    }
+
+    .search-results {
+        overflow: auto;
+        max-height: 40vh;
+        display: none;
+    }
+
+    .search-result-item {
+        border-bottom: 1px solid #ccc;
+        padding: 10px;
+        cursor: pointer;
+    }
+
+    .search-result-item img {
+        width: 20px;
+        margin-left: 5px;
+    }
+
+    .search-result-item-title {
+        font-weight: bolder;
+    }
+
+    .search-result-item-address {
+        font-size: 1rem;
+    }
+
+    .clear-seach {
+        cursor: pointer;
+        position: absolute;
+        left: 40px;
+        padding: 10px;
+        display: none;
+    }
+
+    .btn-seach {
+        background-color: #ff0871;
+        height: 41px;
+        width: 35px;
+        text-align: center;
+        border-top-left-radius: 5px;
+        border-bottom-left-radius: 5px;
+        color: white;
+        cursor: pointer;
+        position: absolute;
+        left: 1px;
+        justify-content: center;
+        align-items: center;
+        padding: 5px;
+        border-right: 1px solid #a8a7a7;
+    }
+
+    .flex-row {
+        display: flex;
+        flex-direction: row;
+    }
+}
