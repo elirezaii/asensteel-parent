@@ -17,18 +17,17 @@ function get_user_ip() {
 
 
 function send_code_mobile($mobile) {
-    if (API_KAVEH_NEGAR === null) {
-        return [
-            "success" => false,
-            "msg" => "API_KAVEH_NEGAR خالی است ",
-        ];
-    }
+    // if (API_KAVEH_NEGAR === null) {
+    //     return [
+    //         "success" => false,
+    //         "msg" => "API_KAVEH_NEGAR خالی است ",
+    //     ];
+    // }
     $key = "transient_login_" . $mobile;
     $get_transient = get_transient($key);
     if (false === $get_transient) {
         $code = rand(1000, 9999);
-        $kavenegarApi = new KavenegarApi(API_KAVEH_NEGAR);
-        $result = $kavenegarApi->VerifyLookup($mobile, $code, null, null, 'loginverifyasen');
+        $result = send_sms_rastaksms([$mobile],  4,  ['code' => $code]);
         if ($result) {
             $_SESSION[VERIFICATION_CODE] = $code;
             $_SESSION[MOBILE_SEND_CODE] = $mobile;

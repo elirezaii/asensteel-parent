@@ -1,5 +1,6 @@
 <?php
 session_start();
+
 @ini_set('upload_max_size', '64M');
 @ini_set('post_max_size', '64M');
 @ini_set('max_execution_time', '300');
@@ -25,7 +26,7 @@ require_once 'includes/rating/rating.php';
 require_once 'includes/my-account/my-account.php';
 require_once 'includes/cart/cart.php';
 require_once 'includes/auth/auth.php';
-require_once 'includes/sms/kaveh_negar_api.php';
+require_once 'includes/sms/sms.php';
 require_once 'includes/search-ajax/search.php';
 require_once 'includes/customer_consultation/customer_consultation.php';
 require_once 'includes/font-wp-admin/font-wp-admin.php';
