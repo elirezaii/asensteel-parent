@@ -26,7 +26,7 @@ $list_product = $args['list_product'];
                         <ins class='text-[21px] text-[#233564] font-bold a-sm:text-[14px]'><?= @number_format($item['price']) ?></ins>
                         <span class='text-[12px] text-[#233564] font-bold a-sm:text-[10px]'>تومان</span>
                     </div>
-                    <i data-price="<?= @(int)($item['price']) ?>" data-description="<?= @esc_attr($description_unit) ?>" data-units='<?= json_encode($list_unit_product) ?>' class="icon-cart1 openPoupupAddToCart text-[17px] text-[#29cd8d] px-[22px] border-r border-[#d9e8e8] cursor-pointer a-sm:px-2"></i>
+                    <i data-price="<?= @(int)($item['price']) ?>" data-description="<?= @esc_attr($description_unit) ?>" data-units='<?= $list_unit_product ? json_encode($list_unit_product) : '' ?>' class="icon-cart1 openPoupupAddToCart text-[17px] text-[#29cd8d] px-[22px] border-r border-[#d9e8e8] cursor-pointer a-sm:px-2"></i>
                     <a href="<?= get_the_permalink($item['id']) ?>" class="icon-chart1 text-[17px] text-[#29cd8d] pr-[22px] pl-2 border-r border-[#d9e8e8] cursor-pointer a-sm:pr-2"></a>
 
                 </div>

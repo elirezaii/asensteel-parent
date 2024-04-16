@@ -163,7 +163,7 @@ if (empty($pic_producer)) {
                 </td>
                 <td class="">
                     <div class="flex items-center justify-center gap-4 tab:gap-1">
-                        <span data-price="<?= @(int)($get_price_change_info->latest_price) ?>" data-description="<?= @esc_attr($description_unit) ?>" data-units='<?= json_encode($list_unit_product) ?>' class='text-[12px] text-[#233564] font-bold flex items-center gap-2 cursor-pointer whitespace-nowrap openPoupupAddToCart'>
+                        <span data-price="<?= @(int)($get_price_change_info->latest_price) ?>" data-description="<?= @esc_attr($description_unit) ?>" data-units='<?= $list_unit_product ? json_encode($list_unit_product) : '' ?>' class='text-[12px] text-[#233564] font-bold flex items-center gap-2 cursor-pointer whitespace-nowrap openPoupupAddToCart'>
                             <span class="tab:hidden"> ثبت سفارش</span>
                             <i class="icon-cart1 text-[17px] text-[#0de692]"></i>
                         </span>

@@ -27,7 +27,7 @@ function send_code_mobile($mobile) {
     $get_transient = get_transient($key);
     if (false === $get_transient) {
         $code = rand(1000, 9999);
-        $result = send_sms_rastaksms([$mobile],  4,  ['code' => $code]);
+        $result = send_sms_rastaksms([$mobile],  4,  ['verification-code' => $code]);
         if ($result) {
             $_SESSION[VERIFICATION_CODE] = $code;
             $_SESSION[MOBILE_SEND_CODE] = $mobile;

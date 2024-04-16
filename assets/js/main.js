@@ -376,34 +376,16 @@ if ($(".player-video").length) {
 
 //table index
 var tables = $('.table-product-index').DataTable({
-    // searching: false,
+    responsive: true,
     lengthChange: false,
     info: false,
     pageLength: 5,
     "paging": false,
-    responsive: true,
     columnDefs: [
-        {
-            responsivePriority: 1,
-            targets: -1
-        },
-        {
-            responsivePriority: 2,
-            targets: -2
-        },
-        {
-            responsivePriority: 3,
-            targets: -3
-        },
-        {
-            responsivePriority: 4,
-            targets: -4
-        },
-        {
-            responsivePriority: 1,
-            targets: 0
-        },
-
+        { responsivePriority: 1, targets: 0 },
+        { responsivePriority: 1, targets: -1 },
+        { responsivePriority: 2, targets: -2 },
+        { responsivePriority: 3, targets: -3 }
     ],
 });
 
@@ -1983,51 +1965,54 @@ function calculate_add_to_cart() {
 
 $(".openPoupupAddToCart").click(function () {
     let element = $(this)
-    let poupup = $(".box-add-to-cart")
-    let description = element.attr("data-description")
-    let units = element.attr("data-units")
     let price = element.attr("data-price")
     let id_product = element.parents(".row-product").attr("data-id")
-    poupup.attr("data-id", id_product)
-    if (price == 0) {
-        return;
-    }
-    poupup.attr("data-price", price)
-    price = parseFloat(price)
-    poupup.find(".per_unit").text(price.toLocaleString())
+    let units = element.attr("data-units")
+    if (units.length) {
+        let poupup = $(".box-add-to-cart")
+        let description = element.attr("data-description")
+        poupup.attr("data-id", id_product)
+        poupup.attr("data-price", price)
+        price = parseFloat(price)
+        poupup.find(".per_unit").text(price.toLocaleString())
 
-    if (description.length) {
-        poupup.find(".description").text(description)
-        poupup.find(".description").css('display', 'flex');
-    } else {
-        poupup.find(".description").text('')
-        poupup.find(".description").css('display', 'none');
-    }
-    units = JSON.parse(units);
-    if (units != null) {
-        poupup.find(".tab-title-select").empty()
-        units.map(function (value, key) {
-            poupup.find(".tab-title-select").append(`
+        if (description.length) {
+            poupup.find(".description").text(description)
+            poupup.find(".description").css('display', 'flex');
+        } else {
+            poupup.find(".description").text('')
+            poupup.find(".description").css('display', 'none');
+        }
+
+        if (units.length) {
+            units = JSON.parse(units);
+            poupup.find(".tab-title-select").empty()
+            units.map(function (value, key) {
+                poupup.find(".tab-title-select").append(`
                 <li class="item tab item-css ${key == 0 ? "active" : ''}" data-id="${value.unit}" data-name="${value.name}" data-kg="${value.kg}">
                    ${value.name}
                 </li>
             `)
+            })
+            poupup.find(".select-vip.addtocart").removeClass("hidden")
+        } else {
+            poupup.find(".select-vip.addtocart").addClass("hidden")
+        }
+
+        $(".select-vip.addtocart").each(function () {
+            let text = $(this).find("ul li.active")
+            $(this).find(".text").html(text.text());
+            $(this).find(".text").attr("data-id", text.attr("data-id"));
         })
-        poupup.find(".select-vip.addtocart").removeClass("hidden")
+
+        $("#mask-special").show()
+        $(".box-add-to-cart").addClass("active")
+
     } else {
-        poupup.find(".select-vip.addtocart").addClass("hidden")
+        AddToCartProduct({ "post_id": id_product, "count": 1 })
     }
-
-    $(".select-vip.addtocart").each(function () {
-        let text = $(this).find("ul li.active")
-        $(this).find(".text").html(text.text());
-        $(this).find(".text").attr("data-id", text.attr("data-id"));
-    })
-
     calculate_add_to_cart()
 
-    $("#mask-special").show()
-    $(".box-add-to-cart").addClass("active")
 })
 
 if ($(".box-add-to-cart").length) {
@@ -2198,10 +2183,10 @@ if ($(".box-input-search-price-notification")) {
 
     var AjaxSearchTimeOut;
     $(".box-input-search-price-notification input").on('keypress keydown keyup', function () {
-        $('.box-input-search-price-notification .search-loading').fadeIn()
         let search_word = $(this).val();
-        if (search_word.length > 2) {
+        if (search_word.length > 3) {
             clearTimeout(AjaxSearchTimeOut);
+            $('.box-input-search-price-notification .search-loading').fadeIn()
             AjaxSearchTimeOut = setTimeout(() => {
                 args = {
                     'data': {
@@ -2211,6 +2196,8 @@ if ($(".box-input-search-price-notification")) {
                 }
                 get_result_search_ajax_panel(args);
             }, 1000);
+        } else {
+            $(".box-list-product-price-notification").hide()
         }
     });
 
@@ -2953,4 +2940,10 @@ $(document).ready(function () {
             }
         });
     }
+
+    $("body").on("click", function (e) {
+        if (!$(e.target).parents(".box-list-product-price-notification").length && !$(e.target).parents(".box-input-search-price-notification").length) {
+            $(".box-list-product-price-notification").fadeOut()
+        }
+    });
 });

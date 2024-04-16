@@ -3066,10 +3066,12 @@ input:checked+.item-special-fillter::before {
 .item-tab-menu {
     visibility: hidden;
     opacity: 0;
+    height: 0;
 
     &.active {
         visibility: visible;
         opacity: 1;
+        height: auto;
     }
 }
 

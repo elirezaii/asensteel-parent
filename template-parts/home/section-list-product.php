@@ -56,7 +56,7 @@ $first_in_chart = null;
                         }
                     ?>
                         <?php if ($query_post->have_posts()) { ?>
-                            <div class="items-tab-content opacity-0 invisible active" data-name="<?= @esc_attr($value['title']) ?>" data-tabc-o="list_tab_product_<?= @esc_attr($key) ?>" data-parent-o="list_tab_product">
+                            <div class="items-tab-content opacity-0 h-0 invisible w-full overflow-hidden active" data-name="<?= @esc_attr($value['title']) ?>" data-tabc-o="list_tab_product_<?= @esc_attr($key) ?>" data-parent-o="list_tab_product">
                                 <div class="flex items-center justify-between mx-9 py-7 border-b border-[#ebf5f5] a-md:px-3 a-md:mx-0 tab:py-5">
                                     <span class='text-[12px] text-[#708e8e] font-bold flex items-center gap-2'>
                                         بروزرسانی های قیمت
@@ -159,7 +159,7 @@ $first_in_chart = null;
                                                 </td>
                                                 <td class="">
                                                     <div class="flex items-center justify-center gap-4 tab:gap-1">
-                                                        <span data-price="<?= @(int)($get_price_change_info->latest_price) ?>" data-description="<?= @esc_attr($description_unit) ?>" data-units='<?= json_encode($list_unit_product) ?>' class='text-[12px] text-[#233564] font-bold flex items-center gap-2 cursor-pointer whitespace-nowrap openPoupupAddToCart'>
+                                                        <span data-price="<?= @(int)($get_price_change_info->latest_price) ?>" data-description="<?= @esc_attr($description_unit) ?>" data-units='<?= $list_unit_product ? json_encode($list_unit_product) : '' ?>' class='text-[12px] text-[#233564] font-bold flex items-center gap-2 cursor-pointer whitespace-nowrap openPoupupAddToCart'>
                                                             <span class="tab:hidden"> ثبت سفارش</span>
                                                             <i class="icon-cart1 text-[17px] text-[#0de692]"></i>
                                                         </span>

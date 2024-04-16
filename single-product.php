@@ -56,7 +56,7 @@ $list_tab = [
         <div class="max-w-[1270px] min-w-[1270px] m-auto a-sxl:min-w-full a-sxl:max-w-full">
             <div class="sticky top-0 a-xl:relative 2xl:hidden">
                 <div class="flex flex-col items-center absolute pl-9 right-0 translate-x-full row-product" data-id="<?php the_ID() ?>">
-                    <i data-price="<?= @(int)($get_price_change_info->latest_price) ?>" data-description="<?= @esc_attr($description_unit) ?>" data-units='<?= json_encode($list_unit_product) ?>' class="icon-cart1 openPoupupAddToCart text-[21px] text-[#29cd8d] cursor-pointer pt-0 py-3"></i>
+                    <i data-price="<?= @(int)($get_price_change_info->latest_price) ?>" data-description="<?= @esc_attr($description_unit) ?>" data-units='<?= $list_unit_product ? json_encode($list_unit_product) : '' ?>' class="icon-cart1 openPoupupAddToCart text-[21px] text-[#29cd8d] cursor-pointer pt-0 py-3"></i>
                     <!-- <i class="icon-chart1 text-[20px] text-[#29cd8d] cursor-pointer py-3"></i> -->
                     <i data-id="<?php the_ID() ?>" class="icon-bookmark favorites-event-post  text-[17px] text-[#8ba5a5] cursor-pointer py-3"></i>
                     <i class="icon-share share-tap-single text-[17px] text-[#8ba5a5] cursor-pointer py-3"></i>
@@ -122,7 +122,7 @@ $list_tab = [
                         <?php } ?>
                     </div>
                     <div class="row-product cursor-pointer w-full" data-id="<?php the_ID() ?>">
-                        <span class="openPoupupAddToCart drop-shadow-add-to-cart-single flex items-center gap-[18px] px-6 py-4 rounded-[32px] bg-[#233564] w-full mb-5 a-md:mb-4" data-price="<?= @(int)($get_price_change_info->latest_price) ?>" data-description="<?= @esc_attr($description_unit) ?>" data-units='<?= json_encode($list_unit_product) ?>'>
+                        <span class="openPoupupAddToCart drop-shadow-add-to-cart-single flex items-center gap-[18px] px-6 py-4 rounded-[32px] bg-[#233564] w-full mb-5 a-md:mb-4" data-price="<?= @(int)($get_price_change_info->latest_price) ?>" data-description="<?= @esc_attr($description_unit) ?>" data-units='<?= $list_unit_product ? json_encode($list_unit_product) : '' ?>'>
                             <i class="icon-cart1 text-[17px] text-[#22e498]"></i>
                             <span class='text-[20px] text-[#ffffff] font-black grow'>ثبت سفارش محصول</span>
                             <i class="icon-arrrow-left text-[11px] text-[#fff] transition-3s"></i>
