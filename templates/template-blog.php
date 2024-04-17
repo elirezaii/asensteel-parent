@@ -77,7 +77,7 @@ $list_posts = new WP_Query($args);
 				<div class="list-media-blog flex items-center gap-1 tab:w-full">
 					<?php foreach ($list_link_bpv as $key => $value) {
 					?>
-						<a href="<?= @esc_attr($value['url']) ?>" class="rounded-[20px] bg-white flex items-center gap-5 p-[17px] text-[13px] text-[#6c8c8c] tab:px-3 tab:grow">
+						<a href="<?= @esc_attr($value['url']) ?>" class="rounded-[20px] bg-white flex items-center gap-5 p-[17px] text-[13px] text-[#6c8c8c] tab:px-3 tab:grow <?= compare_urls($value['url']) ? 'active' : '' ?>">
 							<?= @esc_attr($value['title']) ?>
 							<i class="icon-<?= @esc_attr($key) ?> text-[18px] text-[#b2d3d3]"></i>
 						</a>

@@ -1624,6 +1624,11 @@ table.product-list .dataTables_empty {
 .list-media-blog a.active {
   background-color: #f23248;
   color: #fff;
+  filter: unset;
+  border: 1px solid #f23248;
+}
+.list-media-blog a.active i {
+  color: #fff;
 }
 
 .item-hashtag-slider {
@@ -1930,7 +1935,7 @@ s .list-access-single-blog .item:first-child {
   filter: drop-shadow(0px 2px 0px rgba(148, 183, 183, 0.27));
   background: #fff;
 }
-.BoxSwiperProducerListTax .item:hover {
+.BoxSwiperProducerListTax .item:hover, .BoxSwiperProducerListTax .item.active {
   filter: drop-shadow(0px 2px 0px rgba(148, 183, 183, 0.27));
   background-color: #9bb4b4;
   color: #ffffff;

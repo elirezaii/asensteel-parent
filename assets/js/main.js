@@ -688,7 +688,7 @@ $(".box-des-footer-js").each(function (index, element) {
     if (des[0].scrollHeight > data_height) {
         des.css({ height: data_height });
     } else {
-        $(this).find(".show-more-js span").fadeOut();
+        $(this).find(".show-more-js").fadeOut();
     }
 });
 
@@ -858,12 +858,12 @@ $(".menu-tab-list li").hover(function () {
 
 })
 
-$(".box-hover-call-header").hover(function (e) {
+$(".box-hover-call-header-item").hover(function (e) {
     e.stopPropagation();
     let item = $(".box-hover-call-header-open");
-    $("#mask").fadeIn(500);
     item.addClass("active")
     item.addClass("z99999")
+    $("#mask").fadeIn(500);
 })
 
 if ($(".box-all-search")) {
@@ -2698,6 +2698,13 @@ $("#mask").hover(function () {
         $("#mask").hide()
         $(".box-all-menu").removeClass("z99999")
     }
+    if ($(".box-hover-call-header-open ").hasClass("z99999")) {
+        let item = $(".box-hover-call-header-open");
+        item.removeClass("active")
+        item.removeClass("z99999")
+        $("#mask").hide()
+    }
+
 })
 
 $(".best-price-tap").click(function () {

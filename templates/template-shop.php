@@ -1,4 +1,5 @@
 <?php
+$current_url = home_url($wp->request);
 $current_term = get_queried_object();
 if ($current_term) {
     $faqs = get_field("faqs", "term_" . $current_term->term_id);
@@ -69,7 +70,7 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
                                 <?php foreach ($list_category_swiper as $item) {
                                 ?>
                                     <div class="swiper-slide w-max">
-                                        <a href="<?= !empty($item['link']['url']) ? @esc_attr($item['link']['url']) : "#" ?>" target="<?= !empty($item['link']['target']) ? @esc_attr($item['link']['target']) : "" ?>" class='item text-[13px] text-[#6c8c8c] font-bold border border-[#e9f2f2] rounded-[10px] px-6 py-3 flex a-md:px-4 tab:py-2'>
+                                        <a href="<?= !empty($item['link']['url']) ? @esc_attr($item['link']['url']) : "#" ?>" target="<?= !empty($item['link']['target']) ? @esc_attr($item['link']['target']) : "" ?>" class='item text-[13px] text-[#6c8c8c] font-bold border border-[#e9f2f2] rounded-[10px] px-6 py-3 flex a-md:px-4 tab:py-2 <?= compare_urls($item['link']['url']) ? 'active' : '' ?>'>
                                             <?= !empty($item['link']['title']) ? @esc_attr($item['link']['title']) : "" ?>
                                         </a>
                                     </div>
@@ -96,7 +97,7 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
                                 <?php foreach ($list_producer_swiper as $key => $item) {
                                 ?>
                                     <div class="swiper-slide w-max">
-                                        <a href="<?= !empty($item['link']['url']) ? @esc_attr($item['link']['url']) : "#" ?>" target="<?= !empty($item['link']['target']) ? @esc_attr($item['link']['target']) : "" ?>" class='item text-[13px] text-[#6c8c8c] font-bold border border-[#e9f2f2] rounded-[10px] px-6 py-3 flex a-md:px-4 tab:py-2'>
+                                        <a href="<?= !empty($item['link']['url']) ? @esc_attr($item['link']['url']) : "#" ?>" target="<?= !empty($item['link']['target']) ? @esc_attr($item['link']['target']) : "" ?>" class='item text-[13px] text-[#6c8c8c] font-bold border border-[#e9f2f2] rounded-[10px] px-6 py-3 flex a-md:px-4 tab:py-2 <?= compare_urls($item['link']['url']) ? 'active' : '' ?>'>
                                             <?= !empty($item['link']['title']) ? @esc_attr($item['link']['title']) : "" ?>
                                         </a>
                                     </div>

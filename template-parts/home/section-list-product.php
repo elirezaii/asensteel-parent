@@ -50,7 +50,7 @@ $first_in_chart = null;
                     <?php foreach ($list as $key => $value) {
                         $query_post = query_product_generator_home("product", 5, $value);
                         $post_first = $query_post->posts[0]->ID;
-                        $list_tax_head_table = get_terms_except_product($post_first, ['product_producer', 'product_category']);
+                        $list_tax_head_table = get_terms_except_product($post_first, ['product_producer','product_category', 'product_unit_sale']);
                         if ($key == 0) {
                             $first_in_chart = $post_first;
                         }
@@ -69,20 +69,20 @@ $first_in_chart = null;
                                 </div>
                                 <table class="table-product-index product-list w-full" style="width: 100%;">
                                     <thead>
-                                        <tr class="text-[12px] text-[#708e8e] text-center whitespace-nowrap">
+                                        <tr class="text-[12px] text-[#708e8e] text-center">
                                             <th class="py-7 tab:py-4">عنوان محصول</th>
                                             <?php foreach ($list_tax_head_table as $key => $value) { ?>
-                                                <th class=""><?= get_post_by_slug($value['taxonomy']) ?></th>
+                                                <th class="whitespace-nowrap"><?= get_post_by_slug($value['taxonomy']) ?></th>
                                             <?php } ?>
-                                            <th class="">تاریخ بروزرسانی</th>
-                                            <th class="">
+                                            <th class="whitespace-nowrap">تاریخ بروزرسانی</th>
+                                            <th class="whitespace-nowrap">
                                                 <div class="flex items-center justify-center whitespace-nowrap">
                                                     قیمت
                                                     <span class="text-white font-bold bg-[#c2c9d3] rounded-2xl hidden tab:block tab:px-[3px] tab:rotate-[270deg] tab:text-[9px]">تومان</span>
                                                 </div>
                                             </th>
-                                            <th class="">میزان نوسان</th>
-                                            <th class="">
+                                            <th class="whitespace-nowrap">میزان نوسان</th>
+                                            <th class="whitespace-nowrap">
                                                 <span class="tab:hidden">خرید و چارت</span>
                                                 <span class="hidden tab:block">خرید</span>
                                             </th>
@@ -91,7 +91,7 @@ $first_in_chart = null;
                                     <tbody>
                                         <?php while ($query_post->have_posts()) {
                                             $query_post->the_post();
-                                            $list_tax_content_table = get_terms_except_product(get_the_ID(), ['product_producer', 'product_category']);
+                                            $list_tax_content_table = get_terms_except_product(get_the_ID(), ['product_producer','product_category', 'product_unit_sale']);
                                             $get_price_change_info = get_price_change_info(get_the_ID());
                                             $list_unit_product = get_field("list_unit_product");
                                             $description_unit = get_field("description_unit");

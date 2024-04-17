@@ -37,7 +37,7 @@ if ($current_term) {
 }
 $query_post = new WP_Query($args_query);
 $post_first =  $query_post->posts[0]->ID;
-$list_tax_head_table = get_terms_except_product($post_first, ['product_producer', 'product_category']);
+$list_tax_head_table = get_terms_except_product($post_first, ['product_producer','product_category', 'product_unit_sale']);
 $time_last_table = get_latest_products_in_category_from_pricing_table($item_producer->producer_taxonomy, $item_producer->producer_id, 1)[0]->created_at;
 $pic_producer = get_field("pic_small", "term_" . $item_producer->producer_id);
 if (empty($pic_producer)) {
@@ -97,7 +97,7 @@ if (empty($pic_producer)) {
     <tbody>
         <?php while ($query_post->have_posts()) {
             $query_post->the_post();
-            $list_tax_content_table = get_terms_except_product(get_the_ID(), ['product_producer', 'product_category']);
+            $list_tax_content_table = get_terms_except_product(get_the_ID(), ['product_producer','product_category', 'product_unit_sale']);
             $get_price_change_info = get_price_change_info(get_the_ID());
             $list_unit_product = get_field("list_unit_product");
             $description_unit = get_field("description_unit");

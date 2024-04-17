@@ -456,3 +456,20 @@ function send_email_request_record($consultation_id) {
         ];
     }
 }
+
+
+function compare_urls($url_to_compare) {
+    global $wp;
+    if ($url_to_compare) {
+        $current_url = home_url($wp->request);
+        $cleaned_url = rtrim($url_to_compare, '/');
+
+        if ($current_url == $cleaned_url) {
+            return true;
+        } else {
+            return false;
+        }
+    } else {
+        return false;
+    }
+}

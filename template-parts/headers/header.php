@@ -49,7 +49,7 @@ $fluctuations_header = get_field("fluctuations_header", 'option');
                     </ul>
                 <?php } ?>
             </div>
-            <div class="box-hover-call-header relative">
+            <div class="box-hover-call-header relative z99999">
                 <div class="box-hover-call-header-item flex items-center gap-7">
                     <span class='text-[12px] text-[#82a6a6] font-bold'><?= @esc_attr($info_call_header['title_main']) ?></span>
                     <a href="<?= @esc_attr($info_call_header['call']['url']) ?>" rel="noreferrer nofollow noopener" class='text-[20px] text-[#233564] font-bold'>
@@ -57,77 +57,79 @@ $fluctuations_header = get_field("fluctuations_header", 'option');
                     </a>
                     <?php if (isset($info_call_header['pic']) && !empty($info_call_header['pic'])) { ?>
                         <div class="w-7 h-7 pic-user-call-header-top relative">
-                            <?= @wp_get_attachment_image($info_call_header['pic'], 'full , false', ['object-contain']) ?>
+                            <?= @wp_get_attachment_image($info_call_header['pic'], 'full', false, ['class' => 'object-contain overflow-hidden rounded-full']) ?>
                         </div>
                     <?php } ?>
                 </div>
-                <div class="box-hover-call-header-open rounded-[30px] bg-[#f5fafa] px-10 py-10 absolute left-0 top-full z-50 translate-y-[10px] flex items-stretch flex-row-reverse">
-                    <div class="flex flex-col items-end pr-16">
-                        <span class='text-[15px] text-[#233564] font-bold mb-3'>
-                            <?= @esc_attr($info_call_header['title_poup']) ?>
-                        </span>
-                        <div class="flex items-end gap-9 mb-10">
-                            <?php if (isset($info_call_header['time']) && !empty($info_call_header['time'])) {
-                                foreach ($info_call_header['time'] as $key => $value) {  ?>
-                                    <div>
-                                        <span class='text-[12px] text-[#233564] font-bold'><?= @esc_attr($value['title']) ?></span>
-                                        <div class="flex items-center gap-2 text-[17px] text-[#233564]">
-                                            <span><?= @esc_attr($value['start']) ?></span>
-                                            <span class="text-[12px]">الی</span>
-                                            <span><?= @esc_attr($value['end']) ?></span>
+                <div class="box-hover-call-header-open absolute left-0 top-full z-50 pt-4">
+                    <div class="rounded-[30px] bg-[#f5fafa] px-10 py-10 flex items-stretch flex-row-reverse">
+                        <div class="flex flex-col items-end pr-16">
+                            <span class='text-[15px] text-[#233564] font-bold mb-3'>
+                                <?= @esc_attr($info_call_header['title_poup']) ?>
+                            </span>
+                            <div class="flex items-end gap-9 mb-10">
+                                <?php if (isset($info_call_header['time']) && !empty($info_call_header['time'])) {
+                                    foreach ($info_call_header['time'] as $key => $value) {  ?>
+                                        <div>
+                                            <span class='text-[12px] text-[#233564] font-bold'><?= @esc_attr($value['title']) ?></span>
+                                            <div class="flex items-center gap-2 text-[17px] text-[#233564]">
+                                                <span><?= @esc_attr($value['start']) ?></span>
+                                                <span class="text-[12px]">الی</span>
+                                                <span><?= @esc_attr($value['end']) ?></span>
+                                            </div>
                                         </div>
-                                    </div>
-                            <?php }
-                            } ?>
-                            <a href="<?= @esc_attr($info_call_header['call']['url']) ?>" rel="noreferrer nofollow noopener" class='text-[43px] text-[#2bcd8f] font-bold flex items-center flex-row-reverse gap-1 leading-[1]'>
-                                <?= @title_generator($info_call_header['call']['title'], 'text-[#233564]') ?>
-                            </a>
-                        </div>
-                        <ul class=" ltr flex flex-col gap-5">
-                            <?php if (isset($info_call_header['adress']) && !empty($info_call_header['adress'])) { ?>
-                                <li class="flex items-center gap-4">
-                                    <i class="icon-map1 text-[18px] text-[#233564]"></i>
-                                    <a href="" class='text-[12px] text-[#233564] font-bold'>
-                                        <?= @esc_attr($info_call_header['adress']) ?>
-                                    </a>
-                                </li>
-                            <?php } ?>
-                            <li class="flex items-center gap-4">
-                                <i class="icon-email text-[14px] text-[#233564]"></i>
-                                <?php if (!empty($info_call_header['email']['email_1']['title']) && !empty($info_call_header['email']['email_1']['url'])) { ?>
-                                    <a href="<?= @esc_attr($info_call_header['email']['email_1']['url']) ?>" target="_blank" rel="nofollow noopener noreferrer" class='text-[12px] text-[#233564] font-bold'>
-                                        <?= @esc_attr($info_call_header['email']['email_1']['title']) ?>
-                                    </a>
+                                <?php }
+                                } ?>
+                                <a href="<?= @esc_attr($info_call_header['call']['url']) ?>" rel="noreferrer nofollow noopener" class='text-[43px] text-[#2bcd8f] font-bold flex items-center flex-row-reverse gap-1 leading-[1]'>
+                                    <?= @title_generator($info_call_header['call']['title'], 'text-[#233564]') ?>
+                                </a>
+                            </div>
+                            <ul class=" ltr flex flex-col gap-5">
+                                <?php if (isset($info_call_header['adress']) && !empty($info_call_header['adress'])) { ?>
+                                    <li class="flex items-center gap-4">
+                                        <i class="icon-map1 text-[18px] text-[#233564]"></i>
+                                        <a href="" class='text-[12px] text-[#233564] font-bold'>
+                                            <?= @esc_attr($info_call_header['adress']) ?>
+                                        </a>
+                                    </li>
                                 <?php } ?>
-                                <?php if (!empty($info_call_header['email']['email_2']['title']) && !empty($info_call_header['email']['email_2']['url'])) { ?>
-                                    <a href="<?= @esc_attr($info_call_header['email']['email_2']['url']) ?>" target="_blank" rel="nofollow noopener noreferrer" class='text-[12px] text-[#233564] font-bold'>
-                                        <?= @esc_attr($info_call_header['email']['email_2']['title']) ?>
-                                    </a>
-                                <?php } ?>
-                            </li>
-                            <?php if (isset($info_call_header['communication_through']['list']) && !empty($info_call_header['communication_through']['list'])) { ?>
                                 <li class="flex items-center gap-4">
-                                    <i class="icon-chat1  text-[14px] text-[#233564]"></i>
-                                    <?php foreach ($info_call_header['communication_through']['list'] as $key => $value) { ?>
-                                        <a href="<?= @esc_attr($value['link']['url']) ?>" target="_blank" rel="nofollow noopener noreferrer" class='text-[12px] text-[#233564] font-bold'><?= @esc_attr($value['link']['title']) ?></a>
+                                    <i class="icon-email text-[14px] text-[#233564]"></i>
+                                    <?php if (!empty($info_call_header['email']['email_1']['title']) && !empty($info_call_header['email']['email_1']['url'])) { ?>
+                                        <a href="<?= @esc_attr($info_call_header['email']['email_1']['url']) ?>" target="_blank" rel="nofollow noopener noreferrer" class='text-[12px] text-[#233564] font-bold'>
+                                            <?= @esc_attr($info_call_header['email']['email_1']['title']) ?>
+                                        </a>
+                                    <?php } ?>
+                                    <?php if (!empty($info_call_header['email']['email_2']['title']) && !empty($info_call_header['email']['email_2']['url'])) { ?>
+                                        <a href="<?= @esc_attr($info_call_header['email']['email_2']['url']) ?>" target="_blank" rel="nofollow noopener noreferrer" class='text-[12px] text-[#233564] font-bold'>
+                                            <?= @esc_attr($info_call_header['email']['email_2']['title']) ?>
+                                        </a>
                                     <?php } ?>
                                 </li>
+                                <?php if (isset($info_call_header['communication_through']['list']) && !empty($info_call_header['communication_through']['list'])) { ?>
+                                    <li class="flex items-center gap-4">
+                                        <i class="icon-chat1  text-[14px] text-[#233564]"></i>
+                                        <?php foreach ($info_call_header['communication_through']['list'] as $key => $value) { ?>
+                                            <a href="<?= @esc_attr($value['link']['url']) ?>" target="_blank" rel="nofollow noopener noreferrer" class='text-[12px] text-[#233564] font-bold'><?= @esc_attr($value['link']['title']) ?></a>
+                                        <?php } ?>
+                                    </li>
+                                <?php } ?>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col gap-3 pl-8 box-right-info-hover">
+                            <?php if (isset($info_call_header['list_directions']) && !empty($info_call_header['list_directions'])) { ?>
+                                <?php foreach ($info_call_header['list_directions'] as $key => $value) { ?>
+                                    <a href="<?= @esc_attr($value['link']['url']) ?>" target="_blank" rel="noreferrer nofollow noopener" class="drop-shadow-social-call-hover flex items-center justify-center bg-white rounded-xl w-[48px] h-[48px]">
+                                        <?= @wp_get_attachment_image($value['pic'], 'full , false', ['max-w-[26px] max-h-[26px] object-contain mix-blend-darken']) ?>
+                                    </a>
+                                <?php } ?>
                             <?php } ?>
-                        </ul>
-                    </div>
-                    <div class="flex flex-col gap-3 pl-8 box-right-info-hover">
-                        <?php if (isset($info_call_header['list_directions']) && !empty($info_call_header['list_directions'])) { ?>
-                            <?php foreach ($info_call_header['list_directions'] as $key => $value) { ?>
-                                <a href="<?= @esc_attr($value['link']['url']) ?>" target="_blank" rel="noreferrer nofollow noopener" class="drop-shadow-social-call-hover flex items-center justify-center bg-white rounded-xl w-[48px] h-[48px]">
-                                    <?= @wp_get_attachment_image($value['pic'], 'full , false', ['max-w-[26px] max-h-[26px] object-contain mix-blend-darken']) ?>
-                                </a>
-                            <?php } ?>
-                        <?php } ?>
-                        <?php if (isset($info_call_header['barcode']) && !empty($info_call_header['barcode'])) { ?>
-                            <span class="open_barcode_poupup flex items-center justify-center bg-[#d9eaea] rounded-xl w-[48px] h-[48px] cursor-pointer" data-img="<?= @wp_get_attachment_image_url($info_call_header['barcode'], 'full', false) ?>">
-                                <?= @wp_get_attachment_image($info_call_header['barcode'], 'full , false', ['max-w-[26px] max-h-[26px] object-contain mix-blend-darken']) ?>
-                            </span>
-                        <?php  } ?>
+                            <?php if (isset($info_call_header['barcode']) && !empty($info_call_header['barcode'])) { ?>
+                                <span class="open_barcode_poupup flex items-center justify-center bg-[#d9eaea] rounded-xl w-[48px] h-[48px] cursor-pointer" data-img="<?= @wp_get_attachment_image_url($info_call_header['barcode'], 'full', false) ?>">
+                                    <?= @wp_get_attachment_image($info_call_header['barcode'], 'full , false', ['max-w-[26px] max-h-[26px] object-contain mix-blend-darken']) ?>
+                                </span>
+                            <?php  } ?>
+                        </div>
                     </div>
                 </div>
             </div>
