@@ -482,6 +482,7 @@ if ($(".select-vip.normal").length) {
         let list = $(this).siblings("ul")
         if ($(this).hasClass("active")) {
             $(this).removeClass("active")
+            list.fadeOut();
         } else {
             list.fadeIn()
             $(this).addClass("active")
@@ -1963,7 +1964,7 @@ function calculate_add_to_cart() {
     };
 }
 
-$(".openPoupupAddToCart").click(function () {
+$("body").on("click", '.openPoupupAddToCart', function () {
     let element = $(this)
     let price = element.attr("data-price")
     let id_product = element.parents(".row-product").attr("data-id")
@@ -1986,6 +1987,9 @@ $(".openPoupupAddToCart").click(function () {
 
         if (units.length) {
             units = JSON.parse(units);
+            poupup.find(".tab-title-select").hide()
+            poupup.find(".select-onclick").removeClass('active')
+
             poupup.find(".tab-title-select").empty()
             units.map(function (value, key) {
                 poupup.find(".tab-title-select").append(`

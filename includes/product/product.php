@@ -299,33 +299,53 @@ function customRoundHalfUp($number) {
     }
 }
 
+
 function insert_product_price($product_id, $user_id, $price) {
     global $wpdb;
 
     $table_name = $wpdb->prefix . PRODUCTPRICING;
     $now = current_time('mysql');
-    $one_hour_ago = date('Y-m-d H:i:s', strtotime('-1 hour', strtotime($now)));
+    $today = current_time('Y-m-d'); // Get current date
 
-    $query = $wpdb->prepare(
+    // Check if a record for the same product, user and date exists
+    $existing_record = $wpdb->get_var($wpdb->prepare(
         "
-        INSERT INTO $table_name (product_id, user_id, price, created_at)
-        SELECT %d, %d, %f, %s
-        FROM DUAL
-        WHERE NOT EXISTS (
-            SELECT * FROM $table_name
-            WHERE product_id = %d
-            AND user_id = %d
-            AND created_at > %s
-        );
+        SELECT id 
+        FROM $table_name
+        WHERE product_id = %d
+        AND user_id = %d
+        AND DATE(created_at) = %s
         ",
         $product_id,
         $user_id,
-        $price,
-        $now,
-        $product_id,
-        $user_id,
-        $one_hour_ago
-    );
+        $today
+    ));
+
+    if ($existing_record) {
+        // Update the existing record
+        $query = $wpdb->prepare(
+            "
+            UPDATE $table_name
+            SET price = %f, created_at = %s
+            WHERE id = %d
+            ",
+            $price,
+            $now,
+            $existing_record
+        );
+    } else {
+        // Insert a new record
+        $query = $wpdb->prepare(
+            "
+            INSERT INTO $table_name (product_id, user_id, price, created_at)
+            VALUES (%d, %d, %f, %s)
+            ",
+            $product_id,
+            $user_id,
+            $price,
+            $now
+        );
+    }
 
     $wpdb->query($query);
 
@@ -336,73 +356,80 @@ function insert_product_price($product_id, $user_id, $price) {
     }
 }
 
+
 function get_price_change_info($product_id, $row = null) {
     global $wpdb;
     if ($row) {
         $sql = "SELECT price, created_at FROM {$wpdb->prefix}product_pricing WHERE product_id = %d AND id < %d ORDER BY created_at DESC LIMIT 2";
         $results = $wpdb->get_results($wpdb->prepare($sql, $product_id, $row + 1));
     } else {
-        // SQL query to retrieve the latest two prices of the product (latest and previous)
-        $sql = "SELECT price, created_at FROM {$wpdb->prefix}product_pricing WHERE product_id = %d ORDER BY created_at DESC LIMIT 2";
-        $results = $wpdb->get_results($wpdb->prepare($sql, $product_id));
+        $time_ago = strtotime('-8 days');
+        $two_days_ago = date('Y-m-d H:i:s', $time_ago);
+        $sql = "SELECT price, created_at FROM {$wpdb->prefix}product_pricing WHERE product_id = %d AND created_at > %s ORDER BY created_at DESC LIMIT 2";
+
+        $results = $wpdb->get_results($wpdb->prepare($sql, $product_id, $two_days_ago));
     }
 
-    if ($results && count($results) >= 2) {
-        // The latest price is in the first record, and the previous price is in the second record
-        $latest_price = $results[0]->price;
-        $previous_price = $results[1]->price;
+    $data =  (object) array(
+        'latest_price' => 0,
+        'latest_date' => '',
+        'percentage_change' => 0,
+        'price_difference' => "ثابت",
+        'price_change' => 'no change',
+    );
 
-        // Date of the latest price
-        $latest_date = $results[0]->created_at;
+    if ($results) {
+        $last_date = strtotime($results[0]->created_at);
+        if (count($results) >= 2) {
+            if ($last_date >= $time_ago) {
+                // The latest price is in the first record, and the previous price is in the second record
+                $latest_price = $results[0]->price;
+                $previous_price = $results[1]->price;
 
-        // Calculate the percentage change and price difference
-        $price_difference = $latest_price - $previous_price;
-        $percentage_change = ($previous_price != 0) ? (($latest_price - $previous_price) / $previous_price) * 100 : 0;
+                // Date of the latest price
+                $latest_date = $results[0]->created_at;
 
-        // Determine if the price has increased or decreased
-        $price_change = ($price_difference > 0) ? 'increase' : (($price_difference < 0) ? 'decrease' : 'fixed-const');
-        $price_change_status = ($price_difference > 0) ? 'افزایشی' : (($price_difference < 0) ? 'کاهشی' : 'ثابت');
+                // Calculate the percentage change and price difference
+                $price_difference = $latest_price - $previous_price;
+                $percentage_change = ($previous_price != 0) ? (($latest_price - $previous_price) / $previous_price) * 100 : 0;
 
-        // Return the information as an array
-        return (object)array(
-            'prev_price' => $previous_price,
-            'latest_price' => $latest_price,
-            'latest_date' => $latest_date ?? '',
-            'percentage_change' => abs(customRoundHalfUp($percentage_change)),
-            'price_difference' =>  number_format(abs($price_difference)),
-            'price_change' => $price_change,
-            'price_change_status' => $price_change_status,
-        );
-    } else if ($results && count($results) == 1) {
-        // If there's only one record in the database
-        $latest_price = $results[0]->price;
-        $latest_date = $results[0]->created_at;
+                // Determine if the price has increased or decreased
+                $price_change = ($price_difference > 0) ? 'increase' : (($price_difference < 0) ? 'decrease' : 'no change');
+            } else {
+                $price_difference = 0;
+                $price_change = 0;
+                $percentage_change = 0;
+            }
 
-        // Set the initial price change to 'no change'
-        $price_change = 'fixed-const';
+            // Return the information as an array
+            $data =  (object) array(
+                'latest_price' => $latest_price,
+                'latest_date' => $latest_date ?? '',
+                'percentage_change' => abs(customRoundHalfUp($percentage_change)),
+                'price_difference' => $price_difference == 0 ? "ثابت" : number_format(abs($price_difference)),
+                'price_change' => $price_change,
+            );
+        } else if (count($results) == 1) {
+            if ($last_date >= $time_ago) {
+                // If there's only one record in the database
+                $latest_price = $results[0]->price;
+                $latest_date = $results[0]->created_at;
 
-        // Populate the values with the information from the single record
-        return (object)array(
-            'prev_price' => 0,
-            'latest_price' => $latest_price,
-            'latest_date' => $latest_date,
-            'percentage_change' => 0,
-            'price_difference' => 0,
-            'price_change' => $price_change,
-            'price_change_status' => "ثابت",
-        );
-    } else {
-        // If there's no price recorded for the product or only one record in the database
-        return (object)array(
-            'prev_price' => 0,
-            'latest_price' => 0,
-            'latest_date' => '',
-            'percentage_change' => 0,
-            'price_difference' => 0,
-            'price_change' => 'fixed-const',
-            'price_change_status' => "ثابت",
-        );
+                // Set the initial price change to 'no change'
+                $price_change = 'no change';
+
+                // Populate the values with the information from the single record
+                $data = (object) array(
+                    'latest_price' => $latest_price,
+                    'latest_date' => $latest_date,
+                    'percentage_change' => 0,
+                    'price_difference' => "ثابت",
+                    'price_change' => $price_change,
+                );
+            }
+        }
     }
+    return $data;
 }
 
 function get_latest_products_in_category_from_pricing_table($taxonomy = 'product_category', $category_id, $limit = 15) {
