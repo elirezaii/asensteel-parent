@@ -2720,19 +2720,6 @@ $(".close-fillter-box-shop").click(function () {
     }, 0)
 })
 
-$(".open-calculator-action").click(function () {
-    $("#mask").fadeIn()
-    $(".weight-table").animate({
-        bottom: "0px",
-    }, 500)
-})
-
-$(".head-weight-table").click(function () {
-    $("#mask").hide()
-    $(".weight-table").animate({
-        bottom: "-200%",
-    }, 0)
-})
 
 $("#mask").hover(function () {
     if ($(".box-all-menu").hasClass("z99999")) {
@@ -3063,4 +3050,24 @@ $('#newsTicker2').breakingNews({
     borderWidth: 0,
     direction: "rtl",
     zIndex: 99999,
+});
+
+$(".open-calculator-action ").click(function () {
+    $(".weight-table-content").toggle();
+    $(".weight-details").animate(
+        {
+            bottom: "0px",
+        },
+        500
+    );
+});
+
+$(".head-weight-table").click(function () {
+    $(".weight-table-content").toggle();
+    $(".weight-details").animate(
+        {
+            bottom: "0px",
+        },
+        500
+    );
 });

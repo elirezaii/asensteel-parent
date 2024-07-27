@@ -200,11 +200,18 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
             <?php } ?>
         </div>
     </div>
-    <div class="mobile-filter cursor-pointer bg-slate-100 w-10 h-10 rounded-full hidden items-center justify-center fixed right-[15px] bottom-[85px] z-[999] 2xl:flex">
+    <div class="mobile-filter cursor-pointer bg-slate-100 w-10 h-10 rounded-[10px] hidden items-center justify-center fixed right-[15px] bottom-[85px] z-[999] 2xl:flex">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M1.5 2.64286C1.5 3.01057 1.5 4.70931 1.5 5.87377C1.5 6.57346 1.86565 7.22137 2.46419 7.58375L4.90316 9.06035C5.42264 9.37486 5.77109 9.90835 5.85028 10.5104L6.22751 13.3786C6.30587 13.9744 6.88821 14.367 7.46988 14.2162L9.26154 13.7518C9.67371 13.645 9.97303 13.2889 10.0074 12.8645L10.1925 10.5776C10.2443 9.93727 10.6006 9.3608 11.1501 9.02808L13.5358 7.58375C14.1344 7.22137 14.5 6.57329 14.5 5.8736C14.5 4.83391 14.5 3.34771 14.5 2.64286M1.5 2.64286C1.5 3.7888 5 4.5 8 4.5C11 4.5 14.5 3.21737 14.5 2.64286M1.5 2.64286C1.5 2.07143 3.86364 1 8 1C12.143 1 14.5 2.07143 14.5 2.64286" stroke="#233564" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
             <path d="M7.9668 3.78571C3.85099 3.78572 1.5 3.78573 1.5 2.64286C1.5 2.07143 3.86364 1.5 8 1.5C12.143 1.5 14.5 2.07143 14.5 2.64286C14.5 3.21737 12.1364 3.78571 8 3.78571H7.9668Z" fill="#233564" stroke="#233564" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
         </svg>
     </div>
+    <label class="tax-responsive switch-button-wrap hidden fixed right-[15px] bottom-[174px] z-[999] bg-slate-100 w-10 h-14 flex-col items-center justify-center rounded-[10px] 2xl:flex" for="ShowPriceTax">
+        <span class="text-[13px] text-[#233564] font-bold">TAX</span>
+        <div class="button-s">
+            <span class="circle"></span>
+        </div>
+        <input type="checkbox" name="ShowPriceTax" id="ShowPriceTax">
+    </label>
 </main>
 <?php get_footer(); ?>

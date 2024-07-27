@@ -82,7 +82,7 @@ $table_feature_archive = get_field("table_feature_archive", 'option') ?? [];
                     return $item['attr'] === $taxonomy;
                 });
             ?>
-                <th class="tax-item <?= $result ? '' : 'hidden' ?>"><span class="whitespace-nowrap ">
+                <th class="tax-item <?= $result ? 'tab:hidden' : 'hidden tab:hidden' ?>"><span class="whitespace-nowrap ">
                         <?= get_post_by_slug($value['taxonomy']) ?>
                     </span></th>
             <?php } ?>
@@ -140,7 +140,7 @@ $table_feature_archive = get_field("table_feature_archive", 'option') ?? [];
                         return $item['attr'] === $taxonomy;
                     });
                 ?>
-                    <td class="td_res <?= $result ? 'tab:text-[11px]' : 'hidden' ?>" data-title="<?= get_post_by_slug($value['taxonomy']) ?> : "><span class="line-clamp-1 whitespace-nowrap">
+                    <td class="td_res <?= $result ? 'tab:hidden tab:text-[11px]' : 'hidden' ?>" data-title="<?= get_post_by_slug($value['taxonomy']) ?> : "><span class="line-clamp-1 whitespace-nowrap">
                             <?= $found_key !== false ? !empty($meta) ? $meta : $list_tax_content_table[$found_key]['name'] : '' ?>
                         </span>
                     </td>

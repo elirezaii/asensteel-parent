@@ -1142,7 +1142,28 @@ table.product-list .dataTables_empty {
   background-image: linear-gradient(90deg, #e5efef 0%, #ffffff 100%);
 }
 .item-most-suitable-price:hover {
-  box-shadow: 0px 0px 131px -11px #fff inset;
+  box-shadow: 0px 0px 131px -11px #f6fafa inset;
+}
+
+.item-most-product-single-tab {
+  box-shadow: 120px -156px 94px 10px #fff inset, -33px 36px 22px -42px #ecf2f2;
+  background: #f6f9f9;
+  transition: all 0.3s;
+}
+.item-most-product-single-tab .title {
+  position: relative;
+}
+.item-most-product-single-tab .title::before {
+  position: absolute;
+  content: "";
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-image: linear-gradient(90deg, #e5efef 0%, #ffffff 100%);
+}
+.item-most-product-single-tab:hover {
+  box-shadow: 0px 0px 131px -11px #f6fafa inset;
 }
 
 .title-contact {
@@ -4123,4 +4144,11 @@ input:checked + .item-special-fillter::before {
 
 .bn-effect-scroll.bn-direction-rtl .bn-news ul li {
   float: right;
+}
+
+.tax-responsive {
+  width: 40px;
+}
+.tax-responsive .button-s {
+  margin: unset;
 }/*# sourceMappingURL=style-custom.css.map */

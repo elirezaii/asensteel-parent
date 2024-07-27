@@ -49,7 +49,7 @@ if (!function_exists('ahan_layouts_page_builder')) {
         if (isset($layouts_get) && !empty($layouts_get)) {
             $layouts = $layouts_get;
         } else {
-            $layouts = array('hero', 'list-product', 'banner', 'category-product', 'experts', 'media-center', 'honors', 'editor', 'best-price', 'company', 'send-request', 'steps');
+            $layouts = array('hero', 'list-product', 'banner', 'category-product', 'experts', 'media-center', 'honors', 'editor', 'best-price', 'company', 'send-request', 'steps', 'product-tab');
         }
         if ($exclude != null) {
             $layouts = array_diff($layouts, $exclude);
