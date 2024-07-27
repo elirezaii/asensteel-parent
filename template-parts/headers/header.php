@@ -198,7 +198,7 @@ $get_count_product_cart = OrderManager::GetCountProductCart();
         </a>
         <i class="icon-search text-[17px] text-[#233564] cursor-pointer mr-[7px]"></i>
         <a href="<?= home_url() ?>" class="mr-auto inline-flex not-lazy-load-vip">
-            <?= @wp_get_attachment_image($logo_main_res, 'full', false, ['class' => 'max-h-[23px] object-contain w-auto']) ?>
+            <?= @wp_get_attachment_image($logo_main_res, 'full', false, ['class' => 'max-h-[23px] object-contain w-auto not-lazy-load-vip']) ?>
         </a>
     </div>
 </header>
