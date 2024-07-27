@@ -802,6 +802,26 @@
             "endpoint": 0
         },
         {
+            "key": "field_66a4d16417bc3",
+            "label": "فعال کردن برای همه محصولات نوسانات قیمت",
+            "name": "enable_fluctuations_footer",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "ui": 1
+        },
+        {
             "key": "field_65cd0d98a6307",
             "label": "نوسانات قیمت تولید کننده",
             "name": "fluctuations_footer",
@@ -809,7 +829,15 @@
             "type": "taxonomy",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_66a4d16417bc3",
+                        "operator": "!=",
+                        "value": "1"
+                    }
+                ]
+            ],
             "wrapper": {
                 "width": "",
                 "class": "",
@@ -1553,6 +1581,33 @@
             "endpoint": 0
         },
         {
+            "key": "field_66a4d0d817bc2",
+            "label": "فعال کردن برای همه محصولات نوسانات قیمت",
+            "name": "enable_fluctuations_header",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_65cbab6f06a10",
+                        "operator": "!=empty"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "ui": 1
+        },
+        {
             "key": "field_65cbc0874b0a3",
             "label": "نوسانات قیمت تولید کننده",
             "name": "fluctuations_header",
@@ -1560,7 +1615,15 @@
             "type": "taxonomy",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_66a4d0d817bc2",
+                        "operator": "!=",
+                        "value": "1"
+                    }
+                ]
+            ],
             "wrapper": {
                 "width": "",
                 "class": "",
@@ -2733,6 +2796,51 @@
             ]
         },
         {
+            "key": "field_66a3c6ef78942",
+            "label": "ویژگی جدول",
+            "name": "table_feature_archive",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "سطر جدید",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_66a3c6ef78943",
+                    "label": "ویژگی",
+                    "name": "attr",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66a3c6ef78942"
+                }
+            ]
+        },
+        {
             "key": "field_65df8129096b9",
             "label": "تنظیمات درخواست سریع",
             "name": "",
@@ -3210,5 +3318,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1712338288
+    "modified": 1722078003
 }

@@ -167,8 +167,6 @@ function func_quick_price_inquiry() {
                 update_post_meta($request_id, 'email', $email);
             }
 
-            send_email_request_record($request_id);
-
             //start files
             if ($_FILES['file_attachment']) {
                 $list_file = [$_FILES['file_attachment']];

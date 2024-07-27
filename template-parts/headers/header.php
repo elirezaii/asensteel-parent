@@ -4,16 +4,21 @@ $logo_main = get_field("logo_main", 'option');
 $logo_main_res = get_field("logo_main_res", 'option');
 $info_call_header = get_field("info_call_header", 'option');
 $fluctuations_header = get_field("fluctuations_header", 'option');
+$enable_fluctuations_header = get_field("enable_fluctuations_header", 'option');
+if ($enable_fluctuations_header) {
+    $get_latest_products_cat = getLastProductPricingData(12);
+} else {
+    $get_latest_products_cat = get_latest_products_in_category_from_pricing_table('product_producer', $fluctuations_header, 8);
+}
 ?>
 <header class="lx:pb-2 ml:hidden">
     <div class="container 2xl m-auto">
         <div class="header-top flex items-center justify-between pt-10 pb-5 lx:pt-5">
             <div class="flex items-center">
                 <?php if (!empty($fluctuations_header)) {
-                    $get_latest_products_cat = get_latest_products_in_category_from_pricing_table('product_producer', $fluctuations_header, 8);
                     if (!empty($get_latest_products_cat)) {
                 ?>
-                        <div class="swiper h-4  SwiperFluctuationsHeader pl-8 ml-8 mr-0 box-content border-l border-[#e2e9e9] max-w-[160px] lx:border-0">
+                        <div class="swiper h-4  SwiperFluctuationsHeader pl-8 ml-8 mr-0 box-content border-l border-[#e2e9e9] max-w-[200px] lx:border-0">
                             <div class="swiper-wrapper flex flex-col">
                                 <?php foreach ($get_latest_products_cat as $key => $item) {
                                     $get_price_change_info = get_price_change_info($item->product_id);
@@ -57,7 +62,7 @@ $fluctuations_header = get_field("fluctuations_header", 'option');
                     </a>
                     <?php if (isset($info_call_header['pic']) && !empty($info_call_header['pic'])) { ?>
                         <div class="w-7 h-7 pic-user-call-header-top relative">
-                            <?= @wp_get_attachment_image($info_call_header['pic'], 'full', false, ['class' => 'object-contain overflow-hidden rounded-full']) ?>
+                            <?= @wp_get_attachment_image($info_call_header['pic'], 'full', false, ['class' => 'object-contain overflow-hidden rounded-full not-lazy-load-vip']) ?>
                         </div>
                     <?php } ?>
                 </div>
@@ -137,7 +142,7 @@ $fluctuations_header = get_field("fluctuations_header", 'option');
         <div class="header-main flex items-center gap-3 pt-5 lx:pt-2">
             <?php if (isset($logo_main) && !empty($logo_main)) { ?>
                 <a href="<?= home_url() ?>" class="ml-8">
-                    <?= @wp_get_attachment_image($logo_main, 'full', false, ['class' => 'object-contain max-w-[140px]']) ?>
+                    <?= @wp_get_attachment_image($logo_main, 'full', false, ['class' => 'object-contain max-w-[140px] not-lazy-load-vip']) ?>
                 </a>
             <?php } ?>
             <div class="box-all-menu relative">
@@ -151,7 +156,7 @@ $fluctuations_header = get_field("fluctuations_header", 'option');
 
             <div class="relative box-all-search">
                 <form action="" class="box-form-search main rounded-xl min-w-[400px] flex items-center justify-between box-search-header pl-3 lx:min-w-0">
-                    <input type="text" class='text-[14px] text-[#a7c1c1] font-bold pr-6 py-4 bg-transparent grow focus:outline-none lx:max-w-[250px] lx:min-w-[250px]' placeholder="اگـــر پیدا نشد ، جستجو کنید ... ">
+                    <input type="text" class='text-[14px] text-[#a7c1c1] font-bold pr-6 py-4 bg-transparent grow focus:outline-none lx:max-w-[250px] lx:min-w-[250px]' placeholder="جست و جوی سریع محصولات فولادی">
                     <i class="search-loading"></i>
                     <button type="submit" class="w-9 h-9 rounded-lg flex items-center justify-center mr-3"><i class="icon-search text-[13px] text-[#233564]"></i></button>
                 </form>
@@ -192,7 +197,7 @@ $get_count_product_cart = OrderManager::GetCountProductCart();
             </span>
         </a>
         <i class="icon-search text-[17px] text-[#233564] cursor-pointer mr-[7px]"></i>
-        <a href="<?= home_url() ?>" class="mr-auto inline-flex ">
+        <a href="<?= home_url() ?>" class="mr-auto inline-flex not-lazy-load-vip">
             <?= @wp_get_attachment_image($logo_main_res, 'full', false, ['class' => 'max-h-[23px] object-contain w-auto']) ?>
         </a>
     </div>
@@ -205,7 +210,7 @@ $get_count_product_cart = OrderManager::GetCountProductCart();
         <span class="text-[17px] text-[#233564] font-bold">بستن</span>
     </div>
     <form action="" class="box-form-search rounded-xl min-w-[400px] flex items-center justify-between box-search-header pl-3 lx:min-w-0 ml:mb-4">
-        <input type="text" class='text-[14px] text-[#a7c1c1] font-bold pr-6 py-4 bg-transparent grow focus:outline-none lx:max-w-[250px] lx:min-w-[250px]' placeholder="اگـــر پیدا نشد ، جستجو کنید ... ">
+        <input type="text" class='text-[14px] text-[#a7c1c1] font-bold pr-6 py-4 bg-transparent grow focus:outline-none lx:max-w-[250px] lx:min-w-[250px]' placeholder="جست و جوی سریع محصولات فولادی">
         <i class="search-loading"></i>
         <button type="submit" class="w-9 h-9 rounded-lg flex items-center justify-center mr-3"><i class="icon-search text-[13px] text-[#233564]"></i></button>
     </form>

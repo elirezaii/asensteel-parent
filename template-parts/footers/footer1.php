@@ -14,33 +14,43 @@ $communication_through_footer = get_field("communication_through_footer", 'optio
 $list_nemads = get_field("list_nemads", 'option');
 $list_link_footer = get_field("list_link_footer", 'option');
 $fluctuations_footer = get_field("fluctuations_footer", 'option');
+$enable_fluctuations_footer = get_field("enable_fluctuations_footer", 'option');
+if ($enable_fluctuations_footer) {
+    $get_latest_products_cat = getLastProductPricingData(12);
+} else {
+    $get_latest_products_cat = get_latest_products_in_category_from_pricing_table('product_producer', $fluctuations_footer, 8);
+}
 ?>
 <footer class="bg-[#92a6a6] pt-10 py-10 relative overflow-hidden a-md:pb-20">
     <?php if (!empty($fluctuations_footer)) {
-        $get_latest_products_cat = get_latest_products_in_category_from_pricing_table('product_producer', $fluctuations_footer, 8);
         if (!empty($get_latest_products_cat)) {
     ?>
-            <div class="swiper SwiperNavasanFooter mb-20 a-md:mb-10 tab:mb-5">
-                <div class="swiper-wrapper">
-                    <?php foreach ($get_latest_products_cat as $key => $item) {
-                        $get_price_change_info = get_price_change_info($item->product_id);
-                    ?>
-                        <div class="swiper-slide w-max pl-[30px] border-l border-[#a6b6b6]">
-                            <div class="item flex items-center gap-2 item-navasan <?= @$get_price_change_info->price_change ?>">
-                                <a href="<?= get_the_permalink($item->product_id) ?>" class='text-[13px] text-[#cedede] font-bold'>
-                                    <?= @title_generator($item->post_title, 'rounded-md bg-[#9eb0b0] text-[14px] text-[#cedede] px-2 mx-2')  ?>
-                                </a>
-                                <div class="flex items-center gap-1">
-                                    <ins class="text-[15px] text-[#cedede] font-bold no-underline"><?= @number_format($get_price_change_info->latest_price) ?></ins>
-                                    <span class="text-[11px] text-[#cedede] font-bold">تومان</span>
-                                </div>
-                                <div class="bg text-[#ffffff] rounded-md px-1 leading-[1] flex items-center gap-[2px]  pt-[2px]">
-                                    <i class="icon-arrow-top-s text-[5px]"></i>
-                                    <span class='text-[14px] font-bold'><?= @$get_price_change_info->percentage_change ?></span>
-                                </div>
-                            </div>
-                        </div>
-                    <?php } ?>
+            <div class="relative mb-20 a-md:mb-10 tab:mb-5 ">
+                <div class="bn-breaking-news" id="newsTicker2">
+                    <div class="bn-news">
+                        <ul class="flex">
+                            <?php foreach ($get_latest_products_cat as $key => $item) {
+                                $get_price_change_info = get_price_change_info($item->product_id);
+                            ?>
+                                <li class="">
+                                    <span class="item flex items-center gap-2 item-navasan pl-[30px] ml-[30px] border-l border-[#a6b6b6] <?= @$get_price_change_info->price_change ?>">
+                                        <a href="<?= get_the_permalink($item->product_id) ?>" class='text-[13px] text-[#cedede] font-bold'>
+                                            <?= @title_generator(get_the_title($item->product_id), 'rounded-md bg-[#9eb0b0] text-[14px] text-[#cedede] px-2 mx-2')  ?>
+                                        </a>
+                                        <span class="flex items-center gap-1">
+                                            <ins class="text-[15px] text-[#cedede] font-bold no-underline"><?= @number_format($get_price_change_info->latest_price) ?></ins>
+                                            <span class="text-[11px] text-[#cedede] font-bold">تومان</span>
+                                        </span>
+                                        <span class="bg text-[#ffffff] rounded-md px-1 leading-[1] flex items-center gap-[2px]  pt-[2px]">
+                                            <i class="icon-arrow-top-s text-[5px]"></i>
+                                            <span class='text-[14px] font-bold'><?= @$get_price_change_info->percentage_change ?></span>
+                                        </span>
+                                    </span>
+                                </li>
+                            <?php } ?>
+
+                        </ul>
+                    </div>
                 </div>
             </div>
     <?php }
@@ -210,7 +220,7 @@ $fluctuations_footer = get_field("fluctuations_footer", 'option');
         </div>
         <div class="footer-bottom flex items-center justify-between a-md:flex-col-reverse a-md:gap-8">
             <div class="flex items-center gap-7">
-                <a href="https://ivahid.com/" target="_blank" rel="nofollow"><img src="<?= THEME_URL ?>/assets/img/ivahid.png" alt="" width="38px" height="38px"></a>
+                <span><img src="<?= THEME_URL ?>/assets/img/ivahid.png" alt="" width="38px" height="38px"></span>
                 <div class="flex flex-col gap-2">
                     <span class='text-[11px] text-[#ffffff] font-bold'>اين وبسايت متعلق به شــرکت آسن استیل ميباشد و
                         تمامی

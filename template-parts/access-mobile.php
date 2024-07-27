@@ -11,7 +11,7 @@ $call_mobile = get_field("call_mobile", 'option');
             <a href="<?= @esc_attr($call_mobile['call']['url']) ?>" rel="noreferrer nofollow noopener" target="_blank" class="flex flex-col items-center justify-center">
                 <?php if (isset($call_mobile['pic']) && !empty($call_mobile['pic'])) { ?>
                     <span class="w-9 h-9 pic-user-call-header-top flex absolute top-0 -translate-y-1/2">
-                        <?= @wp_get_attachment_image($call_mobile['pic'], 'full', false, ['class' => 'object-contain rounded-full']) ?>
+                        <?= @wp_get_attachment_image($call_mobile['pic'], 'full', false, ['class' => 'object-contain rounded-full not-lazy-load-vip']) ?>
                     </span>
                 <?php } ?>
                 <span class='text-[11px] text-[#233564] font-bold mt-auto leading-[1]'><?= @esc_attr($call_mobile['title']) ?></span>

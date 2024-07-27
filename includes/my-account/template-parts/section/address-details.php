@@ -109,14 +109,16 @@ $current_address = $address_user["$address_id"];
         <div class="grid grid-cols-3 gap-6 mb-10 ml:mb-4 ml:flex ml:flex-col">
             <div class="relative col-span-2">
                 <div class="box-map-address-desult overflow-hidden w-full h-[473px] rounded-2xl ml:h-[300px]">
-                    <div class="container search-box">
-                        <div class="container search-box__item  flex-row">
-                            <input autocomplete="off" type="text" id="search" placeholder="دنبال کجا می&zwnj;گردید..." /><span class="clear-seach">&#10006;</span>
-                            <div class="btn-seach">
-                                <span>برو</span>
+                    <div class="search-box absolute top-4 right-4 flex flex-col min-w-[250px] max-w-[250px] max-sm:min-w-max max-sm:max-w-full max-sm:left-4">
+                        <div class="search-box__item flex-row input-text input-name block relative col-span-4 h-[63px] shadow-[0px_3px_0px_#e8ebf1] border-[1px] border-[#ebeff5] rounded-[12px] max-xl:col-span-6 max-sm:col-span-12 px-4 w-full bg-white">
+                            <input class="grow text-[14px]" autocomplete="off" type="text" id="search" placeholder="دنبال کجا می&zwnj;گردید..." /><span class="clear-seach top-1/2 -translate-y-1/2 text-red-500 left-0 bg-white px-7 py-3">&#10006;</span>
+                            <div class="btn-seach flex items-center justify-center">
+                                <span>
+                                    <i class="icon-search text-[20px] text-[#233564]"></i>
+                                </span>
                             </div>
                         </div>
-                        <div class="container search-box__item search-results">
+                        <div class="container search-box__item search-results bg-white rounded-xl mt-4">
                             <div class="search-result-item"></div>
                         </div>
                     </div>

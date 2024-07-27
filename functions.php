@@ -158,3 +158,21 @@ function get_result_search_compare_ajax() {
         "html" => @$output_string,
     ], $status_code);
 }
+
+
+
+
+function tickets_viewed_admin_count_menu() {
+    $tickets_count = Hsupport_Admin::count_unvisited_ticket();
+    if ($tickets_count != 0) {
+        global $menu;
+
+        foreach ($menu as &$menu_item) {
+            if (isset($menu_item[2]) && $menu_item[2] === 'hsupport_all') {
+                $menu_item[0] .= " <span class='awaiting-mod'>{$tickets_count}</span>";
+                break;
+            }
+        }
+    }
+}
+add_action('admin_menu', 'tickets_viewed_admin_count_menu');

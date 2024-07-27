@@ -9,6 +9,10 @@ $ticket_department = get_field("ticket_department", "option");
 $errors = [];
 
 if ($ticket_id != 00) {
+    if ($has_setting_cap) {
+        Hsupport_Admin::update_ticket_visit_database($ticket_id, 1);
+    }
+
     $type = true;
     $ticket_main = Hsupport_Admin::get_ticket($ticket_id)[0];
     $ticket_answers = Hsupport_Admin::get_ticket_answers($ticket_id);
@@ -29,6 +33,7 @@ if ($ticket_id != 00) {
                 }
                 $insert_ticket_database = Hsupport_Admin::insert_ticket_answer_database($ticket_id, $user_id, $ticket_content);
                 Hsupport_Admin::update_ticket_status_database($ticket_id, $status);
+                Hsupport_Admin::update_ticket_visit_database($ticket_id, 0);
                 wp_redirect(home_url() . "/my-account/tickets/" . @$ticket_id);
             } else {
                 $errors[] = "تعداد کلمات توضیحات نمی تواند بیشتر 1000 کلمه باشد";

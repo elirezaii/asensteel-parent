@@ -37,12 +37,14 @@ if ($current_term) {
 }
 $query_post = new WP_Query($args_query);
 $post_first =  $query_post->posts[0]->ID;
-$list_tax_head_table = get_terms_except_product($post_first, ['product_producer','product_category', 'product_unit_sale']);
+$list_tax_head_table = get_terms_except_product($post_first, ['product_producer', 'product_category', 'product_unit_sale']);
 $time_last_table = get_latest_products_in_category_from_pricing_table($item_producer->producer_taxonomy, $item_producer->producer_id, 1)[0]->created_at;
 $pic_producer = get_field("pic_small", "term_" . $item_producer->producer_id);
 if (empty($pic_producer)) {
     $pic_producer = get_field("pic_producer", "option");
 }
+
+$table_feature_archive = get_field("table_feature_archive", 'option') ?? [];
 ?>
 <div class="flex items-center gap-7 pb-8 border-b border-[#ebf5f5] mx-8 py-9 a-md:mx-0 a-md:px-4 a-md:gap-4 a-md:py-5" data-count="<?= @esc_attr($query_post->found_posts) ?>">
     <?= @wp_get_attachment_image($pic_producer, 'full', false, ['class' => 'w-11 h-11 object-contain ']) ?>
@@ -63,10 +65,6 @@ if (empty($pic_producer)) {
         </svg>
         <div class="access-box-table pr-6 mr-2 a-md:border-0 a-md:absolute a-md:pr-0 a-md:mr-0">
             <?php $producer_id = (int) $item_producer->producer_id; ?>
-            <!-- <span class='item inline-flex items-center gap-1 text-[12px] text-[#819d9d] font-bold transition-3s hover:text-[#233564] px-2'>
-                دانلود
-                <span class='text-[12px] text-[#ffffff] font-bold bg-[#f23248] rounded-[3px] px-[2px] leading-[1] flex pt-[3px]'>PDF</span>
-            </span> -->
             <span class='excel-export item text-[12px] text-[#819d9d] font-bold transition-3s hover:text-[#233564] px-2 cursor-pointer'>ذخیره
                 اکسل</span>
             <span class='share-single-event item text-[12px] text-[#819d9d] font-bold transition-3s hover:text-[#233564] px-2 cursor-pointer' data-title="<?= @$item_producer->producer_name ?>" data-url="<?= get_term_link($producer_id) ?>" data-homeurl="<?php home_url() ?>">اشتراک</span>
@@ -78,26 +76,34 @@ if (empty($pic_producer)) {
     <thead>
         <tr class="text-[12px] text-[#708e8e] text-center whitespace-nowrap">
             <th class="py-7 a-md:py-4">عنوان محصول</th>
-            <?php foreach ($list_tax_head_table as $key => $value) { ?>
-                <th class="tax-item"><span class="whitespace-nowrap ">
+            <?php foreach ($list_tax_head_table as $key => $value) {
+                $taxonomy = $value['taxonomy'];
+                $result = array_filter($table_feature_archive, function ($item) use ($taxonomy) {
+                    return $item['attr'] === $taxonomy;
+                });
+            ?>
+                <th class="tax-item <?= $result ? '' : 'hidden' ?>"><span class="whitespace-nowrap ">
                         <?= get_post_by_slug($value['taxonomy']) ?>
                     </span></th>
             <?php } ?>
-            <th class="">تاریخ بروزرسانی</th>
+            <th class="tab:hidden" class="">تاریخ بروزرسانی</th>
             <th class="">
                 <div class="flex items-center justify-center whitespace-nowrap">
                     قیمت
                     <span class="text-white font-bold bg-[#c2c9d3] rounded-2xl hidden tab:block tab:px-[3px] tab:rotate-[270deg] tab:text-[9px]">تومان</span>
                 </div>
             </th>
-            <th class="">میزان نوسان</th>
-            <th class="">خرید و چارت</th>
+            <th class="tab:hidden">میزان نوسان</th>
+            <th class="">
+                <span class="tab:hidden">خرید و چارت</span>
+                <span class="hidden tab:flex tab:px-1">خرید</span>
+            </th>
         </tr>
     </thead>
     <tbody>
         <?php while ($query_post->have_posts()) {
             $query_post->the_post();
-            $list_tax_content_table = get_terms_except_product(get_the_ID(), ['product_producer','product_category', 'product_unit_sale']);
+            $list_tax_content_table = get_terms_except_product(get_the_ID(), ['product_producer', 'product_category', 'product_unit_sale']);
             $get_price_change_info = get_price_change_info(get_the_ID());
             $list_unit_product = get_field("list_unit_product");
             $description_unit = get_field("description_unit");
@@ -112,12 +118,15 @@ if (empty($pic_producer)) {
             }
         ?>
             <tr class="text-[13px] text-[#233564] font-bold text-center row-product item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>">
-                <td class="py-[19px] text-right tab:py-4">
-                    <a href="<?php the_permalink() ?>" class="title line-clamp-1 text-[13px] max-w-[140px] min-w-[110px] tab:text-[12px]">
-                        <span class="line-clamp-1">
-                            <?= title_generator($title_custom, 'text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[2px] pb-[1px] leading-[0.7]') ?>
-                        </span>
-                    </a>
+                <td class="py-[19px] text-right tab:py-3">
+                    <span class="flex items-center gap-2 tab:gap-1">
+                        <i class="icon-arrow-down-title-tr icon-arrow-btn w-6 h-6 flex items-center justify-center border rounded-full text-[6px] transition-s bg-white cursor-pointer"></i>
+                        <a href="<?php the_permalink() ?>" class="title line-clamp-1 text-[13px] max-w-[200px] min-w-[200px] tab:text-[12px] tab:max-w-[140px] tab:min-w-[140px]">
+                            <span class="line-clamp-1">
+                                <?= title_generator($title_custom, 'text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[2px] pb-[1px] leading-[0.7]') ?>
+                            </span>
+                        </a>
+                    </span>
                 </td>
                 <?php
                 foreach ($list_tax_head_table as $key => $value) {
@@ -126,13 +135,17 @@ if (empty($pic_producer)) {
                     if ($value['status'] == 1) {
                         $meta = get_term_meta($list_tax_content_table[$found_key]['term_taxonomy_id'], 'tag_h1', true);
                     }
+                    $taxonomy = $value['taxonomy'];
+                    $result = array_filter($table_feature_archive, function ($item) use ($taxonomy) {
+                        return $item['attr'] === $taxonomy;
+                    });
                 ?>
-                    <td class="td_res" data-title="<?= get_post_by_slug($value['taxonomy']) ?> : "><span class="line-clamp-1 whitespace-nowrap">
+                    <td class="td_res <?= $result ? 'tab:text-[11px]' : 'hidden' ?>" data-title="<?= get_post_by_slug($value['taxonomy']) ?> : "><span class="line-clamp-1 whitespace-nowrap">
                             <?= $found_key !== false ? !empty($meta) ? $meta : $list_tax_content_table[$found_key]['name'] : '' ?>
                         </span>
                     </td>
                 <?php } ?>
-                <td data-title="بروزرسانی : " data-order="<?= $get_price_change_info->latest_date ? strtotime($get_price_change_info->latest_date) : 0 ?>">
+                <td class="tab:hidden" data-title="بروزرسانی : " data-order="<?= $get_price_change_info->latest_date ? strtotime($get_price_change_info->latest_date) : 0 ?>">
                     <div class="flex items-center justify-center gap-3 whitespace-nowrap">
                         <span><?= $get_price_change_info->latest_date ? @get_persian_post_date('H:i', $get_price_change_info->latest_date) : "" ?></span>
                         <span><?= $get_price_change_info->latest_date ? @get_persian_post_date('d . m . Y', $get_price_change_info->latest_date) : "" ?></span>
@@ -148,7 +161,7 @@ if (empty($pic_producer)) {
                         <?php } ?>
                     </div>
                 </td>
-                <td data-title="نوسان : " data-order="<?= $get_price_change_info->price_change == "decrease" ? '-' : '+' ?><?= @$get_price_change_info->percentage_change ?? 0 ?>">
+                <td class="tab:hidden" data-title="نوسان : " data-order="<?= $get_price_change_info->price_change == "decrease" ? '-' : '+' ?><?= @$get_price_change_info->percentage_change ?? 0 ?>">
                     <div class=" flex items-center justify-center gap-3 tab:gap-1">
                         <div class="flex items-center gap-[2px] color tab:hidden">
                             <i class="icon-arrow-top-s text-[6px]"></i>

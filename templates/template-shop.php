@@ -129,14 +129,14 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
                     </div>
                 </div>
                 <div class="list-scroll 2xl:overflow-scroll 2xl:h-[90%]">
-                    <div class="item-fillter-tax rounded-[20px] bg-white border border-[#e8f1f1] mb-4 px-7 2xl:border-0 2xl:px-2 2xl:border-b 2xl:border-[#e0e0e0] 2xl:rounded-[0px] 2xl:mb-0">
+                    <div class="item-fillter-tax item-fillter-tax-producer rounded-[20px] bg-white border border-[#e8f1f1] mb-4 px-7 2xl:border-0 2xl:px-2 2xl:border-b 2xl:border-[#e0e0e0] 2xl:rounded-[0px] 2xl:mb-0">
                         <div class="widget-title flex items-center justify-between cursor-pointer py-4 border-b border-[#eaf3f3] 2xl:py-5 2xl:border-0">
                             <span class='text-[13px] text-[#6c8c8c] font-bold'> کارخانه ها</span>
                             <i class="arrow-fillter icon-arrow-btn text-[#9cb5b5] text-[6px] transition-3s"></i>
                         </div>
                         <ul class="list-filter-item mb-7 mt-8 max-h-[195px] overflow-y-scroll hidden producer-fillter">
                             <li>
-                                <input name="brand_filter" type="radio" id="producer_0" class="hidden" value="0">
+                                <input name="brand_filter" type="radio" id="producer_0" class="hidden" value="0" checked>
                                 <label for="producer_0" class="item line-clamp-1 flex items-center">
                                     <span class="line-clamp-1 text-[12px] text-[#6c8c8c]">همه</span>
                                 </label>

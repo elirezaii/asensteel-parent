@@ -398,7 +398,7 @@ var ArgsDataTable = {
     lengthChange: false,
     info: false,
     pageLength: 8,
-    responsive: true,
+    // responsive: true,
     columnDefs: [
         {
             responsivePriority: 1,
@@ -1528,16 +1528,17 @@ $('input[name=ShowPriceTax]').on('change', function () {
 });
 
 function extractColumnData() {
-    let count = $(".table-product-archive").first().find("thead th.tax-item").length;
+    let count = $(".ItemTableCatLevel:not(.hidden) .table-product-archive").first().find("thead th.tax-item").length;
+    console.log(count);
     if (count >= 5) {
         count = 5;
     }
     for (let item_td = 2; item_td <= count + 1; item_td++) {
         let allValues = [];
         allValues.push("همه");
-        let columnName = $(".table-product-archive").first().find(`thead th:nth-child(${item_td})`).text();
+        let columnName = $(".ItemTableCatLevel:not(.hidden) .table-product-archive").first().find(`thead th:nth-child(${item_td})`).text();
 
-        $('.table-product-archive').each(function () {
+        $('.ItemTableCatLevel:not(.hidden) .table-product-archive').each(function () {
             let $table = $(this);
             let columnIndex = $table.find('thead th:contains("' + columnName + '")').index();
             $table.DataTable().rows().every(function () {
@@ -1554,27 +1555,29 @@ function extractColumnData() {
                 }
             });
         });
+        if (allValues.length > 2) {
 
-        let select = `
+            let select = `
             <div data-item="${item_td}" class="item-fillter-tax item-fillter-tax-special rounded-[20px] bg-white border border-[#e8f1f1] mb-4 px-7 2xl:border-0 2xl:px-2 2xl:border-b 2xl:border-[#e0e0e0] 2xl:rounded-[0px] 2xl:mb-0 ">
                             <div class="widget-title flex items-center justify-between cursor-pointer py-4 border-b border-[#eaf3f3] 2xl:py-5 2xl:border-0">
                                 <span class='text-[13px] text-[#6c8c8c] font-bold'>${columnName}</span>
                                 <i class="arrow-fillter icon-arrow-btn text-[#9cb5b5] text-[6px] transition-3s"></i>
                             </div>
                             <ul class="list-filter-item mb-7 mt-8 max-h-[195px] overflow-y-scroll hidden producer-fillter">`;
-        allValues.map(function (value, key) {
-            select += `<li>
+            allValues.map(function (value, key) {
+                select += `<li>
                             <input name="brand_filter_${item_td}" type="radio" id="producer_${item_td}_${value}" class="hidden" value="${key == 0 ? '0' : value}">
                             <label for="producer_${item_td}_${value}" class="item line-clamp-1 flex items-center">
                                 <span class="line-clamp-1 text-[12px] text-[#6c8c8c]">${value}</span>
                             </label>
                         </li>`;
-        })
+            })
 
-        select += `</ul>
+            select += `</ul>
             </div>`;
 
-        $(".box-list-fillter .list-scroll").append(select);
+            $(".box-list-fillter .list-scroll").append(select);
+        }
 
     }
 }
@@ -1584,22 +1587,26 @@ if ($(".table-product-archive")) {
 }
 
 function filter_last_category(value, columnIndexBox) {
-    $(".ItemTableCatLevel").show()
+    let val_fillter_tax_producer = $(".item-fillter-tax-producer input:checked").val()
+    if (val_fillter_tax_producer == 0) {
+        $(".ItemTableCatLevel").removeClass("hidden")
+    }
+
     if (value != 0) {
-        let columnName = $(".table-product-archive").first().find(`thead th:nth-child(${columnIndexBox})`).text().trim();
+        let columnName = $(".ItemTableCatLevel:not(.hidden) .table-product-archive").first().find(`thead th:nth-child(${columnIndexBox})`).text().trim();
         $('.table-product-archive').each(function () {
             let table = $(this).DataTable();
             let columnIndex = $(this).find(`thead th:contains('${columnName}')`).index();
             table.column(columnIndex).search(value).draw();
             let count = table.rows({ search: 'applied' }).count();
-            if (count == 0) {
-                $(this).parents(".ItemTableCatLevel").hide()
+            if (count == 0 && val_fillter_tax_producer == 0) {
+                $(this).parents(".ItemTableCatLevel").addClass("hidden")
             }
         });
     } else {
         $("input[name='filter_last_res'][value='0']").prop('checked', true);
-        let columnName = $(".table-product-archive").first().find(`thead th:nth-child(${columnIndexBox})`).text().trim();
-        $('.table-product-archive').each(function () {
+        let columnName = $(".ItemTableCatLevel:not(.hidden) .table-product-archive").first().find(`thead th:nth-child(${columnIndexBox})`).text().trim();
+        $('.ItemTableCatLevel:not(.hidden) .table-product-archive').each(function () {
             let table = $(this).DataTable();
             let columnIndex = $(this).find(`thead th:contains('${columnName}')`).index();
             table.column(columnIndex).search('').draw();
@@ -1608,6 +1615,7 @@ function filter_last_category(value, columnIndexBox) {
 }
 
 var list_active = {};
+
 $("body").on('click', '.item-fillter-tax-special li', function (e) {
     e.preventDefault();
     let input_special = $(this).find("input");
@@ -1628,23 +1636,40 @@ $("body").on('click', '.item-fillter-tax-special li', function (e) {
     filter_last_category(selectedValue, columnIndexBox)
 });
 
+
 function show_hidden_item_table(selectedValue) {
     let item = $(`.ItemTableCatLevel[data-producerid='${selectedValue}']`)
     if (item.length) {
-        $(`.ItemTableCatLevel:not([data-producerid='${selectedValue}'])`).hide()
-        $(`.ItemTableCatLevel[data-producerid='${selectedValue}']`).show()
+        $(`.ItemTableCatLevel:not([data-producerid='${selectedValue}'])`).addClass("hidden")
+        $(`.ItemTableCatLevel[data-producerid='${selectedValue}']`).removeClass('hidden')
         let item = $(`.ItemTableCatLevel[data-producerid='${selectedValue}']`)
     } else {
         $("input[name='brand_filter'][value='0']").prop('checked', true);
-        $(`.ItemTableCatLevel`).show()
+        $(`.ItemTableCatLevel`).removeClass('hidden')
     }
 }
 
+var active_producer = 0;
 
-$(".producer-fillter input").on('change', function (e) {
+$("body").on('click', '.item-fillter-tax-producer li', function (e) {
     e.preventDefault();
-    let selectedValue = $(this).val();
-    show_hidden_item_table(selectedValue);
+    list_active = {};
+    let input_special = $(this).find("input");
+    let name = input_special.attr('name');
+    let value = input_special.val().trim();
+    let selectedValue = value;
+    if (active_producer !== value) {
+        input_special.parents(".producer-fillter").find(`input[value='${value}']`).prop('checked', true);
+        active_producer = value;
+        show_hidden_item_table(selectedValue);
+    } else {
+        input_special.parents(".producer-fillter").find("input[value='0']").prop('checked', true);
+        active_producer = 0;
+        show_hidden_item_table(0);
+    }
+
+    $(".item-fillter-tax-special").remove()
+    extractColumnData();
 });
 
 
@@ -2186,10 +2211,17 @@ if ($(".box-input-search-price-notification")) {
     }
 
     var AjaxSearchTimeOut;
+    $(".box-input-search-price-notification input").click(function (e) {
+        e.preventDefault()
+        if ($(".box-input-search-price-notification").length) {
+            $(".box-list-product-price-notification").show()
+        }
+    })
+
     $(".box-input-search-price-notification input").on('keypress keydown keyup', function () {
         let search_word = $(this).val();
+        clearTimeout(AjaxSearchTimeOut);
         if (search_word.length > 3) {
-            clearTimeout(AjaxSearchTimeOut);
             $('.box-input-search-price-notification .search-loading').fadeIn()
             AjaxSearchTimeOut = setTimeout(() => {
                 args = {
@@ -2202,7 +2234,13 @@ if ($(".box-input-search-price-notification")) {
             }, 1000);
         } else {
             $(".box-list-product-price-notification").hide()
+            $('.box-input-search-price-notification .search-loading').fadeOut()
         }
+        if (search_word.length == 0) {
+            $(".box-list-product-price-notification").hide()
+            $('.box-input-search-price-notification .search-loading').fadeOut()
+        }
+
     });
 
 }
@@ -2913,7 +2951,7 @@ $(document).ready(function () {
                         });
                         $("input[name='lat']").val(lat)
                         $("input[name='lng']").val(lng)
-
+                        $('.search-results').hide();
                     });
                     $('.search-results').show();
                 } else {
@@ -2935,12 +2973,12 @@ $(document).ready(function () {
             $('input#search').val('');
             $('.leaflet-container').css('cursor', '');
 
-            if (app.groups.features !== undefined) {
-                app.removeMarkers({
-                    group: app.groups.features.markers
-                });
-            }
-            drawnMarker.clearLayers();
+            // if (app.groups.features !== undefined) {
+            //     app.removeMarkers({
+            //         group: app.groups.features.markers
+            //     });
+            // }
+            // drawnMarker.clearLayers();
         });
 
         //text change event handling
@@ -2957,4 +2995,72 @@ $(document).ready(function () {
             $(".box-list-product-price-notification").fadeOut()
         }
     });
+});
+
+
+
+$("body").on('click', '.table-product-archive tr:not(.dropdowntr) .icon-arrow-down-title-tr', function (e) {
+    let expand = $(this)
+    let item_tr = $(this).parents("tr")
+    let product_id = item_tr.data("id")
+    let product_title = item_tr.data("title")
+    let items_attr = item_tr.find(".td_res")
+    if (!item_tr.hasClass("active")) {
+        if (!item_tr.next(".dropdowntr").length) {
+            item_tr.closest('tr').after(`
+			 <tr class="dropdowntr" data-id="${product_id}" data-title="${product_title}">
+				   <td colspan="100">
+						 <ul class="ulMuiCollapse-root" >
+							${items_attr.map(function () {
+                const title = $(this).data('title');
+                const content = $(this).html();
+                if (content.trim()) {
+                    return `<li>
+										<span class="title">${title}</span>
+										<span class="content">${content}</span>
+										</li>`;
+                }
+            }).get().join('')}
+						 </ul>
+				   </td>
+			 </tr>`)
+            item_tr.addClass("active")
+            item_tr.next('.dropdowntr').show()
+        } else {
+            item_tr.addClass("active")
+            item_tr.next(".dropdowntr").show()
+        }
+
+    } else {
+        item_tr.next(".dropdowntr").remove();
+        item_tr.removeClass("active")
+    }
+});
+
+
+
+$(".section-tab-product .tab-title-o .tab-o").click(function (e) {
+    let id = $(this).data("tab-o")
+    $(this).parents(".section-tab-product").find(`.items-tab-content[data-tabc-o='${id}']`).find(".row-product:first-child .chart-event").click()
+})
+
+
+let inputs = $('.list-code .numeric-input');
+inputs.on('input', function () {
+    const allFilled = inputs.toArray().every(input => $(input).val());
+    if (allFilled) {
+        $(this).parents("form").submit()
+    }
+});
+
+
+$('#newsTicker2').breakingNews({
+    height: 23,
+    direction: 'rtl',
+    fontSize: "default",
+    themeColor: "default",
+    background: "default",
+    borderWidth: 0,
+    direction: "rtl",
+    zIndex: 99999,
 });
