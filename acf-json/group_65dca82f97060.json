@@ -152,7 +152,8 @@
                 "profile": "profile",
                 "pipe": "pipe",
                 "sheet": "sheet",
-                "corner": "corner"
+                "corner": "corner",
+                "girder": "girder"
             },
             "default_value": false,
             "return_format": "value",
@@ -195,5 +196,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1709014749
+    "modified": 1722246138
 }

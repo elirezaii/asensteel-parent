@@ -63,8 +63,9 @@ function create_product_post_type() {
         'has_archive' => true,
         'exclude_from_search' => false,
         'publicly_queryable' => true,
-        'capability_type' => 'post',
+        // 'capability_type' => 'post',
         'show_in_rest' => true,
+        'capability_type' => array('product', 'products'),
     );
 
     // Registering your Custom Post Type
@@ -205,7 +206,7 @@ function add_multi_select_js($taxonomy) {
 
 
 //generate product query index
-function query_product_generator_home($post_type, $per_page, $item) {
+function query_product_generator_home($post_type, $per_page, $item, $best_selling = false) {
     $args = array(
         'post_type'      => $post_type,
         'posts_per_page' => $per_page,
@@ -223,6 +224,10 @@ function query_product_generator_home($post_type, $per_page, $item) {
                 'terms' => $item[$item['type']],
             )
         );
+    }
+    if ($best_selling) {
+        $args['meta_key'] = 'sales_number';
+        $args['orderby'] = 'meta_value_num';
     }
     $query_post = new WP_Query($args);
     return $query_post;
@@ -287,6 +292,7 @@ add_action('admin_init', function () {
 });
 
 function customRoundHalfUp($number) {
+    $number = abs($number);
     $integerPart = floor($number);
     $decimalPart = $number - $integerPart;
 

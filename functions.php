@@ -101,7 +101,6 @@ function ivahid_scripts() {
 }
 add_action('wp_enqueue_scripts', 'ivahid_scripts', 999);
 
-
 add_action('wp_ajax_get_result_search_compare_ajax', 'get_result_search_compare_ajax');
 add_action('wp_ajax_nopriv_get_result_search_compare_ajax', 'get_result_search_compare_ajax');
 
@@ -159,20 +158,55 @@ function get_result_search_compare_ajax() {
     ], $status_code);
 }
 
-
-
-
 function tickets_viewed_admin_count_menu() {
-    $tickets_count = Hsupport_Admin::count_unvisited_ticket();
-    if ($tickets_count != 0) {
-        global $menu;
+    if (class_exists('Hsupport_Admin')) {
+        $tickets_count = Hsupport_Admin::count_unvisited_ticket();
+        if ($tickets_count != 0) {
+            global $menu;
 
-        foreach ($menu as &$menu_item) {
-            if (isset($menu_item[2]) && $menu_item[2] === 'hsupport_all') {
-                $menu_item[0] .= " <span class='awaiting-mod'>{$tickets_count}</span>";
-                break;
+            foreach ($menu as &$menu_item) {
+                if (isset($menu_item[2]) && $menu_item[2] === 'hsupport_all') {
+                    $menu_item[0] .= " <span class='awaiting-mod'>{$tickets_count}</span>";
+                    break;
+                }
             }
         }
     }
 }
 add_action('admin_menu', 'tickets_viewed_admin_count_menu');
+
+
+function create_product_manager_role() {
+    remove_role('product_manager');
+
+    $capabilities = array(
+        'read'                     => true,
+        'edit_product'             => true,
+        'edit_products'            => true,
+        'edit_others_products'     => true,
+        'edit_private_products'    => true,
+        'edit_published_products'  => true,
+        'publish_products'         => true,
+        'delete_product'           => true,
+        'delete_products'          => true,
+        'delete_others_products'   => true,
+        'delete_private_products'  => true,
+        'delete_published_products' => true,
+        'read_product'             => true,
+        'read_private_products'    => true,
+        'manage_product_terms'     => true,
+        'edit_product_terms'       => true,
+        'delete_product_terms'     => true,
+        'assign_product_terms'     => true,
+        'manage_categories'        => true,
+        'delete_attributes'        => true,
+        'edit_attributes'          => true,
+        'edit_others_attributes'   => true,
+        'publish_attributes'       => true,
+        'read_private_attributes'  => true,
+    );
+
+    add_role('product_manager', 'مدیر محصول', $capabilities);
+}
+
+add_action('init', 'create_product_manager_role');

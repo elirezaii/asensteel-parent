@@ -630,6 +630,10 @@ video {
   bottom: 130px;
 }
 
+.bottom-\[174px\] {
+  bottom: 174px;
+}
+
 .bottom-\[85px\] {
   bottom: 85px;
 }
@@ -738,22 +742,6 @@ video {
   top: 100%;
 }
 
-.bottom-\[200\] {
-  bottom: 200;
-}
-
-.bottom-\[200px\] {
-  bottom: 200px;
-}
-
-.bottom-\[176px\] {
-  bottom: 176px;
-}
-
-.bottom-\[174px\] {
-  bottom: 174px;
-}
-
 .z-10 {
   z-index: 10;
 }
@@ -843,6 +831,11 @@ video {
 .mx-\[15px\] {
   margin-left: 15px;
   margin-right: 15px;
+}
+
+.mx-\[2px\] {
+  margin-left: 2px;
+  margin-right: 2px;
 }
 
 .my-3 {
@@ -1150,6 +1143,10 @@ video {
   height: 3rem;
 }
 
+.h-14 {
+  height: 3.5rem;
+}
+
 .h-2 {
   height: 0.5rem;
 }
@@ -1284,10 +1281,6 @@ video {
 
 .h-full {
   height: 100%;
-}
-
-.h-14 {
-  height: 3.5rem;
 }
 
 .max-h-8 {
@@ -2296,10 +2289,6 @@ video {
 
 .rounded-xl {
   border-radius: 0.75rem;
-}
-
-.rounded {
-  border-radius: 0.25rem;
 }
 
 .border {
@@ -3989,6 +3978,11 @@ video {
   color: rgb(119 148 148 / var(--tw-text-opacity));
 }
 
+.text-\[\#789797\] {
+  --tw-text-opacity: 1;
+  color: rgb(120 151 151 / var(--tw-text-opacity));
+}
+
 .text-\[\#799696\] {
   --tw-text-opacity: 1;
   color: rgb(121 150 150 / var(--tw-text-opacity));
@@ -4434,11 +4428,6 @@ video {
   color: rgb(255 255 255 / var(--tw-text-opacity));
 }
 
-.text-\[\#789797\] {
-  --tw-text-opacity: 1;
-  color: rgb(120 151 151 / var(--tw-text-opacity));
-}
-
 .no-underline {
   text-decoration-line: none;
 }
@@ -4619,6 +4608,26 @@ video {
 }
 
 @media (max-width: 1499.98px) {
+  .\32xl\:fixed {
+    position: fixed;
+  }
+
+  .\32xl\:top-0 {
+    top: 0px;
+  }
+
+  .\32xl\:right-0 {
+    right: 0px;
+  }
+
+  .\32xl\:bottom-0 {
+    bottom: 0px;
+  }
+
+  .\32xl\:left-0 {
+    left: 0px;
+  }
+
   .\32xl\:z-\[99999\] {
     z-index: 99999;
   }
@@ -4735,6 +4744,10 @@ video {
   .\32xl\:border-\[\#e0e0e0\] {
     --tw-border-opacity: 1;
     border-color: rgb(224 224 224 / var(--tw-border-opacity));
+  }
+
+  .\32xl\:bg-\[rgba\(0\2c 0\2c 0\2c \.4\)\] {
+    background-color: rgba(0,0,0,.4);
   }
 
   .\32xl\:px-2 {

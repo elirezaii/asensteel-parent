@@ -169,8 +169,10 @@ $table_feature_archive = get_field("table_feature_archive", 'option') ?? [];
                             <span class="text-[10px]">%</span>
                         </div>
                         <div class="flex items-center gap-1 price_difference color">
-                            <span class="text-[17px] tab:text-[13px]"><?= @$get_price_change_info->price_difference ?></span>
-                            <span class="text-[11px] tab:text-[10px]">تـــومـان</span>
+                            <span class="text-[16px] tab:text-[13px]"><?= @$get_price_change_info->price_difference ?></span>
+                            <?php if ($get_price_change_info->price_difference != "ثابت") { ?>
+                                <span class='text-[11px] tab:text-[10px]'>تـــومـان</span>
+                            <?php } ?>
                         </div>
                     </div>
                 </td>

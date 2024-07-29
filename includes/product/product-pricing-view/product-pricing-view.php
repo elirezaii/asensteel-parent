@@ -385,7 +385,7 @@ function add_product_pricing_submenu() {
         'edit.php?post_type=product',
         'جدول قیمت گذاری محصولات',
         'جدول قیمت گذاری',
-        'edit_pages',
+        'edit_products',
         'product_pricing',
         'product_pricing_view'
     );

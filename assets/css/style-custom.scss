@@ -489,10 +489,18 @@ input[type="number"] {
         transition: all 0.3s;
         cursor: pointer;
 
+        img {
+            transition: all 0.3s;
+        }
+
         &:hover {
             background-color: #f6fafa;
             filter: drop-shadow(0px 0px 0px #dce7e7);
             transform: translateY(4px);
+
+            img {
+                scale: 1.15;
+            }
         }
     }
 }
@@ -1368,6 +1376,10 @@ table.product-list {
                 padding: 10px 20px;
             }
         }
+    }
+
+    table.product-list tbody tr:not(.child) td:first-child {
+        padding-right: 7px;
     }
 }
 

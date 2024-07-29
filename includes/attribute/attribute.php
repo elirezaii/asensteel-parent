@@ -42,8 +42,9 @@ function create_attribute_post_type() {
         'has_archive' => true,
         'exclude_from_search' => false,
         'publicly_queryable' => true,
-        'capability_type' => 'post',
+        // 'capability_type' => 'post',
         'show_in_rest' => true,
+        'capability_type' => array('attribute', 'attributes'),
     );
 
     // Registering your Custom Post Type

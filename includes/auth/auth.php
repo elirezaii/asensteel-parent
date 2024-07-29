@@ -289,13 +289,16 @@ add_action("wp_ajax_nopriv_{$send_code_again}", 'send_code_again');
 
 
 //filter & action
-function restrict_wp_admin() {
-    if (is_admin() && is_user_logged_in() && !current_user_can('administrator') && !(defined('DOING_AJAX') && DOING_AJAX)) {
-        wp_redirect(home_url() . "/my-account");
-        exit;
-    }
-}
-add_action('init', 'restrict_wp_admin');
+// function restrict_wp_admin() {
+//     if (is_admin() && is_user_logged_in() && !current_user_can('administrator') && !(defined('DOING_AJAX') && DOING_AJAX)) {
+//         $user = wp_get_current_user();
+//         if (in_array('subscriber', (array) $user->roles)) {
+//             wp_redirect(home_url() . "/my-account");
+//             exit;
+//         }
+//     }
+// }
+// add_action('init', 'restrict_wp_admin');
 
 
 add_filter('show_admin_bar', 'hide_admin_bar_for_subscribers');

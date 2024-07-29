@@ -11,8 +11,8 @@ if (empty($formula))
 $list_select = get_list_calculate_weight()[$formula];
 if ($list_select['items']) {
 ?>
-    <div class="fixed top-0 right-0 bottom-0 left-0 bg-[rgba(0,0,0,.4)] z-[70] hidden weight-table-content">
-        <div class="pt-5 weight-table weight-details" data-formula="<?= @esc_attr($list_select['formula']) ?>">
+    <div class="2xl:fixed 2xl:top-0 2xl:right-0 2xl:bottom-0 2xl:left-0 2xl:bg-[rgba(0,0,0,.4)] z-[70] 2xl:hidden weight-table-content">
+        <div class="pt-5 weight-table weight-details" data-formula="<?= @esc_attr($list_select['formula']) ?>" data-formula-name="<?= @esc_attr($formula) ?>">
             <?php if (isset($list_select['title']) && !empty($list_select['title'])) { ?>
                 <div class="flex items-center justify-between mb-7 head-weight-table cursor-pointer">
                     <div class="flex items-center gap-4">
@@ -28,7 +28,7 @@ if ($list_select['items']) {
                     <div class="w-full item-symbol" data-symbol="<?= @esc_attr($item['symbol']) ?>">
                         <div class="border border-[#e8f1f1] rounded-[20px] px-6 flex items-center gap-5 2xl:rounded-xl">
                             <span class='text-[13px] text-[#6c8c8c] font-bold'><?= @esc_attr($item['name']) ?></span>
-                            <input placeholder="<?= @esc_attr($item['placeholder']) ?>" type="text" class="weight-table__field-input grow max-w-[40%] text-[18px] text-[#6c8c8c] font-bold bg-transparent py-[17px] text-left focus:outline-none mr-auto 2xl:py-2">
+                            <input placeholder="<?= @esc_attr($item['placeholder']) ?>" value="<?= @esc_attr($item['value']) ?>" type="text" class="weight-table__field-input grow max-w-[40%] text-[18px] text-[#6c8c8c] font-bold bg-transparent py-[17px] text-left focus:outline-none mr-auto 2xl:py-2" <?= isset($item['disabled']) && $item['disabled'] ? 'disabled' : '' ?>>
                             <?php if (isset($item['next']) && !empty($item['next'])) { ?>
                                 <span class='text-[12px] text-[#94b4b4] font-bold'><?= @esc_attr($item['next']) ?></span>
                             <?php } ?>

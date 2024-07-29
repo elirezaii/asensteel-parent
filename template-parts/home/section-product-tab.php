@@ -40,14 +40,7 @@ $list = get_sub_field("list_tab");
     </div>
     <div class="tab-content">
         <?php foreach ($list as $key => $value) {
-            $args = array(
-                'post_type'      => 'product',
-                'posts_per_page' => -1,
-                'order'          => 'DESC',
-                'post_status'    => 'publish',
-                'post__in' => $value['list_product']
-            );
-            $query_post = new WP_Query($args);
+            $query_post = query_product_generator_home("product", 5, $value, true);
             if ($query_post->have_posts()) {
         ?>
 

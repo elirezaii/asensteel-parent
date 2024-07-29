@@ -1720,8 +1720,8 @@
                             "return_format": "array"
                         },
                         {
-                            "key": "field_66a509d109258",
-                            "label": "لیست تب",
+                            "key": "field_66a774f24b782",
+                            "label": "لیست تب ها",
                             "name": "list_tab",
                             "aria-label": "",
                             "type": "repeater",
@@ -1741,8 +1741,8 @@
                             "rows_per_page": 20,
                             "sub_fields": [
                                 {
-                                    "key": "field_66a509df09259",
-                                    "label": "تب",
+                                    "key": "field_66a774f24b78a",
+                                    "label": "عنوان تب",
                                     "name": "tab",
                                     "aria-label": "",
                                     "type": "text",
@@ -1759,14 +1759,14 @@
                                     "placeholder": "",
                                     "prepend": "",
                                     "append": "",
-                                    "parent_repeater": "field_66a509d109258"
+                                    "parent_repeater": "field_66a774f24b782"
                                 },
                                 {
-                                    "key": "field_66a509ec0925a",
-                                    "label": "لیست محصولات",
-                                    "name": "list_product",
+                                    "key": "field_66a774f24b78b",
+                                    "label": "نوع",
+                                    "name": "type",
                                     "aria-label": "",
-                                    "type": "post_object",
+                                    "type": "select",
                                     "instructions": "",
                                     "required": 0,
                                     "conditional_logic": 0,
@@ -1775,18 +1775,129 @@
                                         "class": "",
                                         "id": ""
                                     },
+                                    "choices": {
+                                        "selected": "انتخابی",
+                                        "product_category": "دسته بندی",
+                                        "product_producer": "تولید کننده"
+                                    },
+                                    "default_value": "product_category",
+                                    "return_format": "value",
+                                    "multiple": 0,
+                                    "allow_null": 0,
+                                    "ui": 0,
+                                    "ajax": 0,
+                                    "placeholder": "",
+                                    "parent_repeater": "field_66a774f24b782"
+                                },
+                                {
+                                    "key": "field_66a774f34b78c",
+                                    "label": "انتخابی",
+                                    "name": "selected",
+                                    "aria-label": "",
+                                    "type": "relationship",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": [
+                                        [
+                                            {
+                                                "field": "field_66a774f24b78b",
+                                                "operator": "==",
+                                                "value": "selected"
+                                            }
+                                        ]
+                                    ],
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
                                     "post_type": [
                                         "product"
                                     ],
-                                    "post_status": "",
+                                    "post_status": [
+                                        "publish"
+                                    ],
                                     "taxonomy": "",
+                                    "filters": [
+                                        "search",
+                                        "post_type",
+                                        "taxonomy"
+                                    ],
                                     "return_format": "id",
-                                    "multiple": 1,
+                                    "min": "",
+                                    "max": "",
+                                    "elements": "",
+                                    "bidirectional": 0,
+                                    "bidirectional_target": [],
+                                    "parent_repeater": "field_66a774f24b782"
+                                },
+                                {
+                                    "key": "field_66a774f34b78d",
+                                    "label": "تولید کننده",
+                                    "name": "product_producer",
+                                    "aria-label": "",
+                                    "type": "taxonomy",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": [
+                                        [
+                                            {
+                                                "field": "field_66a774f24b78b",
+                                                "operator": "==",
+                                                "value": "product_producer"
+                                            }
+                                        ]
+                                    ],
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "taxonomy": "product_producer",
+                                    "add_term": 1,
+                                    "save_terms": 0,
+                                    "load_terms": 0,
+                                    "return_format": "id",
+                                    "field_type": "multi_select",
                                     "allow_null": 0,
                                     "bidirectional": 0,
-                                    "ui": 1,
+                                    "multiple": 0,
                                     "bidirectional_target": [],
-                                    "parent_repeater": "field_66a509d109258"
+                                    "parent_repeater": "field_66a774f24b782"
+                                },
+                                {
+                                    "key": "field_66a774f34b78e",
+                                    "label": "دسته بندی",
+                                    "name": "product_category",
+                                    "aria-label": "",
+                                    "type": "taxonomy",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": [
+                                        [
+                                            {
+                                                "field": "field_66a774f24b78b",
+                                                "operator": "==",
+                                                "value": "product_category"
+                                            }
+                                        ]
+                                    ],
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "taxonomy": "product_category",
+                                    "add_term": 1,
+                                    "save_terms": 0,
+                                    "load_terms": 0,
+                                    "return_format": "id",
+                                    "field_type": "multi_select",
+                                    "allow_null": 0,
+                                    "bidirectional": 0,
+                                    "multiple": 0,
+                                    "bidirectional_target": [],
+                                    "parent_repeater": "field_66a774f24b782"
                                 }
                             ]
                         }
@@ -1825,5 +1936,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1722116364
+    "modified": 1722250522
 }

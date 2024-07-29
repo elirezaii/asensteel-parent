@@ -1696,13 +1696,40 @@ function naiveRound(num, decimalPlaces = 0) {
 function calc_weight(ele) {
     let weight_table = ele;
     let formula = weight_table.attr("data-formula");
+    let formula_name = weight_table.attr("data-formula-name");
 
     let result = 1;
+    const girder_list = {
+        "8": "6",
+        "10": "8",
+        "12": "10.4",
+        "14": "12.9",
+        "16": "15.8",
+        "18": "18.8",
+        "20": "22.4",
+        "22": "26.2",
+        "24": "30.7",
+        "27": "36.1",
+        "30": "42.2",
+        "33": "49.16",
+        "36": "57.16",
+        "40": "66.33",
+        "45": "77.66",
+        "50": "90.75",
+        "55": "106",
+        "60": "122"
+    };
+
     weight_table.find(".item-symbol[data-symbol]").each(function () {
         let symbol = $(this).attr("data-symbol");
         let val = parseFloat($(this).find("input").val());
+        if (formula_name == 'girder' && symbol == 'a') {
+            val = girder_list[val]
+        }
         formula = formula.replaceAll(symbol, val);
     });
+
+
     result = eval(formula);
     result = naiveRound(result, 3);
     if (isNaN(result)) {
@@ -2001,6 +2028,7 @@ $("body").on("click", '.openPoupupAddToCart', function () {
         poupup.attr("data-price", price)
         price = parseFloat(price)
         poupup.find(".per_unit").text(price.toLocaleString())
+        poupup.find("input").val(1)
 
         if (description.length) {
             poupup.find(".description").text(description)
@@ -2984,8 +3012,6 @@ $(document).ready(function () {
     });
 });
 
-
-
 $("body").on('click', '.table-product-archive tr:not(.dropdowntr) .icon-arrow-down-title-tr', function (e) {
     let expand = $(this)
     let item_tr = $(this).parents("tr")
@@ -3024,13 +3050,18 @@ $("body").on('click', '.table-product-archive tr:not(.dropdowntr) .icon-arrow-do
     }
 });
 
-
-
+var tab_index_product;
 $(".section-tab-product .tab-title-o .tab-o").click(function (e) {
-    let id = $(this).data("tab-o")
-    $(this).parents(".section-tab-product").find(`.items-tab-content[data-tabc-o='${id}']`).find(".row-product:first-child .chart-event").click()
+    clearInterval(tab_index_product)
+    tab_index_product = setTimeout(() => {
+        let id = $(this).data("tab-o")
+        $(this).parents(".section-tab-product").find(`.items-tab-content[data-tabc-o='${id}']`).find(".row-product:first-child .chart-event").click()
+    }, 1000);
 })
 
+$(".section-tab-product .tab-title-o .tab-o").hover(function (e) {
+    $(this).click()
+})
 
 let inputs = $('.list-code .numeric-input');
 inputs.on('input', function () {
@@ -3039,7 +3070,6 @@ inputs.on('input', function () {
         $(this).parents("form").submit()
     }
 });
-
 
 $('#newsTicker2').breakingNews({
     height: 23,
@@ -3071,3 +3101,6 @@ $(".head-weight-table").click(function () {
         500
     );
 });
+
+
+

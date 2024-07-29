@@ -50,7 +50,7 @@ $first_in_chart = null;
                     <?php foreach ($list as $key => $value) {
                         $query_post = query_product_generator_home("product", 5, $value);
                         $post_first = $query_post->posts[0]->ID;
-                        $list_tax_head_table = get_terms_except_product($post_first, ['product_producer','product_category', 'product_unit_sale']);
+                        $list_tax_head_table = get_terms_except_product($post_first, ['product_producer', 'product_category', 'product_unit_sale']);
                         if ($key == 0) {
                             $first_in_chart = $post_first;
                         }
@@ -91,7 +91,7 @@ $first_in_chart = null;
                                     <tbody>
                                         <?php while ($query_post->have_posts()) {
                                             $query_post->the_post();
-                                            $list_tax_content_table = get_terms_except_product(get_the_ID(), ['product_producer','product_category', 'product_unit_sale']);
+                                            $list_tax_content_table = get_terms_except_product(get_the_ID(), ['product_producer', 'product_category', 'product_unit_sale']);
                                             $get_price_change_info = get_price_change_info(get_the_ID());
                                             $list_unit_product = get_field("list_unit_product");
                                             $description_unit = get_field("description_unit");
@@ -102,12 +102,16 @@ $first_in_chart = null;
                                                     $list_unit_product[$key]["name"] = get_term($value['unit'])->name;
                                                 }
                                             }
+                                            $title_custom = get_field("title_custom");
+                                            if (empty($title_custom)) {
+                                                $title_custom = get_the_title();
+                                            }
                                         ?>
                                             <tr class="text-[13px] text-[#233564] font-bold text-center row-product item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>">
                                                 <td class="py-[19px] text-right tab:py-4">
                                                     <a href="<?php the_permalink() ?>" class="title line-clamp-1 text-[13px] max-w-[140px] min-w-[110px] tab:text-[12px]">
                                                         <span class="line-clamp-1">
-                                                            <?= title_generator(get_the_title(), 'text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[2px] pb-[1px] leading-[0.7]') ?>
+                                                            <?= title_generator($title_custom, 'text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[3px] pb-[1px] leading-[0.7] mx-[2px]') ?>
                                                         </span>
                                                     </a>
                                                 </td>
@@ -145,12 +149,14 @@ $first_in_chart = null;
                                                         <?php if ($get_price_change_info->percentage_change != 0) { ?>
                                                             <div class="flex items-center gap-[2px] color tab:hidden">
                                                                 <i class="icon-arrow-top-s text-[6px]"></i>
-                                                                <span class="text-[17px] tab:text-[13px]"><?= @$get_price_change_info->percentage_change ?></span>
+                                                                <span class="text-[16px] tab:text-[13px]"><?= @$get_price_change_info->percentage_change ?></span>
                                                                 <span class="text-[10px]">%</span>
                                                             </div>
                                                             <div class="flex items-center gap-1 price_difference color">
-                                                                <span class="text-[17px] tab:text-[13px]"><?= @$get_price_change_info->price_difference ?></span>
-                                                                <span class="text-[11px] tab:text-[10px]">تـــومـان</span>
+                                                                <span class="text-[16px] tab:text-[13px]"><?= @$get_price_change_info->price_difference ?></span>
+                                                                <?php if ($get_price_change_info->price_difference != "ثابت") { ?>
+                                                                    <span class='text-[11px] tab:text-[10px]'>تـــومـان</span>
+                                                                <?php } ?>
                                                             </div>
                                                         <?php } else { ?>
                                                             <span class="text-[13px] text-[#acb6bd]">ثابت</span>

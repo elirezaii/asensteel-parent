@@ -220,6 +220,7 @@ function get_list_calculate_weight() {
                     'next' => '',
                     'placeholder' => '2',
                     'symbol' => 'c',
+                    'value' => 1,
                 ],
             ]
         ],
@@ -256,6 +257,7 @@ function get_list_calculate_weight() {
                     'next' => '',
                     'placeholder' => '2',
                     'symbol' => 'd',
+                    'value' => 1,
                 ],
             ]
         ],
@@ -286,6 +288,7 @@ function get_list_calculate_weight() {
                     'next' => '',
                     'placeholder' => '2',
                     'symbol' => 'd',
+                    'value' => 1,
                 ],
             ]
         ],
@@ -316,6 +319,7 @@ function get_list_calculate_weight() {
                     'next' => '',
                     'placeholder' => '2',
                     'symbol' => 'd',
+                    'value' => 1,
                 ],
             ]
         ],
@@ -346,12 +350,13 @@ function get_list_calculate_weight() {
                     'next' => '',
                     'placeholder' => '2',
                     'symbol' => 'd',
+                    'value' => 1,
                 ],
             ]
         ],
         'girder' => [
             'title' => 'محاسبه وزن تیرآهن',
-            'formula' => 'a*b',
+            'formula' => 'a*b*c',
             'items' => [
                 'product_size' => [
                     'name' => 'سایز',
@@ -363,12 +368,15 @@ function get_list_calculate_weight() {
                     'next' => 'متر',
                     'placeholder' => '12',
                     'symbol' => 'b',
+                    'value' => 12,
+                    'disabled' => true
                 ],
                 'product_count' => [
                     'name' => 'تعداد',
                     'next' => '',
                     'placeholder' => '2',
                     'symbol' => 'c',
+                    'value' => 1,
                 ],
             ]
         ],
