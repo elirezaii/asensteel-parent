@@ -22,7 +22,7 @@ $expert_post_type = get_field('expert_post_type', 'user_' . $value);
                     if ($term->name && $key < 1) {
                 ?>
                         <li>
-                            <a href="<?= get_term_link($item) ?>" class='text-[12px] text-[#839f9f] font-bold line-clamp-1'><?= @esc_attr($term->name); ?></a>
+                            <a href="<?= get_term_link($item) ?>" class='text-[13px] text-[#839f9f] font-bold line-clamp-1'><?= @esc_attr($term->name); ?></a>
                         </li>
                 <?php }
                 } ?>
@@ -32,7 +32,7 @@ $expert_post_type = get_field('expert_post_type', 'user_' . $value);
             <?= @title_generator($phone_number['title']) ?>
         </a>
         <a href="<?= @esc_attr($internal_number['url']) ?>" rel="nofollow" class='text-[17px] text-[#ffffff] font-bold bg-[#29cd8d] rounded-md flex items-center justify-between px-1 min-w-[83px] leading-[1] pt-[3px] pb-[2px] shadow-[0px_11px_11px_-9px_#29cd8d] <?= is_singular() ? "bg-[#0af399]" : "bg-[#29cd8d]" ?>'>
-            <span class='text-[11px]'>داخلی</span>
+            <span class='text-[12px]'>داخلی</span>
             <span><?= @esc_attr($internal_number['title']) ?></span>
         </a>
     </div>

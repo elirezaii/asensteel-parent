@@ -24,16 +24,16 @@ $query_orders = new WP_Query($args);
     <div class="flex items-center gap-10 border-b border-[#d5e6e6] mx-9 pb-10 a-md:flex-col a-md:gap-3 tab:pb-3 tab:m-0">
         <span class='text-[17px] text-[#6d8c8c] font-bold a-md:text-[14px]'>لیست سفارش ها</span>
         <div class="select-vip panel-select">
-            <div class="select-onclick hidden flex items-center justify-between text-[13px] px-5 py-5 border rounded-lg">
-                <span class="text text-[13px] text-[#6c8c8c] font-bold">همه</span>
+            <div class="select-onclick hidden flex items-center justify-between text-[14px] px-5 py-5 border rounded-lg">
+                <span class="text text-[14px] text-[#6c8c8c] font-bold">همه</span>
                 <i class="icon-arrow-btn text-[7px] text-[#233564]"></i>
             </div>
             <?php if (isset($get_list_order_status) && !empty($get_list_order_status)) { ?>
                 <ul class="tab-title-select panel-order flex items-center">
-                    <li><a class='item item-css text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $post_status == 'all' ? "active" : '' ?>' href="<?= add_query_arg('post_status', 'all', home_url() . "/my-account/orders") ?>"><?= @$value['label'] ?>همه</a></li>
+                    <li><a class='item item-css text-[14px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $post_status == 'all' ? "active" : '' ?>' href="<?= add_query_arg('post_status', 'all', home_url() . "/my-account/orders") ?>"><?= @$value['label'] ?>همه</a></li>
                     <?php foreach ($get_list_order_status as $key => $value) {
                     ?>
-                        <li><a class='item item-css text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $post_status == $value['name'] ? "active" : '' ?>' href="<?= add_query_arg('post_status', $value['name'], home_url() . "/my-account/orders") ?>"><?= @$value['label'] ?></a></li>
+                        <li><a class='item item-css text-[14px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $post_status == $value['name'] ? "active" : '' ?>' href="<?= add_query_arg('post_status', $value['name'], home_url() . "/my-account/orders") ?>"><?= @$value['label'] ?></a></li>
                     <?php } ?>
                 </ul>
             <?php } ?>
@@ -43,7 +43,7 @@ $query_orders = new WP_Query($args);
         <div class="px-10 tab:px-0">
             <table class="w-full table-order-panel product-list mb-8" style="width: 100%;">
                 <thead>
-                    <tr class='text-[13px] text-[#86a4a4] font-bold'>
+                    <tr class='text-[14px] text-[#86a4a4] font-bold'>
                         <th class="py-7 whitespace-nowrap tab:py-6">
                             شماره سفارش
                         </th>
@@ -87,7 +87,7 @@ $query_orders = new WP_Query($args);
                             <td>
                                 <div class="flex items-center gap-1">
                                     <ins class='text-[15px] text-[#233564] font-bold no-underline'><?= @number_format($total_order) ?></ins>
-                                    <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
+                                    <span class='text-[13px] text-[#233564] font-bold'>تومان</span>
                                 </div>
                             </td>
                             <td class='text-[15px] text-[#233564] font-bold'>
@@ -109,7 +109,7 @@ $query_orders = new WP_Query($args);
         wp_reset_query();
         wp_reset_postdata();
     } else { ?>
-        <span class="text-[13px] text-[#f03147] font-bold text-center flex justify-center p-5 pt-7">هیچ سفارشی وجود ندارد</span>
+        <span class="text-[14px] text-[#f03147] font-bold text-center flex justify-center p-5 pt-7">هیچ سفارشی وجود ندارد</span>
     <?php } ?>
     <?= custom_pagination($query_orders, 'pagination-wrap-panel mx-9 tab:mx-0', true) ?>
 </div>

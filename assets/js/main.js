@@ -1560,7 +1560,7 @@ function extractColumnData() {
             let select = `
             <div data-item="${item_td}" class="item-fillter-tax item-fillter-tax-special rounded-[20px] bg-white border border-[#e8f1f1] mb-4 px-7 2xl:border-0 2xl:px-2 2xl:border-b 2xl:border-[#e0e0e0] 2xl:rounded-[0px] 2xl:mb-0 ">
                             <div class="widget-title flex items-center justify-between cursor-pointer py-4 border-b border-[#eaf3f3] 2xl:py-5 2xl:border-0">
-                                <span class='text-[13px] text-[#6c8c8c] font-bold'>${columnName}</span>
+                                <span class='text-[14px] text-[#6c8c8c] font-bold'>${columnName}</span>
                                 <i class="arrow-fillter icon-arrow-btn text-[#9cb5b5] text-[6px] transition-3s"></i>
                             </div>
                             <ul class="list-filter-item mb-7 mt-8 max-h-[195px] overflow-y-scroll hidden producer-fillter">`;
@@ -1568,7 +1568,7 @@ function extractColumnData() {
                 select += `<li>
                             <input name="brand_filter_${item_td}" type="radio" id="producer_${item_td}_${value}" class="hidden" value="${key == 0 ? '0' : value}">
                             <label for="producer_${item_td}_${value}" class="item line-clamp-1 flex items-center">
-                                <span class="line-clamp-1 text-[12px] text-[#6c8c8c]">${value}</span>
+                                <span class="line-clamp-1 text-[13px] text-[#6c8c8c]">${value}</span>
                             </label>
                         </li>`;
             })
@@ -2594,7 +2594,7 @@ if ($("input[name=originId]").length) {
                 select.empty()
                 $.map(data.data, function (elementOrValue, indexOrKey) {
                     select.append(`
-                        <li class="item tab text-[13px] text-[#233564] font-bold px-4 cursor-pointer" data-id="${elementOrValue.originId}" data-name="${elementOrValue.name}">
+                        <li class="item tab text-[14px] text-[#233564] font-bold px-4 cursor-pointer" data-id="${elementOrValue.originId}" data-name="${elementOrValue.name}">
                             ${elementOrValue.name}
                         </li>
                     `);
@@ -2720,7 +2720,7 @@ $(".open_barcode_poupup").click(function name(params) {
         <div class="box-poupup barcode active">
             <div class="flex items-center justify-between pb-8 cursor-pointer close-action-box-barcode a-md:pb-4">
                 <span class='text-[14px] text-[#779494] font-bold'>بستن</span>
-                <i class="icon-close text-[11px] text-[#f23248] w-9 h-9 rounded-xl bg-white flex items-center justify-center"></i>
+                <i class="icon-close text-[12px] text-[#f23248] w-9 h-9 rounded-xl bg-white flex items-center justify-center"></i>
             </div>
             <div class="">
                 <img src="${img}" alt="barcode" class="w-36 h-36 object-contain m-auto">
@@ -3104,3 +3104,26 @@ $(".head-weight-table").click(function () {
 
 
 
+
+$(".box-header-sticky").ready(function () {
+    $(".box-header-sticky").ready(function () {
+        $(document).scroll(function () {
+            let scrollTop = $(document).scrollTop();
+            let box_search_sticky = $(".box-header-sticky");
+            let header_top = $(".header-top");
+
+
+            if (scrollTop > header_top.height()) {
+                if (!box_search_sticky.hasClass("sticky")) {
+                    $(".box-header-sticky").addClass("sticky");
+                    $(".box-menu-absolute").addClass("menu-sticky");
+                }
+            } else {
+                if (box_search_sticky.hasClass("sticky")) {
+                    $(".box-header-sticky").removeClass("sticky");
+                    $(".box-menu-absolute").removeClass("menu-sticky");
+                }
+            }
+        });
+    });
+})

@@ -18,9 +18,9 @@ $time_back_404 = get_field("time_back_404", "option");
                 <div class="flex flex-col">
                     <span class='text-[15px] text-[#476565] font-bold'>متــاسفانه چیــزی که دنبـــالش بــودید پیـــــدا نشد</span>
                     <?php if (isset($time_back_404) && !empty($time_back_404)) { ?>
-                        <span class='text-[13px] text-[#476565] font-bold'>تا <span class='text-[24px] text-[#f23248] font-bold mx-2 counter-timer' data-time="<?= @esc_attr($time_back_404) ?>"><?= @esc_attr($time_back_404) ?></span> ثاینه دیگر به صورت اتوماتک میریم صفحه نخست</span>
+                        <span class='text-[14px] text-[#476565] font-bold'>تا <span class='text-[24px] text-[#f23248] font-bold mx-2 counter-timer' data-time="<?= @esc_attr($time_back_404) ?>"><?= @esc_attr($time_back_404) ?></span> ثاینه دیگر به صورت اتوماتک میریم صفحه نخست</span>
                     <?php } else { ?>
-                        <span class='text-[13px] text-[#476565] font-bold mt-2 block'>جهت بازگشت به صفحه اصلی<a href="<?= home_url() ?>" class='text-[13px] text-[#f23248] font-bold mx-2'>کلیک</a>کنید</span>
+                        <span class='text-[14px] text-[#476565] font-bold mt-2 block'>جهت بازگشت به صفحه اصلی<a href="<?= home_url() ?>" class='text-[14px] text-[#f23248] font-bold mx-2'>کلیک</a>کنید</span>
                     <?php } ?>
                 </div>
                 <div class="list-access-404 flex items-stretch gap-2">
@@ -51,12 +51,12 @@ $time_back_404 = get_field("time_back_404", "option");
                             ?>
                                 <div class="swiper-slide w-max pl-[30px] border-l border-[#d9e3e3]">
                                     <div class="item flex items-center gap-2 item-navasan <?= @$get_price_change_info->price_change ?>">
-                                        <a href="<?= get_the_permalink($item->product_id) ?>" class='text-[13px] text-[#92a6a6] font-bold'>
+                                        <a href="<?= get_the_permalink($item->product_id) ?>" class='text-[14px] text-[#92a6a6] font-bold'>
                                             <?= @title_generator($item->post_title, 'rounded-md bg-[#9eb0b0] text-[14px] text-[#cedede] px-2 mx-2')  ?>
                                         </a>
                                         <div class="flex items-center gap-1">
                                             <ins class="text-[15px] text-[#92a6a6] font-bold no-underline"><?= @number_format($get_price_change_info->latest_price) ?></ins>
-                                            <span class="text-[11px] text-[#92a6a6] font-bold">تومان</span>
+                                            <span class="text-[12px] text-[#92a6a6] font-bold">تومان</span>
                                         </div>
                                         <div class="bg text-[#ffffff] rounded-md px-1 leading-[1] flex items-center gap-[2px]  pt-[2px]">
                                             <i class="icon-arrow-top-s text-[5px]"></i>

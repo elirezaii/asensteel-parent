@@ -13,7 +13,7 @@ $term = get_first_taxonomy_term(get_the_ID(), 'category');
             <i class="icon-bookmark text-[14px] text-[#233564]"></i>
         </span>
         <?php if (isset($term) && !empty($term)) { ?>
-            <a href="<?= get_term_link($term) ?>" class="flex items-center gap-2 bg-[#dcf0e8] rounded-lg text-[12px] text-[#2a5243] px-3">
+            <a href="<?= get_term_link($term) ?>" class="flex items-center gap-2 bg-[#dcf0e8] rounded-lg text-[13px] text-[#2a5243] px-3">
                 <i class="icon-folder1"></i>
                 <span class="line-clamp-1"><?= @esc_attr($term->name) ?></span>
             </a>

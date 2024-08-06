@@ -14,7 +14,7 @@ $rate_expert = get_field("rate_expert") ?? 5;
                     </span>
                     <ul class="list-success-single flex flex-col gap-3">
                         <?php foreach ($advantages as $key => $value) { ?>
-                            <li class='text-[13px] text-[#6e8e8e] font-bold'>
+                            <li class='text-[14px] text-[#6e8e8e] font-bold'>
                                 <i class="icon-tik text-[8px] text-[#29cd8d] ml-4"></i>
                                 <span><?= @esc_attr($value['item']) ?></span>
                             </li>
@@ -28,7 +28,7 @@ $rate_expert = get_field("rate_expert") ?? 5;
                 </span>
                 <ul class="list-success-single flex flex-col gap-3">
                     <?php foreach ($advantages as $key => $value) { ?>
-                        <li class='text-[13px] text-[#6e8e8e] font-bold'>
+                        <li class='text-[14px] text-[#6e8e8e] font-bold'>
                             <i class="icon-close text-[8px] text-[#e73636] ml-4"></i>
                             <span>
                                 <?= @esc_attr($value['item']) ?>
@@ -51,11 +51,11 @@ $rate_expert = get_field("rate_expert") ?? 5;
                         <ins class="text-[16px] text-[#233564] font-bold leading-[1]">5</ins>
                         /
                         <ins class="text-[30px] text-[#233564] font-bold leading-[1] tab:text-[24px]"><?= @esc_attr($rate_expert) ?></ins>
-                        <i class="icon-menu2 text-[13px] text-[#ff6600] mr-3"></i>
+                        <i class="icon-menu2 text-[14px] text-[#ff6600] mr-3"></i>
                     </div>
                 </div>
             </div>
-            <div class='text-[13px] text-[#6e8e8e] font-bold leading-[2.2] text-justify tab:leading-[2]'>
+            <div class='text-[14px] text-[#6e8e8e] font-bold leading-[2.2] text-justify tab:leading-[2]'>
                 <?= @esc_attr($description_expert) ?>
             </div>
         </div>

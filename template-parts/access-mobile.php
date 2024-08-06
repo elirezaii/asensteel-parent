@@ -14,8 +14,8 @@ $call_mobile = get_field("call_mobile", 'option');
                         <?= @wp_get_attachment_image($call_mobile['pic'], 'full', false, ['class' => 'object-contain rounded-full not-lazy-load-vip']) ?>
                     </span>
                 <?php } ?>
-                <span class='text-[11px] text-[#233564] font-bold mt-auto leading-[1]'><?= @esc_attr($call_mobile['title']) ?></span>
-                <span class='text-[12px] text-[#233564] font-bold leading-[1]'><?= @esc_attr($call_mobile['call']['title']) ?></span>
+                <span class='text-[12px] text-[#233564] font-bold mt-auto leading-[1]'><?= @esc_attr($call_mobile['title']) ?></span>
+                <span class='text-[13px] text-[#233564] font-bold leading-[1]'><?= @esc_attr($call_mobile['call']['title']) ?></span>
             </a>
         <?php } ?>
         <a href="<?= home_url() . "/my-account" ?>" class="flex flex-col gap-3 items-center justify-center cursor-pointer">

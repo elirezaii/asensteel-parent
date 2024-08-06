@@ -26,7 +26,7 @@ function mytheme_comment($comment, $args, $depth) {
                     <?= get_avatar($comment, 50, '', '', ['class' => 'min-w-[45px] max-w-[45px] h-[45px] object-cover overflow-hidden rounded-[15px]']) ?>
                 </div>
                 <div class="w-full">
-                    <div class="text-[13px] text-[#5f7d7d] font-bold leading-[2.4] mb-9 a-sm:text-[12px] a-sm:leading-[2] a-sm:mb-4">
+                    <div class="text-[14px] text-[#5f7d7d] font-bold leading-[2.4] mb-9 a-sm:text-[13px] a-sm:leading-[2] a-sm:mb-4">
                         <?php comment_text(); ?>
                     </div>
                     <div class="flex flex-wrap items-center gap-7 a-sm:gap-5 CommentLike w-full" data-id="<?= comment_ID() ?>">
@@ -41,7 +41,7 @@ function mytheme_comment($comment, $args, $depth) {
                                 $args,
                                 array(
                                     'reply_text' => '<span>
-                            <span class="text-[11px] text-[#4c6a6a] font-bold rounded-[6px] bg-[#dae8e8] px-4 py-1 transition-3s hover:bg-[#29cd8d] hover:text-white">
+                            <span class="text-[12px] text-[#4c6a6a] font-bold rounded-[6px] bg-[#dae8e8] px-4 py-1 transition-3s hover:bg-[#29cd8d] hover:text-white">
                                 پاسخ به این پیام
                             </span>
                         </span>',
@@ -51,7 +51,7 @@ function mytheme_comment($comment, $args, $depth) {
                                 )
                             )
                         ); ?>
-                        <span class='text-[13px] text-[#85a2a2] font-bold'>
+                        <span class='text-[14px] text-[#85a2a2] font-bold'>
                             <?= @esc_attr($comment->comment_author) ?>
                         </span>
                         <span class='text-[14px] text-[#85a2a2] font-bold'>
@@ -62,7 +62,7 @@ function mytheme_comment($comment, $args, $depth) {
                             $rating = get_comment_meta($comment->comment_ID, 'rating', true);
                         ?>
                             <div class="box-rating-comment flex items-center gap-4 justify-between mr-auto">
-                                <span class="text-[12px] text-[#85a2a2] font-bold">امتیاز من به کارشناس</span>
+                                <span class="text-[13px] text-[#85a2a2] font-bold">امتیاز من به کارشناس</span>
                                 <div class="flex items-center gap-2">
                                     <div class="rating-comment clicked">
                                         <?php for ($i = 1; $i <= 5; $i++) { ?>

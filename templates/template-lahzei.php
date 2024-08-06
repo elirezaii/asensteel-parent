@@ -16,7 +16,7 @@ $get_list_updated_today = get_list_updated_date_range('', 20, 1);
 			</div>
 		</div>
 		<div class="flex items-center gap-9 mr-auto ml:gap-2 ml:m-0 tab:flex-col tab:items-start">
-			<span class='text-[13px] text-[#6c8c8c] font-bold'>نمایش بر اساس</span>
+			<span class='text-[14px] text-[#6c8c8c] font-bold'>نمایش بر اساس</span>
 			<ul class="flex items-center gap-2 list-fillter-lahzei">
 				<li class="cursor-pointer flex items-center gap-7 rounded-[20px] px-6 py-4 border border-[#e5f1f1] text-[14px] text-[#6c8c8c]  ml:gap-3 ml:px-3 active">
 					همه
@@ -47,7 +47,7 @@ $get_list_updated_today = get_list_updated_date_range('', 20, 1);
 				<span class="title-time-lahzei flex mb-6 leading-[1] tab:mb-3">
 					<div class="inline-flex items-center gap-[6px] text-[#a2bdbd] bg-[#f1f8f8] z-20 relative px-3 py-[6px]">
 						<span class="text-[17px] ml:text-[15px]"><?= @get_persian_post_date('d', $get_list_updated_today[0]->created_at) ?></span>
-						<span class="text-[14px] ml:text-[13px]"><?= @get_persian_post_date('F', $get_list_updated_today[0]->created_at) ?></span>
+						<span class="text-[14px] ml:text-[14px]"><?= @get_persian_post_date('F', $get_list_updated_today[0]->created_at) ?></span>
 						<span class="text-[15px] ml:text-[14px]"><?= @get_persian_post_date('Y', $get_list_updated_today[0]->created_at) ?></span>
 					</div>
 				</span>

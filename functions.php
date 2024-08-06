@@ -123,7 +123,7 @@ function get_result_search_compare_ajax() {
         <?php if ($query_product->have_posts()) { ?>
             <div class="mb-8">
                 <div class="title-special-content overflow-hidden flex items-center mb-4">
-                    <span class='text-[13px] text-[#618989] font-bold bg-white z-10 pl-4'>
+                    <span class='text-[14px] text-[#618989] font-bold bg-white z-10 pl-4'>
                         محصولات
                     </span>
                 </div>
@@ -131,7 +131,7 @@ function get_result_search_compare_ajax() {
                     <?php while ($query_product->have_posts()) {
                         $query_product->the_post(); ?>
                         <li>
-                            <a href="<?= get_the_permalink($page_id) . "?add_compare=" . get_the_ID() ?>" class='text-[13px] text-[#233564] font-bold py-[10px] border-b border-[#e5f1f1] flex items-center justify-between'>
+                            <a href="<?= get_the_permalink($page_id) . "?add_compare=" . get_the_ID() ?>" class='text-[14px] text-[#233564] font-bold py-[10px] border-b border-[#e5f1f1] flex items-center justify-between'>
                                 <span class="line-clamp-1"><?php the_title() ?></span>
                                 <i class="icon-plus-box text-[17px] text-[#b8cece] transition-3s"></i>
                             </a>
@@ -144,7 +144,7 @@ function get_result_search_compare_ajax() {
             wp_reset_query();
         }
         ?>
-<?php
+    <?php
         $output_string =  ob_get_clean();
         if (empty($output_string)) {
             $output_string = ' <span class="text-[15px] text-red-600 text-center flex justify-center mb-4">هیچ نتیجه ای یافت نشد<span>';
@@ -210,3 +210,88 @@ function create_product_manager_role() {
 }
 
 add_action('init', 'create_product_manager_role');
+
+
+
+
+
+function custom_menu_item_image_fields($item_id, $item, $depth, $args, $id) {
+    $image = get_post_meta($item_id, '_menu_item_image', true);
+    ?>
+    <p class="description description-wide">
+        <label for="edit-menu-item-image-<?php echo $item_id; ?>">
+            <?php _e('Image'); ?><br>
+            <input type="hidden" id="edit-menu-item-image-<?php echo $item_id; ?>" class="widefat code edit-menu-item-custom" name="menu-item-image[<?php echo $item_id; ?>]" value="<?php echo esc_attr($image); ?>" />
+            <button class="button button-secondary select-menu-item-image" data-item-id="<?php echo $item_id; ?>"><?php _e('Select Image'); ?></button>
+            <span class="menu-item-image-preview"><?php if ($image) {
+                                                        echo '<img src="' . esc_url($image) . '" style="max-width: 50px; max-height: 50px;" />';
+                                                    } ?></span>
+        </label>
+    </p>
+<?php
+}
+add_action('wp_nav_menu_item_custom_fields', 'custom_menu_item_image_fields', 10, 5);
+
+function custom_menu_item_image_update($menu_id, $menu_item_db_id) {
+    if (isset($_POST['menu-item-image'][$menu_item_db_id])) {
+        $image_url = $_POST['menu-item-image'][$menu_item_db_id];
+        update_post_meta($menu_item_db_id, '_menu_item_image', $image_url);
+    } else {
+        delete_post_meta($menu_item_db_id, '_menu_item_image');
+    }
+}
+add_action('wp_update_nav_menu_item', 'custom_menu_item_image_update', 10, 2);
+
+
+function custom_menu_item_image_script() {
+?>
+    <script type="text/javascript">
+        jQuery(document).ready(function($) {
+            $('.select-menu-item-image').on('click', function(e) {
+                e.preventDefault();
+                var button = $(this);
+                var itemId = button.data('item-id');
+                var customUploader = wp.media({
+                        title: 'Select Image',
+                        button: {
+                            text: 'Use this image'
+                        },
+                        multiple: false
+                    })
+                    .on('select', function() {
+                        var attachment = customUploader.state().get('selection').first().toJSON();
+                        $('#edit-menu-item-image-' + itemId).val(attachment.url);
+                        button.next('.menu-item-image-preview').html('<img src="' + attachment.url + '" style="max-width: 50px; max-height: 50px;" />');
+                    })
+                    .open();
+            });
+        });
+    </script>
+<?php
+}
+add_action('admin_footer', 'custom_menu_item_image_script');
+
+
+
+function custom_enqueue_media_uploader() {
+    // Only enqueue on the admin pages where the menu is edited
+    $screen = get_current_screen();
+    if (strpos($screen->base, 'nav-menus') !== false) {
+        wp_enqueue_media();
+        wp_enqueue_script('custom-menu-item-image-script', get_template_directory_uri() . '/js/custom-menu-item-image.js', array('jquery'), null, true);
+    }
+}
+add_action('admin_enqueue_scripts', 'custom_enqueue_media_uploader');
+
+
+
+function custom_menu_item_image($title, $item, $args, $depth) {
+    if ($args->theme_location == 'mobile_menu') {
+        $image_url = get_post_meta($item->ID, '_menu_item_image', true);
+        if (!empty($image_url)) {
+            $title = '<img src="' . esc_url($image_url) . '" alt="' . esc_attr($item->title) . '" class="menu-item-image" />' . $title;
+        }
+    }
+    return $title;
+}
+add_filter('nav_menu_item_title', 'custom_menu_item_image', 10, 4);

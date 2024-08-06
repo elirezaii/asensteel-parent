@@ -56,7 +56,7 @@ $the_query_video = new WP_Query($args_video);
                         </span>
                     <?php } ?>
                     <?php if (!empty($blog['link']['url']) && !empty($blog['link']['title'])) { ?>
-                        <a href="<?= @esc_attr($blog['link']['url']) ?>" target="<?= @esc_attr($blog['link']['target']) ?>" class='text-[12px] text-[#233564] font-bold'>
+                        <a href="<?= @esc_attr($blog['link']['url']) ?>" target="<?= @esc_attr($blog['link']['target']) ?>" class='text-[13px] text-[#233564] font-bold'>
                             <?= @esc_attr($blog['link']['title']) ?>
                         </a>
                     <?php } ?>
@@ -69,13 +69,13 @@ $the_query_video = new WP_Query($args_video);
                             <?= get_the_post_thumbnail(get_the_ID(), 'full', ['class' => 'w-full h-full object-cover']) ?>
                             <span class='text-[17px] text-[#ffffff] font-bold absolute left-5 top-4 flex items-center gap-2 leading-[1]'>
                                 <?= reading_time(get_the_ID()) ?>
-                                <i class="icon-list-check text-[13px] text-[#00ff9c]"></i>
+                                <i class="icon-list-check text-[14px] text-[#00ff9c]"></i>
                             </span>
                             <div class="absolute top-1/2 right-1/2 translate-x-1/2 -translate-y-1/2 w-[80%] title">
                                 <span class='text-[19px] text-[#ffffff] font-bold line-clamp-1 text-center a-md:text-[16px]'>
                                     <?php the_title() ?>
                                 </span>
-                                <div class='text-[12px] text-[#a1a4ac] font-bold line-clamp-2 text-center leading-[2] excerpt'>
+                                <div class='text-[13px] text-[#a1a4ac] font-bold line-clamp-2 text-center leading-[2] excerpt'>
                                     <?= get_the_excerpt() ?>
                                 </div>
                             </div>
@@ -99,7 +99,7 @@ $the_query_video = new WP_Query($args_video);
                         </span>
                     <?php } ?>
                     <?php if (!empty($podcast['link']['url']) && !empty($podcast['link']['title'])) { ?>
-                        <a href="<?= @esc_attr($podcast['link']['url']) ?>" target="<?= @esc_attr($podcast['link']['target']) ?>" class='text-[12px] text-[#233564] font-bold'>
+                        <a href="<?= @esc_attr($podcast['link']['url']) ?>" target="<?= @esc_attr($podcast['link']['target']) ?>" class='text-[13px] text-[#233564] font-bold'>
                             <?= @esc_attr($podcast['link']['title']) ?>
                         </a>
                     <?php } ?>
@@ -118,7 +118,7 @@ $the_query_video = new WP_Query($args_video);
                                 <div class="box-audio-index relative">
                                     <div class="flex flex-col absolute -top-[3px] z-10">
                                         <?php if (isset($parts) && !empty($parts)) { ?>
-                                            <span class='text-[12px] text-[#537272] font-bold'>پادکست شماره
+                                            <span class='text-[13px] text-[#537272] font-bold'>پادکست شماره
                                                 <?= @esc_attr($parts) ?></span>
                                         <?php } ?>
                                         <span class='text-[14px] text-[#233564] font-bold line-clamp-1'>
@@ -138,7 +138,7 @@ $the_query_video = new WP_Query($args_video);
                             $the_query_podcast->the_post();
                             $parts = get_field("parts", get_the_ID());
                         ?>
-                            <li class="text-[12px] text-[#233564] font-bold flex items-center justify-between gap-4 cursor-pointer tab <?= $j == 0 ? 'active' : '' ?>" data-tab="podcast_<?= @$j ?>" data-parent="podcast">
+                            <li class="text-[13px] text-[#233564] font-bold flex items-center justify-between gap-4 cursor-pointer tab <?= $j == 0 ? 'active' : '' ?>" data-tab="podcast_<?= @$j ?>" data-parent="podcast">
                                 <?php if (isset($parts) && !empty($parts)) { ?>
                                     <span class="whitespace-nowrap">شماره <?= @esc_attr($parts) ?></span>
                                 <?php } ?>
@@ -168,24 +168,24 @@ $the_query_video = new WP_Query($args_video);
                         </span>
                     <?php } ?>
                     <?php if (!empty($video['link']['url']) && !empty($video['link']['title'])) { ?>
-                        <a href="<?= @esc_attr($video['link']['url']) ?>" target="<?= @esc_attr($video['link']['target']) ?>" class='text-[12px] text-[#233564] font-bold'>
+                        <a href="<?= @esc_attr($video['link']['url']) ?>" target="<?= @esc_attr($video['link']['target']) ?>" class='text-[13px] text-[#233564] font-bold'>
                             <?= @esc_attr($video['link']['title']) ?>
                         </a>
                     <?php } ?>
 
                 </div>
-                <div class="box-video-index rounded-xl overflow-hidden grow">
+                <div class="box-video-index rounded-xl overflow-hidden grow a-sxl:max-h-[400px]">
                     <video class="player-video w-full h-full object-cover" controls poster="<?= get_the_post_thumbnail_url($id_video) ?>" preload="none">
                         <source src="<?= @$video_media['url'] ?>" type="<?= @$video_media['mime_type'] ?>" />
                     </video>
                     <ul class="list-items flex flex-col gap-6 absolute top-1/2 right-[11%] -translate-y-1/2 max-w-[55%] ml:right-4 ml:gap-3 ml:mt-4">
-                        <li class='text-[14px] text-[#b5b8bf] font-bold ml:text-[13px] active'>
+                        <li class='text-[14px] text-[#b5b8bf] font-bold ml:text-[14px] active'>
                             <a class="line-clamp-1" href="<?php the_permalink() ?>"><?= get_the_title($video['video']) ?></a>
                         </li>
                         <?php if ($the_query_video->have_posts()) {
                             while ($the_query_video->have_posts()) {
                                 $the_query_video->the_post(); ?>
-                                <li class='text-[14px] text-[#b5b8bf] font-bold ml:text-[13px] active'>
+                                <li class='text-[14px] text-[#b5b8bf] font-bold ml:text-[14px] active'>
                                     <a class="line-clamp-1" href="<?php the_permalink() ?>"><?= get_the_title() ?></a>
                                 </li>
                         <?php }

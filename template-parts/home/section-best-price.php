@@ -15,13 +15,13 @@ $list = get_sub_field("list_tab");
         <?php } ?>
         <div class="border-r border-[#dbeded] pr-4 mr-7 a-md:w-full a-md:pr-0 a-md:mr-0 a-md:border-0 a-md:order-3">
             <div class="select-vip home">
-                <div class="select-onclick hidden flex items-center justify-between text-[13px] px-5 py-5 border rounded-lg">
-                    <span class="text text-[13px] text-[#6c8c8c] font-bold"></span>
+                <div class="select-onclick hidden flex items-center justify-between text-[14px] px-5 py-5 border rounded-lg">
+                    <span class="text text-[14px] text-[#6c8c8c] font-bold"></span>
                     <i class="icon-arrow-btn text-[7px] text-[#233564]"></i>
                 </div>
                 <ul class="tab-title tab-title-select home flex items-center">
                     <?php foreach ($list as $key => $value) { ?>
-                        <li data-tab="best_price_<?= @esc_attr($key) ?>" data-parent="best-price" class="tab-o <?= $key == 0 ? "active" : '' ?> item tab item-css text-[13px] text-[#233564] font-bold px-4 cursor-pointer">
+                        <li data-tab="best_price_<?= @esc_attr($key) ?>" data-parent="best-price" class="tab-o <?= $key == 0 ? "active" : '' ?> item tab item-css text-[14px] text-[#233564] font-bold px-4 cursor-pointer">
                             <?= @esc_attr($value['tab']) ?>
                         </li>
                     <?php $i++;
@@ -30,7 +30,7 @@ $list = get_sub_field("list_tab");
             </div>
         </div>
         <?php if (!empty($link['url']) && !empty($link['title'])) { ?>
-            <a href="<?= @esc_attr($link['url']) ?>" target="<?= @esc_attr($link['target']) ?>" class='text-[13px] text-[#233564] font-bold flex items-center gap-5 mr-auto a-lg:order-2'>
+            <a href="<?= @esc_attr($link['url']) ?>" target="<?= @esc_attr($link['target']) ?>" class='text-[14px] text-[#233564] font-bold flex items-center gap-5 mr-auto a-lg:order-2'>
                 <span><?= @esc_attr($link['title']) ?></span>
                 <svg width="26" height="15">
                     <use xlink:href="#arrow-ic"></use>
@@ -83,10 +83,10 @@ $list = get_sub_field("list_tab");
                                                     }
                                                 ?>
                                                     <li class="flex items-center justify-between gap-1">
-                                                        <a href="<?= get_the_permalink($item['id']) ?>" class='text-[12px] text-[#233564] font-bold line-clamp-1'>
+                                                        <a href="<?= get_the_permalink($item['id']) ?>" class='text-[13px] text-[#233564] font-bold line-clamp-1'>
                                                             <?= @esc_attr($item['title']) ?>
                                                         </a>
-                                                        <ins class='text-[13px] text-[#233564] font-bold no-underline'>
+                                                        <ins class='text-[14px] text-[#233564] font-bold no-underline'>
                                                             <?= @number_format($item['price']) ?>
                                                         </ins>
                                                     </li>
@@ -97,7 +97,7 @@ $list = get_sub_field("list_tab");
                                                     <i class="icon-cart1 text-[17px] text-[#0de692]"></i>
                                                     ثبت خرید
                                                 </span>
-                                                <a href="<?= get_the_permalink($first_product['id']) ?>" class='text-[12px] text-[#537777] font-bold flex items-center gap-3'>
+                                                <a href="<?= get_the_permalink($first_product['id']) ?>" class='text-[13px] text-[#537777] font-bold flex items-center gap-3'>
                                                     مشاهده نمودار قیمتی
                                                     <i class='icon-chart1 text-[17px] text-[#87a5a5] font-bold'></i>
                                                 </a>

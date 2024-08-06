@@ -54,7 +54,7 @@ $banner = get_field('banner', 'user_' . $user_id);
                         <?= @esc_attr($user->display_name) ?>
                         <span class='text-[23px] text-[#ffffff] font-bold bg-[#ff6600] rounded-[6px] flex flex-col py-2 px-[7px] absolute -right-4 bottom-4 leading-[1] translate-x-full rating-expert-avg'>
                             <?= @round(get_average_comment_post(get_the_ID())->avg) ?>
-                            <i class="icon-menu2 text-[12px]"></i>
+                            <i class="icon-menu2 text-[13px]"></i>
                         </span>
                     </span>
                     <?php if (isset($job_position) && !empty($job_position)) { ?>
@@ -69,7 +69,7 @@ $banner = get_field('banner', 'user_' . $user_id);
                         if ($term->name && $key <= 4) {
                             $pic = get_info_shop_page($term->term_id, 'compare_pic', '');
                     ?>
-                            <a href="#" class='text-[13px] text-[#233564] font-bold flex flex-col items-center justify-end gap-3 px-5 border-l border-[#e3eded] last:border-l-0'>
+                            <a href="#" class='text-[14px] text-[#233564] font-bold flex flex-col items-center justify-end gap-3 px-5 border-l border-[#e3eded] last:border-l-0'>
                                 <?= @wp_get_attachment_image($pic, 'full', false, ['class' => 'max-w-[50px] max-h-[50px] object-contain']) ?>
                                 <?= @esc_attr($term->name) ?>
                             </a>
@@ -77,7 +77,7 @@ $banner = get_field('banner', 'user_' . $user_id);
                     } ?>
                 </div>
                 <?php if (isset($categories) && !empty($categories)) { ?>
-                    <ul class="text-[13px] text-[#457272] font-bold w-full flex flex-col gap-3 mb-5 tab:gap-2">
+                    <ul class="text-[14px] text-[#457272] font-bold w-full flex flex-col gap-3 mb-5 tab:gap-2">
                         <li class="flex items-center justify-between">
                             <span>
                                 عامل فروش محصولات
@@ -120,7 +120,7 @@ $banner = get_field('banner', 'user_' . $user_id);
                             شماره تماس
                         </span>
                         <div class="flex items-center gap-2">
-                            <a href="<?= @esc_attr($internal_number['url']) ?>" rel="nofollow" class='flex items-center gap-1 text-[11px] text-[#ffffff] font-bold bg-[#06db88] rounded-[5px] px-1 leading-[0.9] pt-[2px] '>
+                            <a href="<?= @esc_attr($internal_number['url']) ?>" rel="nofollow" class='flex items-center gap-1 text-[12px] text-[#ffffff] font-bold bg-[#06db88] rounded-[5px] px-1 leading-[0.9] pt-[2px] '>
                                 داخلی
                                 <span class='text-[22px] tab:text-[18px]'><?= @esc_attr($internal_number['title']) ?></span>
                             </a>
@@ -134,11 +134,11 @@ $banner = get_field('banner', 'user_' . $user_id);
                         <i class="icon-call1 text-[20px] text-[#22e498] "></i>
                     </a>
                     <div class="flex items-stretch gap-4">
-                        <a href="<?= @esc_attr($two_communication['url']) ?>" rel="nofollow" class="connect-social-single-expert flex items-center gap-6 px-4 py-[14px] text-[13px] text-[#4e6b6b] rounded-[9px] border border-[#e7f2f2]">
+                        <a href="<?= @esc_attr($two_communication['url']) ?>" rel="nofollow" class="connect-social-single-expert flex items-center gap-6 px-4 py-[14px] text-[14px] text-[#4e6b6b] rounded-[9px] border border-[#e7f2f2]">
                             ارسال پیام در واتساپ
                             <i class="icon-whatsapp1 text-[20px] text-[#06db88]"></i>
                         </a>
-                        <a href="<?= @esc_attr($first_communication['url']) ?>" rel="nofollow" class="connect-social-single-expert flex items-center gap-6 px-4 py-[14px] text-[13px] text-[#4e6b6b] rounded-[9px] border border-[#e7f2f2]">
+                        <a href="<?= @esc_attr($first_communication['url']) ?>" rel="nofollow" class="connect-social-single-expert flex items-center gap-6 px-4 py-[14px] text-[14px] text-[#4e6b6b] rounded-[9px] border border-[#e7f2f2]">
                             در تلگرام
                             <i class="icon-telegram1 text-[17px] text-[#21c5cf]"></i>
                         </a>
@@ -146,7 +146,7 @@ $banner = get_field('banner', 'user_' . $user_id);
             </div>
             <div class="tab:hidden">
                 <div class="flex justify-end items-center gap-3">
-                    <span class='text-[11px] text-[#75a1a1] font-bold'>کارشناس فروش</span>
+                    <span class='text-[12px] text-[#75a1a1] font-bold'>کارشناس فروش</span>
                     <span class='text-[15px] text-[#75a1a1] font-bold'><?= @$user_id ?></span>
                 </div>
             </div>
@@ -160,12 +160,12 @@ $banner = get_field('banner', 'user_' . $user_id);
             <div class="flex items-center gap-4 mb-20 ml:mb-8 tab:mb-5 ml:flex-wrap tab:gap-2">
                 <span class='text-[24px] text-[#233564] font-black ml:text-[15px] tab:text-[14px] ml:font-bold'>دیدگاه مشتریان آسن استیل در خصوص تجربه خرید
                     از</span>
-                <span class='text-[14px] text-[#233564] font-bold bg-[#e1f4ec] rounded-[14px] px-4 py-1 tab:text-[13px] tab:px-2'>
+                <span class='text-[14px] text-[#233564] font-bold bg-[#e1f4ec] rounded-[14px] px-4 py-1 tab:text-[14px] tab:px-2'>
                     <?= @esc_attr($user->display_name) ?>
                 </span>
                 <div class="mr-auto">
-                    <span class='text-[14px] text-[#7b9e9e] font-bold ml:text-[13px]'>شما از این کارشناس خرید داشتید ،</span>
-                    <span class='text-[14px] text-[#233564] font-bold ml:text-[13px]'>دیدگاه خود را ارسال کنید</span>
+                    <span class='text-[14px] text-[#7b9e9e] font-bold ml:text-[14px]'>شما از این کارشناس خرید داشتید ،</span>
+                    <span class='text-[14px] text-[#233564] font-bold ml:text-[14px]'>دیدگاه خود را ارسال کنید</span>
                 </div>
             </div>
             <?php comments_template() ?>

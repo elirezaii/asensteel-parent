@@ -25,12 +25,12 @@ $steps = get_sub_field("step_by_step");
                 <li class="flex flex-col items-center justify-start gap-6 bg-white max-w-xs z-10">
                     <span class='step-counter text-[41px] text-[#ffffff] font-bold w-[50px] h-[50px] bg-[#233664] rounded-xl flex items-center justify-center' style="background: <?= @$colors[$i - 1] ?>;">
                         <?php if ($numColors == $i) { ?>
-                            <i class="icon-tik text-[12px] text-[#ffffff]"></i>
+                            <i class="icon-tik text-[13px] text-[#ffffff]"></i>
                         <?php } else {  ?>
                             <ins class="mt-1"><?= @$i ?></ins>
                         <?php } ?>
                     </span>
-                    <span class='text-[16px] text-[#233564] font-bold text-center line-clamp-2 a-md:text-[13px]'>
+                    <span class='text-[16px] text-[#233564] font-bold text-center line-clamp-2 a-md:text-[14px]'>
                         <?= @esc_attr($value['step']) ?>
                     </span>
                 </li>

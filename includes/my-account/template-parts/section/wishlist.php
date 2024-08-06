@@ -20,8 +20,8 @@ $the_query = new WP_Query($args);
             <span class='text-[16px] text-[#6b798d] font-bold'>علاقه مندی ها</span>
         </div>
         <a href="<?= add_query_arg("delete", 'all') ?>" class="flex items-center gap-4">
-            <span class='text-[13px] text-[#9199a4] font-bold'>حذف همه</span>
-            <i class="icon-delete1 text-[12px] text-[#c2c9d3] p-4 border border-[#e5e8f0] rounded-lg shadow-[0px_0px_1px_0px_#b6c1d640]">
+            <span class='text-[14px] text-[#9199a4] font-bold'>حذف همه</span>
+            <i class="icon-delete1 text-[13px] text-[#c2c9d3] p-4 border border-[#e5e8f0] rounded-lg shadow-[0px_0px_1px_0px_#b6c1d640]">
             </i>
         </a>
     </div>
@@ -38,23 +38,23 @@ $the_query = new WP_Query($args);
                         </a>
                         <div class="flex items-center sm:justify-between sm:gap-2">
                             <div class="flex flex-col pl-10 ml-10 leading-[1.3] sm:pl-0 sm:ml-0 item-color <?= @$get_price_change_info->price_change ?>">
-                                <span class="text-[12px] text-co-gray2 font-bold">آخرین تغییر قیمت</span>
+                                <span class="text-[13px] text-co-gray2 font-bold">آخرین تغییر قیمت</span>
                                 <span class="flex items-center gap-2">
                                     <i class="text-[14px] text">%</i>
                                     <span class="text text-[30px] font-bold"><?= @$get_price_change_info->percentage_change ?></span>
-                                    <span class="bg rounded-xl text-white font-normal text-[11px] py-1 px-2 inline-flex items-center gap-1">
+                                    <span class="bg rounded-xl text-white font-normal text-[12px] py-1 px-2 inline-flex items-center gap-1">
                                         <i class="icon-plus text-[9px]"></i>
                                         <?= @$get_price_change_info->price_change_status ?>
                                     </span>
                                 </span>
-                                <span class="text font-bold text-[11px]">
+                                <span class="text font-bold text-[12px]">
                                     <ins class=" text-[16px]"><?= @$get_price_change_info->price_difference ?></ins>
                                     تومان
                                 </span>
                             </div>
                             <div class="flex flex-col leading-[1.3]">
                                 <?php if (isset($product_unit_sale->name) && !empty($product_unit_sale->name)) { ?>
-                                    <span class="text-[13px] text-co-gray2 font-bold">قیمت هر <?= @$product_unit_sale->name ?></span>
+                                    <span class="text-[14px] text-co-gray2 font-bold">قیمت هر <?= @$product_unit_sale->name ?></span>
                                 <?php } ?>
                                 <span class="flex items-center gap-2">
                                     <span class="text-[#636f81] text-[28px] font-bold sm:text-[20px]"><?= @number_format($get_price_change_info->latest_price) ?></span>
@@ -62,7 +62,7 @@ $the_query = new WP_Query($args);
                                         تومان
                                     </span>
                                 </span>
-                                <span class="text-co-gray2 font-bold text-[13px] flex items-center gap-2">
+                                <span class="text-co-gray2 font-bold text-[14px] flex items-center gap-2">
                                     <span><?= $get_price_change_info->latest_date ? @get_persian_post_date('H:i', $get_price_change_info->latest_date) : "" ?></span>
                                     <span><?= $get_price_change_info->latest_date ? @get_persian_post_date('Y/m/d', $get_price_change_info->latest_date) : "" ?></span>
                                 </span>

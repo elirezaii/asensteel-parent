@@ -11,24 +11,31 @@ if ($enable_fluctuations_header) {
     $get_latest_products_cat = get_latest_products_in_category_from_pricing_table('product_producer', $fluctuations_header, 8);
 }
 ?>
-<header class="lx:pb-2 ml:hidden">
+<header class="lx:pb-2 ml:hidden box-header-sticky">
     <div class="container 2xl m-auto">
         <div class="header-top flex items-center justify-between pt-10 pb-5 lx:pt-5">
             <div class="flex items-center">
                 <?php if (!empty($fluctuations_header)) {
                     if (!empty($get_latest_products_cat)) {
                 ?>
-                        <div class="swiper h-4  SwiperFluctuationsHeader pl-8 ml-8 mr-0 box-content border-l border-[#e2e9e9] max-w-[200px] lx:border-0">
+                        <div class="swiper h-5  SwiperFluctuationsHeader pl-8 ml-8 mr-0 box-content border-l border-[#e2e9e9] lx:border-0">
                             <div class="swiper-wrapper flex flex-col">
                                 <?php foreach ($get_latest_products_cat as $key => $item) {
                                     $get_price_change_info = get_price_change_info($item->product_id);
                                 ?>
                                     <div class="swiper-slide">
                                         <a href="<?= get_the_permalink($item->product_id) ?>" class="flex items-center gap-3 item-navasan <?= @$get_price_change_info->price_change ?>">
-                                            <span class='text-[12px] text-[#233564] font-bold flex items-center gap-1 line-clamp-1 whitespace-nowrap'>
+                                            <span class='text-[13px] text-[#233564] font-bold flex items-center gap-1 line-clamp-1 whitespace-nowrap'>
                                                 <?= @title_generator($item->post_title, 'text-[14px] text-[#FFFFFF] font-bold bg-[#f23248] rounded-md px-[6px] leading-[1] pt-[2px]') ?>
                                             </span>
-                                            <i class="icon-arrow-top-s text-[7px] item-slider-top-header color"></i>
+                                            <span class="flex items-center gap-1">
+                                                <ins class="text-[15px] text-[#cedede] font-bold no-underline"><?= @number_format($get_price_change_info->latest_price) ?></ins>
+                                                <span class="text-[12px] text-[#cedede] font-bold">تومان</span>
+                                            </span>
+                                            <span class="bg text-[#ffffff] rounded-md px-1 leading-[1] flex items-center gap-[2px]  pt-[2px]">
+                                                <i class="icon-arrow-top-s text-[5px]"></i>
+                                                <span class='text-[14px] font-bold'><?= @$get_price_change_info->percentage_change ?></span>
+                                            </span>
                                         </a>
                                     </div>
                                 <?php  } ?>
@@ -40,12 +47,12 @@ if ($enable_fluctuations_header) {
                     <ul class="list-menu-top flex items-center lx:hidden">
                         <?php foreach ($list_link_header as $key => $value) { ?>
                             <li>
-                                <a href="<?= @esc_attr($value['link']['url']) ?>" target="<?= @esc_attr($value['link']['target']) ?>" class='item text-[12px] text-[#A7C1C1] font-bold flex items-center gap-2'>
+                                <a href="<?= @esc_attr($value['link']['url']) ?>" target="<?= @esc_attr($value['link']['target']) ?>" class='item text-[13px] text-[#5C8282] font-bold flex items-center gap-2'>
                                     <?php if (isset($value['play']) && !empty($value['play'])) { ?>
                                         <i class="paly w-4 h-4 bg-[#f23248] icon-play text-white text-[7px] flex items-center justify-center rounded-full"></i>
                                     <?php } ?>
                                     <?php if (isset($value['new']) && !empty($value['new'])) { ?>
-                                        <span class='new text-[12px] text-[#ffffff] font-bold bg-[#f23248] rounded-[4px] px-[2px] leading-[1.2]'>جدید</span>
+                                        <span class='new text-[13px] text-[#ffffff] font-bold bg-[#f23248] rounded-[4px] px-[2px] leading-[1.2]'>جدید</span>
                                     <?php } ?>
                                     <?= @esc_attr($value['link']['title']) ?>
                                 </a>
@@ -56,7 +63,7 @@ if ($enable_fluctuations_header) {
             </div>
             <div class="box-hover-call-header relative z99999">
                 <div class="box-hover-call-header-item flex items-center gap-7">
-                    <span class='text-[12px] text-[#82a6a6] font-bold'><?= @esc_attr($info_call_header['title_main']) ?></span>
+                    <span class='text-[13px] text-[#82a6a6] font-bold'><?= @esc_attr($info_call_header['title_main']) ?></span>
                     <a href="<?= @esc_attr($info_call_header['call']['url']) ?>" rel="noreferrer nofollow noopener" class='text-[20px] text-[#233564] font-bold'>
                         <?= @title_generator($info_call_header['call']['title']) ?>
                     </a>
@@ -76,10 +83,10 @@ if ($enable_fluctuations_header) {
                                 <?php if (isset($info_call_header['time']) && !empty($info_call_header['time'])) {
                                     foreach ($info_call_header['time'] as $key => $value) {  ?>
                                         <div>
-                                            <span class='text-[12px] text-[#233564] font-bold'><?= @esc_attr($value['title']) ?></span>
+                                            <span class='text-[13px] text-[#233564] font-bold'><?= @esc_attr($value['title']) ?></span>
                                             <div class="flex items-center gap-2 text-[17px] text-[#233564]">
                                                 <span><?= @esc_attr($value['start']) ?></span>
-                                                <span class="text-[12px]">الی</span>
+                                                <span class="text-[13px]">الی</span>
                                                 <span><?= @esc_attr($value['end']) ?></span>
                                             </div>
                                         </div>
@@ -93,7 +100,7 @@ if ($enable_fluctuations_header) {
                                 <?php if (isset($info_call_header['adress']) && !empty($info_call_header['adress'])) { ?>
                                     <li class="flex items-center gap-4">
                                         <i class="icon-map1 text-[18px] text-[#233564]"></i>
-                                        <a href="" class='text-[12px] text-[#233564] font-bold'>
+                                        <a href="" class='text-[13px] text-[#233564] font-bold'>
                                             <?= @esc_attr($info_call_header['adress']) ?>
                                         </a>
                                     </li>
@@ -101,12 +108,12 @@ if ($enable_fluctuations_header) {
                                 <li class="flex items-center gap-4">
                                     <i class="icon-email text-[14px] text-[#233564]"></i>
                                     <?php if (!empty($info_call_header['email']['email_1']['title']) && !empty($info_call_header['email']['email_1']['url'])) { ?>
-                                        <a href="<?= @esc_attr($info_call_header['email']['email_1']['url']) ?>" target="_blank" rel="nofollow noopener noreferrer" class='text-[12px] text-[#233564] font-bold'>
+                                        <a href="<?= @esc_attr($info_call_header['email']['email_1']['url']) ?>" target="_blank" rel="nofollow noopener noreferrer" class='text-[13px] text-[#233564] font-bold'>
                                             <?= @esc_attr($info_call_header['email']['email_1']['title']) ?>
                                         </a>
                                     <?php } ?>
                                     <?php if (!empty($info_call_header['email']['email_2']['title']) && !empty($info_call_header['email']['email_2']['url'])) { ?>
-                                        <a href="<?= @esc_attr($info_call_header['email']['email_2']['url']) ?>" target="_blank" rel="nofollow noopener noreferrer" class='text-[12px] text-[#233564] font-bold'>
+                                        <a href="<?= @esc_attr($info_call_header['email']['email_2']['url']) ?>" target="_blank" rel="nofollow noopener noreferrer" class='text-[13px] text-[#233564] font-bold'>
                                             <?= @esc_attr($info_call_header['email']['email_2']['title']) ?>
                                         </a>
                                     <?php } ?>
@@ -115,7 +122,7 @@ if ($enable_fluctuations_header) {
                                     <li class="flex items-center gap-4">
                                         <i class="icon-chat1  text-[14px] text-[#233564]"></i>
                                         <?php foreach ($info_call_header['communication_through']['list'] as $key => $value) { ?>
-                                            <a href="<?= @esc_attr($value['link']['url']) ?>" target="_blank" rel="nofollow noopener noreferrer" class='text-[12px] text-[#233564] font-bold'><?= @esc_attr($value['link']['title']) ?></a>
+                                            <a href="<?= @esc_attr($value['link']['url']) ?>" target="_blank" rel="nofollow noopener noreferrer" class='text-[13px] text-[#233564] font-bold'><?= @esc_attr($value['link']['title']) ?></a>
                                         <?php } ?>
                                     </li>
                                 <?php } ?>
@@ -146,8 +153,8 @@ if ($enable_fluctuations_header) {
                 </a>
             <?php } ?>
             <div class="box-all-menu relative">
-                <span class="menu-product-icon bg-white relative flex items-center gap-5 rounded-xl text-[16px] text-[#233564] font-bold px-7 py-4 ml-5 cursor-pointer">
-                    <span class="border-special"></span>
+                <span class="menu-product-icon relative flex items-center gap-5 rounded-xl text-[16px] text-[#233564] font-bold px-7 py-4 ml-5 cursor-pointer bg-[#eaf4f4]">
+                    <!-- <span class="border-special"></span> -->
                     محصـــولات
                     <i class="icon-menu text-[16px] text-[#233564]"></i>
                 </span>
@@ -158,22 +165,32 @@ if ($enable_fluctuations_header) {
                 <form action="" class="box-form-search main rounded-xl min-w-[400px] flex items-center justify-between box-search-header pl-3 lx:min-w-0">
                     <input type="text" class='text-[14px] text-[#a7c1c1] font-bold pr-6 py-4 bg-transparent grow focus:outline-none lx:max-w-[250px] lx:min-w-[250px]' placeholder="جست و جوی سریع محصولات فولادی">
                     <i class="search-loading"></i>
-                    <button type="submit" class="w-9 h-9 rounded-lg flex items-center justify-center mr-3"><i class="icon-search text-[13px] text-[#233564]"></i></button>
+                    <button type="submit" class="w-9 h-9 rounded-lg flex items-center justify-center mr-3"><i class="icon-search text-[14px] text-[#233564]"></i></button>
                 </form>
                 <?php get_template_part('template-parts/search/box-search', 'ajax') ?>
             </div>
 
             <div class="flex items-stretch gap-5 grow justify-end lx:gap-2">
-                <a href="<?= home_url() . "/cart" ?>" class="flex items-center justify-center px-8 py-4 rounded-xl icon-special lx:px-4">
-                    <span class="border-special"></span>
-                    <svg width="19" height="21">
-                        <use xlink:href="#cart-ic"></use>
-                    </svg>
-                </a>
-                <a href="<?= home_url() . "/my-account" ?>" class="flex items-center justify-center px-8 py-4 rounded-xl icon-special  lx:px-4">
-                    <span class="border-special"></span>
-                    <i class="icon-user text-[18px] text-[#839f9f]"></i>
-                </a>
+                <div class="relative">
+                    <a href="<?= home_url() . "/cart" ?>" class="flex items-center justify-center px-8 py-4 rounded-xl icon-special lx:px-4 item-tooltip  h-full">
+                        <span class="border-special"></span>
+                        <svg width="19" height="21">
+                            <use xlink:href="#cart-ic"></use>
+                        </svg>
+                    </a>
+                    <span class="absolute text-[13px] translate-x-1/2 whitespace-nowrap transition-3s bg-[#f9f9f9] text-[#233564] rounded-[3px] py-[2px] px-3 z-0">
+                        حساب کاربری
+                    </span>
+                </div>
+                <div class="relative">
+                    <a href="<?= home_url() . "/my-account" ?>" class="flex items-center justify-center px-8 py-4 rounded-xl icon-special  lx:px-4 item-tooltip h-full">
+                        <span class="border-special"></span>
+                        <i class="icon-user text-[18px] text-[#839f9f]"></i>
+                    </a>
+                    <span class="absolute  text-[13px] translate-x-1/2 whitespace-nowrap transition-3s bg-[#f9f9f9] text-[#233564] rounded-[3px] py-[2px] px-3 z-0">
+                        سبد خرید
+                    </span>
+                </div>
                 <span class='quick-inquiry quick-inquiry-js text-[16px] text-[#0b1838] font-bold rounded-xl cursor-pointer px-9 py-4 lx:px-3'>
                     استعلام قیمت سریع
                 </span>
@@ -192,7 +209,7 @@ $get_count_product_cart = OrderManager::GetCountProductCart();
             <svg width="19" height="21">
                 <use xlink:href="#cart-ic"></use>
             </svg>
-            <span class="count-items-cart counter-cart text-[13px] text-white rounded-[6px] h-4 min-w-[16px] bg-[#f31362] inline-flex items-center justify-center absolute -top-1 left-2 -translate-x-full leading-[1] pt-[2px] ">
+            <span class="count-items-cart counter-cart text-[14px] text-white rounded-[6px] h-4 min-w-[16px] bg-[#f31362] inline-flex items-center justify-center absolute -top-1 left-2 -translate-x-full leading-[1] pt-[2px] ">
                 <?= @esc_attr($get_count_product_cart) ?>
             </span>
         </a>
@@ -212,7 +229,7 @@ $get_count_product_cart = OrderManager::GetCountProductCart();
     <form action="" class="box-form-search rounded-xl min-w-[400px] flex items-center justify-between box-search-header pl-3 lx:min-w-0 ml:mb-4">
         <input type="text" class='text-[14px] text-[#a7c1c1] font-bold pr-6 py-4 bg-transparent grow focus:outline-none lx:max-w-[250px] lx:min-w-[250px]' placeholder="جست و جوی سریع محصولات فولادی">
         <i class="search-loading"></i>
-        <button type="submit" class="w-9 h-9 rounded-lg flex items-center justify-center mr-3"><i class="icon-search text-[13px] text-[#233564]"></i></button>
+        <button type="submit" class="w-9 h-9 rounded-lg flex items-center justify-center mr-3"><i class="icon-search text-[14px] text-[#233564]"></i></button>
     </form>
     <?php get_template_part('template-parts/search/box-search', 'ajax') ?>
 </div>

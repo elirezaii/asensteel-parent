@@ -24,8 +24,8 @@ $fillter = [
     <div class="flex items-center gap-10 border-b border-[#d5e6e6] mx-9 pb-10 a-md:flex-col a-md:gap-3 tab:pb-3 tab:m-0">
         <span class='text-[17px] text-[#6d8c8c] font-bold a-md:text-[14px]'>تیکت های پشتیبانی</span>
         <div class="select-vip panel-select">
-            <div class="select-onclick hidden flex items-center justify-between text-[13px] px-5 py-5 border rounded-lg">
-                <span class="text text-[13px] text-[#6c8c8c] font-bold">همه</span>
+            <div class="select-onclick hidden flex items-center justify-between text-[14px] px-5 py-5 border rounded-lg">
+                <span class="text text-[14px] text-[#6c8c8c] font-bold">همه</span>
                 <i class="icon-arrow-btn text-[7px] text-[#233564]"></i>
             </div>
             <?php if (isset($fillter) && !empty($fillter)) { ?>
@@ -33,7 +33,7 @@ $fillter = [
                     <?php foreach ($fillter as $key => $value) {
                     ?>
                         <li>
-                            <a class='item item-css text-[13px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $status == $key ? "active" : '' ?>' href="<?= add_query_arg('status', $key, home_url() . "/my-account/tickets") ?>"><?= @$value ?></a>
+                            <a class='item item-css text-[14px] text-[#86a4a4] font-bold px-[10px] cursor-pointer <?= $status == $key ? "active" : '' ?>' href="<?= add_query_arg('status', $key, home_url() . "/my-account/tickets") ?>"><?= @$value ?></a>
                         </li>
                     <?php } ?>
                 </ul>
@@ -48,7 +48,7 @@ $fillter = [
         <div class="px-10 tab:px-0">
             <table class="w-full table-order-panel product-list mb-8" style="width: 100%;">
                 <thead>
-                    <tr class='text-[13px] text-[#86a4a4] font-bold'>
+                    <tr class='text-[14px] text-[#86a4a4] font-bold'>
                         <th class="py-7 whitespace-nowrap tab:py-6">
                             شماره تیکت
                         </th>
@@ -101,6 +101,6 @@ $fillter = [
         </div>
     <?php
     } else { ?>
-        <span class="text-[13px] text-[#f03147] font-bold text-center flex justify-center p-5 pt-7">هیچ تیکتی ثبت نشده است</span>
+        <span class="text-[14px] text-[#f03147] font-bold text-center flex justify-center p-5 pt-7">هیچ تیکتی ثبت نشده است</span>
     <?php } ?>
 </div>

@@ -39,26 +39,26 @@ if (!is_singular('video')) {
         <?php } ?>
         <div class="flex items-center gap-7 mb-14 a-xl:mb-3 flex-wrap a-md:grid a-md:grid-cols-2 a-md:gap-2">
             <?php if (isset($term_first) && !empty($term_first)) { ?>
-                <a href="<?= get_term_link($term_first) ?>" class='text-[12px] text-[#7d9e9e] font-bold flex items-center gap-3 a-md:rounded-[7px] a-md:bg-[#fafafa] a-md:px-4 a-md:py-2'>
+                <a href="<?= get_term_link($term_first) ?>" class='text-[13px] text-[#7d9e9e] font-bold flex items-center gap-3 a-md:rounded-[7px] a-md:bg-[#fafafa] a-md:px-4 a-md:py-2'>
                     <i class="icon-folder1 text-[15px] text-[#a3c0c0]"></i>
                     <?= @esc_attr($term_first->name) ?>
                 </a>
             <?php } ?>
-            <span class='text-[12px] text-[#7d9e9e] font-bold flex items-center gap-3 a-md:rounded-[7px] a-md:bg-[#fafafa] a-md:px-4 a-md:py-2'>
+            <span class='text-[13px] text-[#7d9e9e] font-bold flex items-center gap-3 a-md:rounded-[7px] a-md:bg-[#fafafa] a-md:px-4 a-md:py-2'>
                 <i class="icon-user text-[15px] text-[#a3c0c0]"></i>
                 <?= @esc_attr($get_the_author) ?>
             </span>
-            <span class='text-[12px] text-[#7d9e9e] font-bold flex items-center gap-3 a-md:rounded-[7px] a-md:bg-[#fafafa] a-md:px-4 a-md:py-2'>
+            <span class='text-[13px] text-[#7d9e9e] font-bold flex items-center gap-3 a-md:rounded-[7px] a-md:bg-[#fafafa] a-md:px-4 a-md:py-2'>
                 <i class="icon-calendar text-[15px] text-[#a3c0c0]"></i>
                 <?= get_the_date('d . m . Y', get_the_ID()) ?>
             </span>
-            <span class='text-[12px] text-[#7d9e9e] font-bold flex items-center gap-3 a-md:rounded-[7px] a-md:bg-[#fafafa] a-md:px-4 a-md:py-2'>
+            <span class='text-[13px] text-[#7d9e9e] font-bold flex items-center gap-3 a-md:rounded-[7px] a-md:bg-[#fafafa] a-md:px-4 a-md:py-2'>
                 <i class="icon-chat1 text-[15px] text-[#a3c0c0]"></i>
 
                 <?= get_comments_number() == 0 ? 'بدون دیدگاه' : 'دیدگاه' . get_comments_number() ?>
             </span>
             <?php if (!is_singular('video')) { ?>
-                <span class='text-[12px] text-[#92acac] font-bold flex items-center gap-3 mr-auto a-md:hidden'>
+                <span class='text-[13px] text-[#92acac] font-bold flex items-center gap-3 mr-auto a-md:hidden'>
                     تایم مطالعه
                     <ins class='text-[19px] text-[#7d9e9e] font-bold'><?= reading_time(get_the_ID()) ?></ins>
                 </span>
@@ -66,7 +66,7 @@ if (!is_singular('video')) {
                 $time = get_field("time");
                 if (!empty($time)) {
                 ?>
-                    <span class='text-[12px] text-[#92acac] font-bold flex items-center gap-3 mr-auto a-md:hidden'>
+                    <span class='text-[13px] text-[#92acac] font-bold flex items-center gap-3 mr-auto a-md:hidden'>
                         زمان ویدیو
                         <ins class='text-[15px] text-[#7d9e9e] font-bold'><?= @esc_attr($time) ?></ins>
                     </span>
@@ -77,19 +77,19 @@ if (!is_singular('video')) {
             <div class="sticky top-3 a-xl:relative a-xl:top-0">
                 <div class="pl-11 absolute box-table-contents-sticky right-0 translate-x-full a-xl:relative a-xl:translate-x-0 a-xl:p-0 a-xl:m-0 a-xl:hidden">
                     <div class="list-access-single-blog flex flex-col items-end mb-10 a-xl:flex-row">
-                        <a href="#CommentTop" class="item flex items-center gap-5 text-[13px] text-[#233564] cursor-pointer">
+                        <a href="#CommentTop" class="item flex items-center gap-5 text-[14px] text-[#233564] cursor-pointer">
                             <span class="title">دیدگاه ها</span>
                             <i class='icon-chat2 text-[17px]'></i>
                         </a>
-                        <a href="#SocialMedia" class="item flex items-center gap-5 text-[13px] text-[#233564] cursor-pointer">
+                        <a href="#SocialMedia" class="item flex items-center gap-5 text-[14px] text-[#233564] cursor-pointer">
                             <span class="title">اشتراک گذاری</span>
                             <i class='icon-share text-[17px]'></i>
                         </a>
-                        <span class="item flex items-center gap-5 text-[13px] text-[#233564] cursor-pointer favorites-event-post" data-id="<?php the_ID() ?>">
+                        <span class="item flex items-center gap-5 text-[14px] text-[#233564] cursor-pointer favorites-event-post" data-id="<?php the_ID() ?>">
                             <span class="title">علاقه مندی ها</span>
                             <i class='icon-bookmark text-[17px]'></i>
                         </span>
-                        <span class="item flex items-center gap-5 text-[13px] text-[#233564] cursor-pointer PrintContentPost">
+                        <span class="item flex items-center gap-5 text-[14px] text-[#233564] cursor-pointer PrintContentPost">
                             <span class="title">چاپ مقاله</span>
                             <i class='icon-save text-[17px]'></i>
                         </span>
@@ -119,8 +119,8 @@ if (!is_singular('video')) {
                 <ul class="flex flex-wrap items-center gap-4 a-md:gap-1">
                     <?php foreach ($terms as $key => $value) { ?>
                         <li>
-                            <a href="<?= @get_term_link($value) ?>" class='text-[12px] text-[#233564] font-bold bg-[#e8f2f2] rounded-[9px] flex items-center gap-[6px] px-[10px] py-[7px] whitespace-nowrap'>
-                                <i class='icon-hashtag text-[17px] a-sm:text-[11px]'></i>
+                            <a href="<?= @get_term_link($value) ?>" class='text-[13px] text-[#233564] font-bold bg-[#e8f2f2] rounded-[9px] flex items-center gap-[6px] px-[10px] py-[7px] whitespace-nowrap'>
+                                <i class='icon-hashtag text-[17px] a-sm:text-[12px]'></i>
                                 <?= @esc_attr($value->name) ?>
                             </a>
                         </li>
@@ -142,7 +142,7 @@ if (!is_singular('video')) {
                         </span>
                     <?php } ?>
                     <?php if (!empty($related_post_single_blog['link']['url']) && !empty($related_post_single_blog['link']['title'])) { ?>
-                        <a href="<?= @esc_attr($related_post_single_blog['link']['url']) ?>" target="<?= @esc_attr($related_post_single_blog['link']['target']) ?>" class="text-[13px] text-[#233564] font-bold flex items-center gap-3">
+                        <a href="<?= @esc_attr($related_post_single_blog['link']['url']) ?>" target="<?= @esc_attr($related_post_single_blog['link']['target']) ?>" class="text-[14px] text-[#233564] font-bold flex items-center gap-3">
                             <?= @esc_attr($related_post_single_blog['link']['title']) ?>
                             <svg width="26" height="15">
                                 <use xlink:href="#arrow-ic"></use>
@@ -162,7 +162,7 @@ if (!is_singular('video')) {
                                         <?= get_the_post_thumbnail(get_the_ID(), 'full', ['class' => 'w-full h-full object-cover']) ?>
                                     </a>
                                     <?php if (isset($term_first_r->name) && !empty($term_first_r->name)) { ?>
-                                        <a href="<?= @get_term_link($term_first_r) ?>" class="flex items-center gap-3 text-[12px] text-[#7d9e9e] mb-3">
+                                        <a href="<?= @get_term_link($term_first_r) ?>" class="flex items-center gap-3 text-[13px] text-[#7d9e9e] mb-3">
                                             <i class="icon-folder1 text-[15px] text-[#c2dada]"></i>
                                             <?= @esc_attr($term_first_r->name) ?>
                                         </a>
@@ -170,7 +170,7 @@ if (!is_singular('video')) {
                                     <a href="#" class='title transition-3s text-[15px] text-[#4e6b6b] font-bold line-clamp-1 mb-6'>نوسانات
                                         <?php the_title() ?>
                                     </a>
-                                    <div class='content transition-3s text-[12px] text-[#8ba5a5] font-bold line-clamp-4 leading-[2.1] text-justify'>
+                                    <div class='content transition-3s text-[13px] text-[#8ba5a5] font-bold line-clamp-4 leading-[2.1] text-justify'>
                                         <?= get_the_excerpt() ?>
                                     </div>
                                 </div>

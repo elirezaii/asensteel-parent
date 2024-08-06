@@ -90,13 +90,13 @@ function filter_scroll_heading_content($content) {
         $re = '/<h([1-3])[^>]*>(.*)<\/h([1-3])>/msU';
         preg_match_all($re, $content, $matches, PREG_SET_ORDER, 0);
         if (is_array($matches) && !empty($matches)) {
-            $help_heading = '<div class="bg-[#f5f7f7] rounded-2xl px-8 py-7 mb-14 box-table-contents a-xl:mb-5 a-md:p-5"><div class="flex items-center justify-between cursor-pointer box-head"><span class="flex items-center gap-6 text-[13px] text-[#233564] font-bold"><i class="icon-menu text-[15px] text-[#233564]"></i>فهرست عناوین</span><i class="icon-arrow-btn text-[#233564] text-[6px] rounded-[10px] bg-[#ffffff] w-8 h-8 flex items-center justify-center cursor-pointer"></i></div><ul class="ListScrollContentTitle pt-5">';
-            $help_heading_2 = '<div class="pr-11 absolute min-w-[300px] max-w-[300px] box-table-contents-sticky left-0 -translate-x-full a-xl:hidden  a-xl:p-0"><span class="flex items-center gap-4 mb-5 text-[13px] text-[#233564]"><i class="icon-menu text-[15px]"></i>فهرست عناوین</span><ul class="flex flex-col gap-3">';
+            $help_heading = '<div class="bg-[#f5f7f7] rounded-2xl px-8 py-7 mb-14 box-table-contents a-xl:mb-5 a-md:p-5"><div class="flex items-center justify-between cursor-pointer box-head"><span class="flex items-center gap-6 text-[14px] text-[#233564] font-bold"><i class="icon-menu text-[15px] text-[#233564]"></i>فهرست عناوین</span><i class="icon-arrow-btn text-[#233564] text-[6px] rounded-[10px] bg-[#ffffff] w-8 h-8 flex items-center justify-center cursor-pointer"></i></div><ul class="ListScrollContentTitle pt-5">';
+            $help_heading_2 = '<div class="pr-11 absolute min-w-[300px] max-w-[300px] box-table-contents-sticky left-0 -translate-x-full a-xl:hidden  a-xl:p-0"><span class="flex items-center gap-4 mb-5 text-[14px] text-[#233564]"><i class="icon-menu text-[15px]"></i>فهرست عناوین</span><ul class="flex flex-col gap-3">';
             $i = 1;
             foreach ($matches as $heading) {
                 $num = $i++;
                 $help_heading .= "<li class=''>";
-                $help_heading .= "<a href='#section-" . $num . "'  class='text-[13px] text-[#233564] font-bold'>";
+                $help_heading .= "<a href='#section-" . $num . "'  class='text-[15px] text-[#233564] font-bold'>";
                 $help_heading .= "<span class='line-clamp-1'>";
                 $help_heading .= $heading[2];
                 $help_heading .= "</span>";
@@ -104,7 +104,7 @@ function filter_scroll_heading_content($content) {
                 $help_heading .= "</li>";
 
                 $help_heading_2 .= "<li class=''>";
-                $help_heading_2 .= "<a href='#section-" . $num . "'  class='text-[13px] text-[#233564] font-bold border border-[#e1efef] rounded-[9px] px-3 py-[10px] w-full flex'>";
+                $help_heading_2 .= "<a href='#section-" . $num . "'  class='text-[14px] text-[#233564] font-bold border border-[#e1efef] rounded-[9px] px-3 py-[10px] w-full flex'>";
                 $help_heading_2 .= "<span class='line-clamp-1'>";
                 $help_heading_2 .= $heading[2];
                 $help_heading_2 .= "</span>";

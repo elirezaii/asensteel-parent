@@ -17,7 +17,7 @@ if ($list_select['items']) {
                 <div class="flex items-center justify-between mb-7 head-weight-table cursor-pointer">
                     <div class="flex items-center gap-4">
                         <i class="icon-scan text-[18px] text-[#a4bebe]"></i>
-                        <span class='text-[13px] text-[#6c8c8c] font-bold'><?= @esc_attr($list_select['title']) ?></span>
+                        <span class='text-[14px] text-[#6c8c8c] font-bold'><?= @esc_attr($list_select['title']) ?></span>
                     </div>
                     <i class="icon-close-box1 text-[18px] text-red-500 hidden 2xl:block"></i>
                 </div>
@@ -27,10 +27,10 @@ if ($list_select['items']) {
                 ?>
                     <div class="w-full item-symbol" data-symbol="<?= @esc_attr($item['symbol']) ?>">
                         <div class="border border-[#e8f1f1] rounded-[20px] px-6 flex items-center gap-5 2xl:rounded-xl">
-                            <span class='text-[13px] text-[#6c8c8c] font-bold'><?= @esc_attr($item['name']) ?></span>
+                            <span class='text-[14px] text-[#6c8c8c] font-bold'><?= @esc_attr($item['name']) ?></span>
                             <input placeholder="<?= @esc_attr($item['placeholder']) ?>" value="<?= @esc_attr($item['value']) ?>" type="text" class="weight-table__field-input grow max-w-[40%] text-[18px] text-[#6c8c8c] font-bold bg-transparent py-[17px] text-left focus:outline-none mr-auto 2xl:py-2" <?= isset($item['disabled']) && $item['disabled'] ? 'disabled' : '' ?>>
                             <?php if (isset($item['next']) && !empty($item['next'])) { ?>
-                                <span class='text-[12px] text-[#94b4b4] font-bold'><?= @esc_attr($item['next']) ?></span>
+                                <span class='text-[13px] text-[#94b4b4] font-bold'><?= @esc_attr($item['next']) ?></span>
                             <?php } ?>
                         </div>
                     </div>

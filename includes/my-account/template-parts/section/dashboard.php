@@ -41,9 +41,9 @@ if ($list_save) {
                 ?>
                     <li class="item relative rounded-[12px] border border-[#ddecec] bg-white px-6 py-4 flex items-center gap-6 a-md:flex-col a-md:gap-2">
                         <a href="<?= @$link ?>" class="absolute left-0 right-0 bottom-0 top-0"></a>
-                        <span class="text-[13px] text-[#4e6b6b] font-bold ml-4"><?php the_ID() ?></span>
+                        <span class="text-[14px] text-[#4e6b6b] font-bold ml-4"><?php the_ID() ?></span>
                         <?php if (!empty($list_cat) && is_array($list_cat)) { ?>
-                            <ul class="text-[12px] text-[#4e6b6b] font-bold flex items-center list-cat-quick">
+                            <ul class="text-[13px] text-[#4e6b6b] font-bold flex items-center list-cat-quick">
                                 <?php foreach ($list_cat as $key => $value) {
                                 ?>
                                     <li class="item"><?= @$value['name'] ?></li>
@@ -52,9 +52,9 @@ if ($list_save) {
                         <?php } ?>
                         <div class="mr-auto flex items-center gap-[2px] a-md:mr-0">
                             <ins class="text-[14px] text-[#233564] font-bold no-underline"><?= @number_format($total_order) ?></ins>
-                            <span class="text-[12px] text-[#233564] font-bold">تومان</span>
+                            <span class="text-[13px] text-[#233564] font-bold">تومان</span>
                         </div>
-                        <a href="<?= @$link ?>" class="text-[13px] text-[#233564] font-bold">جزئیات</a>
+                        <a href="<?= @$link ?>" class="text-[14px] text-[#233564] font-bold">جزئیات</a>
                     </li>
                 <?php }
                 wp_reset_query();
@@ -69,7 +69,7 @@ if ($list_save) {
                 <span class="title-contact text-[16px] text-[#749797] grow a-md:text-[15px]">
                     <span>ویجت کاهش قیمت من</span>
                 </span>
-                <a href="<?= home_url() . "/my-account/price-notification/" ?>" class="AddPriceDropWidgetDashbord text-[13px] text-[#ffffff] font-bold rounded-[9px] border border-[#13b16c] bg-[#0cc574] flex items-center gap-4 px-[10px] py-[6px] mr-4">
+                <a href="<?= home_url() . "/my-account/price-notification/" ?>" class="AddPriceDropWidgetDashbord text-[14px] text-[#ffffff] font-bold rounded-[9px] border border-[#13b16c] bg-[#0cc574] flex items-center gap-4 px-[10px] py-[6px] mr-4">
                     افزودن
                     <i class="icon-positive text-[9px]"></i>
                 </a>
@@ -94,15 +94,15 @@ if ($list_save) {
                                         </div>
                                         <div class="flex items-center gap-1">
                                             <ins class='text-[17px] font-bold no-underline'><?= @$get_price_change_info->price_difference ?></ins>
-                                            <span class='text-[11px] font-bold'>تومان</span>
+                                            <span class='text-[12px] font-bold'>تومان</span>
                                         </div>
                                     </div>
                                     <div>
-                                        <span class='text-[11px] text-[#8fafaf] font-bold'>قیمت خرید
+                                        <span class='text-[12px] text-[#8fafaf] font-bold'>قیمت خرید
                                             کنونی</span>
                                         <div>
                                             <span class='text-[19px] text-[#233564] font-bold'><?= @number_format($get_price_change_info->latest_price) ?></span>
-                                            <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
+                                            <span class='text-[13px] text-[#233564] font-bold'>تومان</span>
                                         </div>
                                     </div>
                                     <a href="<?= home_url() . "/my-account/price-notification/?delete=" . get_the_ID() ?>" class="icon-delete text-[#a0baba] text-[16px] mr-auto"></a>

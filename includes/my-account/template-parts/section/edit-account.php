@@ -159,26 +159,26 @@ $social_connect = get_user_meta($user_id, "social_connect", true) ? json_decode(
         کاربری</span>
     <form method="post" action="" class="mb-20 ml:mb-10">
         <div class="grid grid-cols-3 gap-x-5 gap-y-7 mb-12 ml:mb-4 ml:gap-y-3 ml:gap-x-3 ml:grid-cols-2">
-            <input name="displayname" type="text" value="<?= DISPLAY_NAME ?>" placeholder="نام و نام خانوادگی" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
-            <input name="mobile" type="text" value="<?= @esc_attr($mobile) ?>" placeholder="شماره همراه" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
-            <input name="email" type="text" value="<?= @esc_attr($email) ?>" placeholder="ایمیل" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
-            <input name="state" type="text" value="<?= @esc_attr($state) ?>" placeholder="استان" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
-            <input name="city" type="text" value="<?= @esc_attr($city) ?>" placeholder="شهــــر" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
-            <input name="postal_code" type="text" value="<?= @esc_attr($postal_code) ?>" placeholder="کدپستی" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
-            <input name="address" type="text" value="<?= @esc_attr($address) ?>" placeholder="آدرس" class='drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none col-span-2'>
-            <div class="bg-[#eff6f6] rounded-[16px] border border-[#eff6f6] text-[13px] text-[#6c8c8c] px-5 flex items-center gap-7 tab:col-span-2 tab:py-3">
+            <input name="displayname" type="text" value="<?= DISPLAY_NAME ?>" placeholder="نام و نام خانوادگی" class='drop-shadow-input-panel text-[14px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
+            <input name="mobile" type="text" value="<?= @esc_attr($mobile) ?>" placeholder="شماره همراه" class='drop-shadow-input-panel text-[14px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
+            <input name="email" type="text" value="<?= @esc_attr($email) ?>" placeholder="ایمیل" class='drop-shadow-input-panel text-[14px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
+            <input name="state" type="text" value="<?= @esc_attr($state) ?>" placeholder="استان" class='drop-shadow-input-panel text-[14px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
+            <input name="city" type="text" value="<?= @esc_attr($city) ?>" placeholder="شهــــر" class='drop-shadow-input-panel text-[14px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
+            <input name="postal_code" type="text" value="<?= @esc_attr($postal_code) ?>" placeholder="کدپستی" class='drop-shadow-input-panel text-[14px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none'>
+            <input name="address" type="text" value="<?= @esc_attr($address) ?>" placeholder="آدرس" class='drop-shadow-input-panel text-[14px] text-[#6c8c8c] font-bold border border-[#e7f2f2] px-[22px] py-5 rounded-[16px] focus:outline-none col-span-2'>
+            <div class="bg-[#eff6f6] rounded-[16px] border border-[#eff6f6] text-[14px] text-[#6c8c8c] px-5 flex items-center gap-7 tab:col-span-2 tab:py-3">
                 دریافت اعلانات از طریق
                 <ul class="list-filter-item panel-f flex items-center gap-6">
                     <li>
                         <input name="social_connect[]" type="checkbox" id="telegram" class="hidden" value="telegram" <?= in_array('telegram', $social_connect) ? "checked" : '' ?>>
                         <label for="telegram" class="item line-clamp-1 flex items-center">
-                            <span class="line-clamp-1 text-[13px] text-[#435c5c]">تلگرام</span>
+                            <span class="line-clamp-1 text-[14px] text-[#435c5c]">تلگرام</span>
                         </label>
                     </li>
                     <li>
                         <input name="social_connect[]" type="checkbox" id="whatsapp" class="hidden" value="whatsapp" <?= in_array('whatsapp', $social_connect) ? "checked" : '' ?>>
                         <label for="whatsapp" class="item line-clamp-1 flex items-center">
-                            <span class="line-clamp-1 text-[13px] text-[#435c5c]">واتساپ</span>
+                            <span class="line-clamp-1 text-[14px] text-[#435c5c]">واتساپ</span>
                         </label>
                     </li>
                 </ul>
@@ -191,15 +191,15 @@ $social_connect = get_user_meta($user_id, "social_connect", true) ? json_decode(
         پسورد</span>
     <form method="post" action="">
         <div class="grid grid-cols-3 gap-x-5 gap-y-7 mb-14 ml:mb-4 ml:gap-y-3 ml:gap-x-3 ml:grid-cols-1">
-            <div class="box-password drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] rounded-[16px] bg-white flex items-center">
+            <div class="box-password drop-shadow-input-panel text-[14px] text-[#6c8c8c] font-bold border border-[#e7f2f2] rounded-[16px] bg-white flex items-center">
                 <input type="text" placeholder="پسورد فعلی" value="*********" class="px-[22px] py-5 focus:outline-none bg-transparent grow" disabled="">
                 <i class="icon-eye text-[15px] text-[#29c086] pl-[22px] cursor-pointer"></i>
             </div>
-            <div class="box-password drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] rounded-[16px] bg-white flex items-center">
+            <div class="box-password drop-shadow-input-panel text-[14px] text-[#6c8c8c] font-bold border border-[#e7f2f2] rounded-[16px] bg-white flex items-center">
                 <input name="new_password" type="text" placeholder="پسورد جدید" class="px-[22px] py-5 focus:outline-none bg-transparent grow">
                 <i class="icon-eye text-[15px] text-[#29c086] pl-[22px] cursor-pointer"></i>
             </div>
-            <div class="box-password drop-shadow-input-panel text-[13px] text-[#6c8c8c] font-bold border border-[#e7f2f2] rounded-[16px] bg-white flex items-center">
+            <div class="box-password drop-shadow-input-panel text-[14px] text-[#6c8c8c] font-bold border border-[#e7f2f2] rounded-[16px] bg-white flex items-center">
                 <input name="repetition_new_password" type="text" placeholder="تکـــرار پسورد جدید" class="px-[22px] py-5 focus:outline-none bg-transparent grow">
                 <i class="icon-eye text-[15px] text-[#29c086] pl-[22px] cursor-pointer"></i>
             </div>

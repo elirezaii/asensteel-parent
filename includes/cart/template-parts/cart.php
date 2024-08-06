@@ -41,12 +41,12 @@ $get_list_order_status = get_list_order_status();
         <div class="step-by-step-cart cart-c grid grid-cols-8 mb-12 a-sxl:mb-5  a-sxl:grid-flow-dense  max-w-[77%] mr-auto ml-auto 2xl:max-w-full lx:hidden">
             <div class="item flex flex-col items-center justify-start gap-5 border-x border-[#d5e6e6]">
                 <i class="icon-document text-[20px]"></i>
-                <span class='text-[13px] font-bold text-center'>بررسی قیمت و
+                <span class='text-[14px] font-bold text-center'>بررسی قیمت و
                     موجــــودی کالا</span>
             </div>
             <div class="item flex flex-col items-center justify-start gap-5 border-l border-[#d5e6e6] active">
                 <i class="icon-document text-[20px]"></i>
-                <span class='text-[13px] font-bold text-center'>
+                <span class='text-[14px] font-bold text-center'>
                     ثبت درخواست اسـتعلام
                     سبــــد خرید
                 </span>
@@ -55,7 +55,7 @@ $get_list_order_status = get_list_order_status();
             ?>
                 <div class="item flex flex-col items-center justify-start gap-5 border-l border-[#d5e6e6]">
                     <i class="icon-<?= @esc_attr($value['icon']) ?> text-[20px]"></i>
-                    <span class='text-[13px] font-bold text-center'>
+                    <span class='text-[14px] font-bold text-center'>
                         <?= @esc_attr($value['step']) ?>
                     </span>
                 </div>
@@ -81,14 +81,14 @@ $get_list_order_status = get_list_order_status();
                     <div class="rounded-[30px] pb-10 px-7 mb-4 bg-[#09c27b] pt-[100px] flex flex-col items-center gap-4">
                         <i class="icon-tik text-[41px] text-[#ffffff] font-bold mb-5"></i>
                         <span class="text-[23px] text-[#ffffff] font-black">سفارش شما با موفقیت ثبت شد</span>
-                        <span class="text-[13px] text-[#fff] font-bold opacity-80 mb-4 leading-[2]">پس از استعلام دقیق
+                        <span class="text-[14px] text-[#fff] font-bold opacity-80 mb-4 leading-[2]">پس از استعلام دقیق
                             پیش
                             فاکتور در
                             حساب
                             کاربری
                             شما ارسال
                             خواهد شد</span>
-                        <a href="<?= home_url() . "/my-account/orders/" . $request_id ?>" rel="nofollow" class="text-[12px] text-[#233564] font-bold bg-white rounded-[9px] flex items-center gap-7 px-4 py-3 link-direct-cart">
+                        <a href="<?= home_url() . "/my-account/orders/" . $request_id ?>" rel="nofollow" class="text-[13px] text-[#233564] font-bold bg-white rounded-[9px] flex items-center gap-7 px-4 py-3 link-direct-cart">
                             مشاهده پنل کاربری
                             <i class="icon-arrrow-left text-[9px] font-bold"></i>
                         </a>
@@ -115,7 +115,7 @@ $get_list_order_status = get_list_order_status();
                                 </span>
                             </span>
                         </div>
-                        <p class="text-[12px] text-[#48a275] font-bold text-justify pb-6 mb-7 border-b border-[#d9f1e8]">
+                        <p class="text-[13px] text-[#48a275] font-bold text-justify pb-6 mb-7 border-b border-[#d9f1e8]">
                             در نـظر داشته باشید میـزان برآورد های سبد خرید شما تقریبی است و پــس از ثبت ســـفارش ، توسط
                             کارشناســـان بررسـی شده و
                             پـــیش فاکتور دقیق برروی پنل شما ارسال خواهد شد.
@@ -123,8 +123,8 @@ $get_list_order_status = get_list_order_status();
                         <?php if (!is_user_logged_in()) { ?>
                             <div class="login-cart">
                                 <form action="">
-                                    <input type="text" name="name" class="text-[12px] text-[#9bc0b2] font-bold border border-[#cdebdf] rounded-[9px] px-5 py-4 w-full mb-2 focus:outline-none" placeholder="نام و نام خانوادگی">
-                                    <input type="text" name="mobile" class="text-[12px] text-[#9bc0b2] font-bold border border-[#cdebdf] rounded-[9px] px-5 py-4 w-full mb-2 focus:outline-none" placeholder="شماره همراه">
+                                    <input type="text" name="name" class="text-[13px] text-[#9bc0b2] font-bold border border-[#cdebdf] rounded-[9px] px-5 py-4 w-full mb-2 focus:outline-none" placeholder="نام و نام خانوادگی">
+                                    <input type="text" name="mobile" class="text-[13px] text-[#9bc0b2] font-bold border border-[#cdebdf] rounded-[9px] px-5 py-4 w-full mb-2 focus:outline-none" placeholder="شماره همراه">
                                     <button type="submit" class="text-[17px] text-[#ffffff] font-bold bg-[#09c27b] rounded-[9px] px-7 py-3 mt-5 drop-shadow-button-cart">ثبت
                                         سفارش</button>
                                 </form>
@@ -143,7 +143,7 @@ $get_list_order_status = get_list_order_status();
                                         </button>
                                         <div class="flex flex-col items-center gap-1">
                                             <span class="text-[19px] text-[#233564] font-bold countdown ltr">00 : 00</span>
-                                            <span class="text-[12px] text-[#233564] font-bold cursor-pointer send_code_again">
+                                            <span class="text-[13px] text-[#233564] font-bold cursor-pointer send_code_again">
                                                 ارسال مجدد کد</span>
                                         </div>
                                     </div>

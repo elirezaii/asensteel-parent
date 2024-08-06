@@ -45,7 +45,7 @@ $list_posts = new WP_Query($args);
 				</nav>
 				<div class="flex items-center gap-8">
 					<span class='text-[29px] text-[#233564] font-bold line-clamp-1 ml:text-[20px]'><?= @esc_attr($title_main) ?></span>
-					<span class="flex items-center gap-3 text-[12px] text-[#8ba5a5] whitespace-nowrap a-sm:hidden">
+					<span class="flex items-center gap-3 text-[13px] text-[#8ba5a5] whitespace-nowrap a-sm:hidden">
 						صفحه
 						<span class="text-[15px]"><?= @esc_attr($paged) ?></span>
 						از
@@ -56,8 +56,8 @@ $list_posts = new WP_Query($args);
 			</div>
 			<?php if (isset($list_category) && !empty($list_category)) { ?>
 				<div class="select-vip normal blog min-w-[240px] tab:min-w-full">
-					<div class="select-onclick hidden flex items-center justify-between text-[13px] border rounded-lg">
-						<span class="text text-[13px] text-[#6c8c8c] font-bold">
+					<div class="select-onclick hidden flex items-center justify-between text-[14px] border rounded-lg">
+						<span class="text text-[14px] text-[#6c8c8c] font-bold">
 							همه
 						</span>
 						<i class="icon-arrow-btn text-[7px] text-[#233564]"></i>
@@ -76,13 +76,13 @@ $list_posts = new WP_Query($args);
 				</div>
 			<?php } ?>
 			<form action="" class='rounded-[20px] bg-[#eaf1f1] min-w-[260px] a-md:w-full'>
-				<input name="search" value="<?= @esc_attr($search)  ?>" type="text" class='text-[13px] text-[#8da5a5] font-bold bg-transparent focus:outline-none px-6 py-5 w-full a-md:py-4' placeholder="برای جستجو کلمه مورد نظر را وارد نمایید ....">
+				<input name="search" value="<?= @esc_attr($search)  ?>" type="text" class='text-[14px] text-[#8da5a5] font-bold bg-transparent focus:outline-none px-6 py-5 w-full a-md:py-4' placeholder="برای جستجو کلمه مورد نظر را وارد نمایید ....">
 			</form>
 			<?php if (isset($list_link_bpv) && !empty($list_link_bpv)) { ?>
 				<div class="list-media-blog flex items-center gap-1 tab:w-full">
 					<?php foreach ($list_link_bpv as $key => $value) {
 					?>
-						<a href="<?= @esc_attr($value['url']) ?>" class="rounded-[20px] bg-white flex items-center gap-5 p-[17px] text-[13px] text-[#6c8c8c] tab:px-3 tab:grow <?= compare_urls($value['url']) ? 'active' : '' ?>">
+						<a href="<?= @esc_attr($value['url']) ?>" class="rounded-[20px] bg-white flex items-center gap-5 p-[17px] text-[14px] text-[#6c8c8c] tab:px-3 tab:grow <?= compare_urls($value['url']) ? 'active' : '' ?>">
 							<?= @esc_attr($value['title']) ?>
 							<i class="icon-<?= @esc_attr($key) ?> text-[18px] text-[#b2d3d3]"></i>
 						</a>

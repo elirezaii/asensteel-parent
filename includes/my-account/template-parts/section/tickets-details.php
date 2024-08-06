@@ -95,17 +95,17 @@ if ($has_setting_cap && isset($_POST["close-ticket"])) {
             <span class="text-[15px] text-[#4e6b6b] font-bold 2xl:text-[14px]">
                 <?= @esc_attr($ticket_main->title) ?>
             </span>
-            <span class="text-[14px] text-[#4e6b6b] font-bold mr-auto 2xl:text-[13px] a-md:mr-0">
+            <span class="text-[14px] text-[#4e6b6b] font-bold mr-auto 2xl:text-[14px] a-md:mr-0">
                 <?= @esc_attr(Hsupport_Admin::get_status_phrase($ticket_main->status)) ?>
             </span>
-            <span class="text-[14px] text-[#4e6b6b] font-bold 2xl:text-[13px]"><?= @esc_attr($ticket_main->section) ?></span>
+            <span class="text-[14px] text-[#4e6b6b] font-bold 2xl:text-[14px]"><?= @esc_attr($ticket_main->section) ?></span>
             <div class="flex items-center gap-2">
-                <span class="text-[12px] text-[#799696] font-bold">تاریخ ثبت</span>
-                <span class="text-[15px] text-[#4e6b6b] font-bold 2xl:text-[13px]"><?= @esc_attr(get_persian_post_date("d . m . Y", $ticket_main->created_at)) ?></span>
+                <span class="text-[13px] text-[#799696] font-bold">تاریخ ثبت</span>
+                <span class="text-[15px] text-[#4e6b6b] font-bold 2xl:text-[14px]"><?= @esc_attr(get_persian_post_date("d . m . Y", $ticket_main->created_at)) ?></span>
             </div>
             <div class="flex items-center gap-2">
-                <span class="text-[12px] text-[#799696] font-bold">آخرین بروزرسانی</span>
-                <span class="text-[15px] text-[#4e6b6b] font-bold 2xl:text-[13px]"><?= @humanTiming(strtotime($ticket_main->updated_at)) ?></span>
+                <span class="text-[13px] text-[#799696] font-bold">آخرین بروزرسانی</span>
+                <span class="text-[15px] text-[#4e6b6b] font-bold 2xl:text-[14px]"><?= @humanTiming(strtotime($ticket_main->updated_at)) ?></span>
             </div>
         </div>
     <?php } else { ?>
@@ -115,10 +115,10 @@ if ($has_setting_cap && isset($_POST["close-ticket"])) {
     <?php } ?>
     <?php if (isset($ticket_main) && $ticket_main->status == 0) { ?>
         <div class="bg-[#fafaf2] rounded-2xl border border-[#f1f1e0] flex items-center justify-between px-8 py-6 mb-5 a-md:mb-3 a-md:px-4 tab:flex-col tab:py-3">
-            <span class="text-[14px] text-[#806f58] font-bold a-md:text-[12px]">تیکت بسته شده
+            <span class="text-[14px] text-[#806f58] font-bold a-md:text-[13px]">تیکت بسته شده
                 است ، باید
                 تیکت جدید ثبت کنید</span>
-            <a href="<?= @home_url() . "/my-account/tickets/00" ?>" class="text-[13px] text-[#7f6b52] font-bold flex items-center gap-6 a-md:gap-2">
+            <a href="<?= @home_url() . "/my-account/tickets/00" ?>" class="text-[14px] text-[#7f6b52] font-bold flex items-center gap-6 a-md:gap-2">
                 ارسال تیکت جدید
                 <i class="icon-edit text-[16px] text-[#927f66]"></i>
             </a>
@@ -127,7 +127,7 @@ if ($has_setting_cap && isset($_POST["close-ticket"])) {
     <?php if ($has_setting_cap) { ?>
         <form method="post" class="mb-10">
             <div class="bg-red-50 rounded-2xl border border-[#f1f1e0] flex items-center justify-center px-8 py-6 mb-5 a-md:mb-3 a-md:px-4 tab:flex-col tab:py-3">
-                <button name="close-ticket" class="text-[13px] text-red-500 font-bold flex items-center gap-6 a-md:gap-2">
+                <button name="close-ticket" class="text-[14px] text-red-500 font-bold flex items-center gap-6 a-md:gap-2">
                     بستن تیکت
                     <i class="icon-edit text-[16px] text-red-500"></i>
                 </button>
@@ -138,7 +138,7 @@ if ($has_setting_cap && isset($_POST["close-ticket"])) {
         <form method="post" class="mb-10">
             <div class="grid grid-cols-3 gap-x-5 gap-8 mb-8 a-md:mb-3 a-md:gap-2">
                 <?php if (!$type) { ?>
-                    <input name="ticket-subject" type="text" placeholder="عنوان تیکت" class='text-[13px] text-[#6c8c8c] font-bold border border-[#d6e5e5] px-5 py-5 rounded-2xl col-span-2 focus:outline-none tab:col-span-3'>
+                    <input name="ticket-subject" type="text" placeholder="عنوان تیکت" class='text-[14px] text-[#6c8c8c] font-bold border border-[#d6e5e5] px-5 py-5 rounded-2xl col-span-2 focus:outline-none tab:col-span-3'>
                     <?php if (isset($ticket_department) && !empty($ticket_department)) { ?>
                         <div class="col-span-1 tab:col-span-3">
                             <select name="ticket-section" class="select2">
@@ -149,14 +149,14 @@ if ($has_setting_cap && isset($_POST["close-ticket"])) {
                         </div>
                     <?php } ?>
                 <?php } ?>
-                <textarea name="ticket-content" type="text" placeholder="لطفا پاسخ جدید خود را اینجا وارد نمایید ..." class='text-[13px] text-[#819e9e] font-bold border border-[#d6e5e5] px-5 py-9 rounded-2xl col-span-3 min-h-[250px] outline-none'></textarea>
+                <textarea name="ticket-content" type="text" placeholder="لطفا پاسخ جدید خود را اینجا وارد نمایید ..." class='text-[14px] text-[#819e9e] font-bold border border-[#d6e5e5] px-5 py-9 rounded-2xl col-span-3 min-h-[250px] outline-none'></textarea>
             </div>
             <div class="flex justify-between items-start gap-4 md:flex-col md:gap-4 tab:flex-col">
                 <!-- <div class="flex items-start gap-3 md:w-full">
                     <span class="copy-add-file-upload shadow-send-tickt border border-[#e7f2f2] text-[#233564] text-[14px] rounded-2xl bg-white flex cursor-pointer px-7 py-5">افزودن</span>
                     <div class="flex items-center flex-col gap-3  md:grow ListTicktFile ">
                         <label for="file-tickt-1" class="item-file shadow-send-tickt flex items-center justify-between gap-3 px-7 py-[21px] border border-[#e7f2f2] rounded-2xl bg-white min-w-[230px] cursor-pointer md:w-full md:min-w-0 tab:min-w-0">
-                            <span class="text-[12px] text-[#233564] font-bold">فایل خود را انتخاب کنید</span>
+                            <span class="text-[13px] text-[#233564] font-bold">فایل خود را انتخاب کنید</span>
                             <i class="icon-folder text-[#233564] text-[17px]"></i>
                             <input id="file-tickt-1" type="file" class="hidden" name="file-tickt[]">
                         </label>
@@ -181,19 +181,19 @@ if ($has_setting_cap && isset($_POST["close-ticket"])) {
                     <li>
                         <div class="item-ticket flex items-start gap-5 a-md:gap-2 <?= $ticket->supporter ? 'supporter' : '' ?>">
                             <?php if ($is_supporter) { ?>
-                                <span class='text-[14px] text-[#4e6b6b] font-bold a-md:text-[13px]'>پاسخ کارشناس <?= @esc_attr($ticket->supporter_name) ?> به شما</span>
+                                <span class='text-[14px] text-[#4e6b6b] font-bold a-md:text-[14px]'>پاسخ کارشناس <?= @esc_attr($ticket->supporter_name) ?> به شما</span>
                             <?php } else { ?>
                                 <div class="min-w-[44px] h-11 rounded-2xl bg-[#f7ead4] flex items-center justify-center a-md:min-w-[20px] a-md:h-5">
-                                    <i class="icon-user text-white text-[17px] a-md:text-[13px]"></i>
+                                    <i class="icon-user text-white text-[17px] a-md:text-[14px]"></i>
                                 </div>
                             <?php } ?>
                             <div>
-                                <div class="bg-[#f8f9f9] rounded-[20px] px-7 py-8 text-[12px] text-[#6a7f7f] leading-[2.3] mb-2 max-w-[770px] a-md:leading-[2] a-md:px-3 a-md:py-4">
+                                <div class="bg-[#f8f9f9] rounded-[20px] px-7 py-8 text-[13px] text-[#6a7f7f] leading-[2.3] mb-2 max-w-[770px] a-md:leading-[2] a-md:px-3 a-md:py-4">
                                     <?= esc_attr($ticket->messages) ?>
                                 </div>
                                 <div class="flex items-center gap-5 box-attach">
-                                    <span class="text-[13px] text-[#afb6b6] font-bold"><?= @esc_attr(get_persian_post_date("d . m . Y", $ticket->created_at)) ?></span>
-                                    <!-- <a href="" class="text-[13px] text-[#233564] font-bold flex items-center gap-2 tab:text-[12px] tab:gap-1">
+                                    <span class="text-[14px] text-[#afb6b6] font-bold"><?= @esc_attr(get_persian_post_date("d . m . Y", $ticket->created_at)) ?></span>
+                                    <!-- <a href="" class="text-[14px] text-[#233564] font-bold flex items-center gap-2 tab:text-[13px] tab:gap-1">
                                         <i class="icon-document text-[14px] text-[#f23248]"></i>
                                         دانلود فایل ضمیمه
                                     </a> -->

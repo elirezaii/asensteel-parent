@@ -31,7 +31,7 @@ $pic = get_info_shop_page($term_first->term_id, 'cart_pic', '');
         </a>
         <ul class="flex items-stretch gap-9 tab:flex-col tab:gap-2">
             <li class="flex flex-col justify-between gap-1 tab:flex-row">
-                <span class="text-[12px] text-[#a9bfbf] font-bold">آخرین نوسان قیمت</span>
+                <span class="text-[13px] text-[#5C8282] font-bold">آخرین نوسان قیمت</span>
                 <div class="flex items-center justify-center gap-3">
                     <div class="flex items-center gap-[2px] color">
                         <i class="icon-arrow-top-s text-[6px]"></i>
@@ -40,32 +40,32 @@ $pic = get_info_shop_page($term_first->term_id, 'cart_pic', '');
                     </div>
                     <div class="flex items-center gap-1 price_difference color">
                         <span class="text-[17px]"><?= @$get_price_change_info->price_difference ?></span>
-                        <span class="text-[11px]">تـــومـان</span>
+                        <span class="text-[12px]">تـــومـان</span>
                     </div>
                 </div>
             </li>
             <li class="flex flex-col justify-between gap-1 tab:flex-row">
-                <span class="text-[12px] text-[#a9bfbf] font-bold">آخرین بروزرسانی قیمت</span>
+                <span class="text-[13px] text-[#5C8282] font-bold">آخرین بروزرسانی قیمت</span>
                 <div class="text-[14px] text-[#457272] font-bold flex items-center gap-4">
                     <span><?= $get_price_change_info->latest_date ? @get_persian_post_date('H:i', $get_price_change_info->latest_date) : "" ?></span>
                     <span><?= $get_price_change_info->latest_date ? @get_persian_post_date('d . m . Y', $get_price_change_info->latest_date) : "" ?></span>
                 </div>
             </li>
             <li class="flex flex-col justify-between gap-1 tab:flex-row">
-                <span class="text-[12px] text-[#a9bfbf] font-bold">قیمت خرید کنونی</span>
+                <span class="text-[13px] text-[#5C8282] font-bold">قیمت خرید کنونی</span>
                 <div class="flex items-center gap-1">
                     <span class="text-[22px] text-[#233564] font-bold leading-[1]"><?= @number_format($get_price_change_info->latest_price) ?></span>
-                    <span class="text-[12px] text-[#457272] font-bold">تومان</span>
+                    <span class="text-[13px] text-[#457272] font-bold">تومان</span>
                 </div>
             </li>
             <?php if (isset($kg) && !empty($kg) && isset($term_unit->name) && !empty($term_unit->name)) { ?>
                 <li class="flex flex-col justify-between gap-1 tab:flex-row">
-                    <span class="text-[12px] text-[#a9bfbf] font-bold">وزن تقریبی هر <?= @esc_attr($term_unit->name) ?></span>
+                    <span class="text-[13px] text-[#5C8282] font-bold">وزن تقریبی هر <?= @esc_attr($term_unit->name) ?></span>
                     <div class="text-[18px] text-[#457272]  font-bold flex items-center gap-1">
                         <span>
                             <?= @esc_attr(number_format($kg)) ?>
                         </span>
-                        <span class="text-[11px] text-[#457272] font-bold">کیلوگرم</span>
+                        <span class="text-[12px] text-[#457272] font-bold">کیلوگرم</span>
                     </div>
                 </li>
             <?php } ?>
@@ -74,11 +74,11 @@ $pic = get_info_shop_page($term_first->term_id, 'cart_pic', '');
     <div class="mr-auto mt-auto a-sxl:m-auto a-sxl:mt-5 tab:w-full">
         <div class="flex items-center mb-1 gap-3">
             <?php if (!empty($list_unit_product)) { ?>
-                <span class="text-[13px] text-[#a9bfbf] font-bold"> واحد : </span>
-                <div class="text-[13px] text-[#457272] font-bold flex items-center gap-4">
+                <span class="text-[14px] text-[#a9bfbf] font-bold"> واحد : </span>
+                <div class="text-[14px] text-[#457272] font-bold flex items-center gap-4">
                     <div class="select-vip addtocart normal">
-                        <div class="select-onclick hidden flex items-center justify-between text-[13px] border rounded-lg">
-                            <span class="text text-[12px] text-[#233564] font-bold"> <?= @esc_attr($term_unit->name) ?></span>
+                        <div class="select-onclick hidden flex items-center justify-between text-[14px] border rounded-lg">
+                            <span class="text text-[15px] text-[#233564] font-bold"> <?= @esc_attr($term_unit->name) ?></span>
                             <i class="icon-arrow-btn text-[7px] text-[#233564]"></i>
                         </div>
                         <ul class="tab-title tab-title-select home flex items-center">

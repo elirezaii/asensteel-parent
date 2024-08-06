@@ -10,7 +10,7 @@
                 <span class='text-[29px] text-[#233564] font-black mb-2 tab:text-[20px] tab:mb-1'>
                     <?php the_title() ?>
                 </span>
-                <div class='text-[14px] text-[#233564] font-bold tab:text-[13px]'>
+                <div class='text-[14px] text-[#233564] font-bold tab:text-[14px]'>
                     <?php the_content() ?>
                 </div>
             </div>
@@ -54,10 +54,10 @@
                 <button type="submit" class='text-[18px] text-[#233564] font-bold bg-[#00ff9c] rounded-[13px] border border-[#4fcd9c] text-center py-5 px-3 cursor-pointer drop-shadow-transport-button a-md:text-[15px] tab:py-3 flex items-center justify-center'>محاسبه
                     کرایه حمل</button>
                 <div class="border border-[#d8e8e2] rounded-[13px] flex items-center justify-between px-6 py-2 bg-white">
-                    <span class='text-[17px] text-[#233564] font-bold a-md:text-[13px]'>قیمت :</span>
+                    <span class='text-[17px] text-[#233564] font-bold a-md:text-[14px]'>قیمت :</span>
                     <div class="flex items-center gap-2 a-md:gap-1">
                         <span class='price-transport text-[36px] text-[#233564] font-bold a-md:text-[20px]'>0</span>
-                        <span class='text-[17px] text-[#233564] font-bold a-md:text-[12px]'>تومان</span>
+                        <span class='text-[17px] text-[#233564] font-bold a-md:text-[13px]'>تومان</span>
                     </div>
                 </div>
             </form>

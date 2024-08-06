@@ -19,23 +19,23 @@ $active_address = get_user_meta(get_current_user_id(), 'active_address', true);
                         <span class='text-[18px] text-[#233564] font-bold line-clamp-1 mb-3 a-md:text-[14px]'>
                             <?= @esc_attr($item['address']) ?>
                         </span>
-                        <ul class='flex items-center gap-7 text-[13px] text-[#7b9494] font-bold mb-6'>
+                        <ul class='flex items-center gap-7 text-[14px] text-[#7b9494] font-bold mb-6'>
                             <?php if (isset($item['receiver']) && !empty($item['receiver'])) { ?>
                                 <li><?= @esc_attr($item['receiver']) ?></li>
                             <?php } ?>
                             <?php if (isset($item['postal_code']) && !empty($item['postal_code'])) { ?>
-                                <li class='text-[14px] a-md:text-[13px]'><?= @esc_attr($item['postal_code']) ?></li>
+                                <li class='text-[14px] a-md:text-[14px]'><?= @esc_attr($item['postal_code']) ?></li>
                             <?php } ?>
                             <?php if (isset($item['mobile']) && !empty($item['mobile'])) { ?>
-                                <li class='text-[14px] a-md:text-[13px]'><?= @esc_attr($item['mobile']) ?></li>
+                                <li class='text-[14px] a-md:text-[14px]'><?= @esc_attr($item['mobile']) ?></li>
                             <?php } ?>
                         </ul>
                         <div class="flex items-center gap-8">
-                            <span class='delete text-[13px] text-[#233564] font-bold flex items-center gap-2 cursor-pointer'>
+                            <span class='delete text-[14px] text-[#233564] font-bold flex items-center gap-2 cursor-pointer'>
                                 <i class="icon-close-box text-[17px]"></i>
                                 حذف
                             </span>
-                            <a href="<?= home_url() . "/my-account/address/" . $key ?>" class='text-[13px] text-[#233564] font-bold flex items-center gap-2'>
+                            <a href="<?= home_url() . "/my-account/address/" . $key ?>" class='text-[14px] text-[#233564] font-bold flex items-center gap-2'>
                                 <i class="icon-edit text-[17px]"></i>
                                 ویرایش
                             </a>
@@ -47,6 +47,6 @@ $active_address = get_user_meta(get_current_user_id(), 'active_address', true);
             <?php } ?>
         </ul>
     <?php } else { ?>
-        <span class="text-[13px] text-[#f03147] font-bold text-center flex justify-center p-5 pt-7">هیچ آدرسی ثبت نشده است</span>
+        <span class="text-[14px] text-[#f03147] font-bold text-center flex justify-center p-5 pt-7">هیچ آدرسی ثبت نشده است</span>
     <?php } ?>
 </div>

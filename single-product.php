@@ -49,8 +49,8 @@ $list_tab = [
                 <?= custom_display_breadcrumb() ?>
             </nav>
             <div class="flex items-center gap-2">
-                <span class='text-[12px] text-[#8ba5a5] font-bold'>کد محصول :</span>
-                <span class='text-[13px] text-[#8ba5a5] font-bold'>AS<?= the_ID() ?></span>
+                <span class='text-[13px] text-[#8ba5a5] font-bold'>کد محصول :</span>
+                <span class='text-[14px] text-[#8ba5a5] font-bold'>AS<?= the_ID() ?></span>
             </div>
         </div>
         <div class="max-w-[1270px] min-w-[1270px] m-auto a-sxl:min-w-full a-sxl:max-w-full">
@@ -60,15 +60,15 @@ $list_tab = [
                     <!-- <i class="icon-chart1 text-[20px] text-[#29cd8d] cursor-pointer py-3"></i> -->
                     <i data-id="<?php the_ID() ?>" class="icon-bookmark favorites-event-post  text-[17px] text-[#8ba5a5] cursor-pointer py-3"></i>
                     <i class="icon-share share-tap-single text-[17px] text-[#8ba5a5] cursor-pointer py-3"></i>
-                    <a href="#ScrollChangePriceChart" class="icon-statistics text-[11px] text-[#8ba5a5] cursor-pointer py-3"></a>
+                    <a href="#ScrollChangePriceChart" class="icon-statistics text-[12px] text-[#8ba5a5] cursor-pointer py-3"></a>
                     <span class="text-[23px] text-[#ffffff] font-bold bg-[#ff6600] rounded-[6px] flex flex-col py-2 px-[7px] leading-[1] my-3 avgRating">
-                        <?= avg_rating_post() ?> <i class="icon-menu2 text-[12px]"></i>
+                        <?= avg_rating_post() ?> <i class="icon-menu2 text-[13px]"></i>
                     </span>
                 </div>
             </div>
             <div class="grid grid-cols-3 gap-[210px] a-sxl:gap-[50px] lx:gap-9 a-lg:grid-cols-2 a-lg:mb-4 a-lg:gap-5 a-sm:grid-cols-1">
                 <div class="relative a-lg:order-2" id="ScrollChangePriceChart">
-                    <span class="title-contact text-[13px] text-[#96b2b2] font-bold flex mb-9 leading-[1] a-sm:mb-4">
+                    <span class="title-contact text-[14px] text-[#96b2b2] font-bold flex mb-9 leading-[1] a-sm:mb-4">
                         <span>نمودار نوسانات قیمت</span>
                     </span>
                     <canvas class="ChangePriceChart ChangePriceChart-js w-full max-h-[200px]" data-product-id="<?= is_singular() ? get_the_ID() : '' ?>"></canvas>
@@ -83,7 +83,7 @@ $list_tab = [
                     </div>
                     <ul class="w-full flex flex-col gap-2 mb-4">
                         <li class="flex items-center justify-between item-navasan <?= @$get_price_change_info->price_change ?>">
-                            <span class='text-[12px] text-[#457272] font-bold'>
+                            <span class='text-[13px] text-[#457272] font-bold'>
                                 آخرین نوسان قیمت
                             </span>
                             <div class="flex items-center gap-4">
@@ -94,13 +94,13 @@ $list_tab = [
                                 </div>
                                 <div class="flex items-center gap-1 color">
                                     <span class='text-[17px]'><?= @$get_price_change_info->price_difference ?></span>
-                                    <span class='text-[11px]'>تومان</span>
+                                    <span class='text-[12px]'>تومان</span>
                                 </div>
                             </div>
                         </li>
                         <li class="flex items-center justify-between">
-                            <span class='text-[12px] text-[#457272] font-bold'>آخرین بروزرسانی قیمت</span>
-                            <div class="flex items-center gap-3 text-[13px] text-[#457272]">
+                            <span class='text-[13px] text-[#457272] font-bold'>آخرین بروزرسانی قیمت</span>
+                            <div class="flex items-center gap-3 text-[14px] text-[#457272]">
                                 <?php if (isset($get_price_change_info->latest_date) && !empty($get_price_change_info->latest_date)) { ?>
                                     <span><?= $get_price_change_info->latest_date ? @get_persian_post_date('H:i', $get_price_change_info->latest_date) : "" ?></span>
                                     <span><?= $get_price_change_info->latest_date ? @get_persian_post_date('d . m . Y', $get_price_change_info->latest_date) : "" ?></span>
@@ -115,25 +115,25 @@ $list_tab = [
                         <?php if (isset($get_price_change_info->latest_price) && !empty($get_price_change_info->latest_price)) { ?>
                             <div class="flex items-center gap-1">
                                 <span class='text-[24px] text-[#233564] font-bold'><?= @number_format($get_price_change_info->latest_price) ?></span>
-                                <span class='text-[13px] text-[#457272] font-bold'>تومان</span>
+                                <span class='text-[14px] text-[#457272] font-bold'>تومان</span>
                             </div>
                         <?php } else { ?>
-                            <span class='text-[13px] text-[#457272] font-bold'>تماس بگیرید</span>
+                            <span class='text-[14px] text-[#457272] font-bold'>تماس بگیرید</span>
                         <?php } ?>
                     </div>
                     <div class="row-product cursor-pointer w-full" data-id="<?php the_ID() ?>">
                         <span class="openPoupupAddToCart drop-shadow-add-to-cart-single flex items-center gap-[18px] px-6 py-4 rounded-[32px] bg-[#233564] w-full mb-5 a-md:mb-4" data-price="<?= @(int)($get_price_change_info->latest_price) ?>" data-description="<?= @esc_attr($description_unit) ?>" data-units='<?= $list_unit_product ? json_encode($list_unit_product) : '' ?>'>
                             <i class="icon-cart1 text-[17px] text-[#22e498]"></i>
                             <span class='text-[20px] text-[#ffffff] font-black grow'>ثبت سفارش محصول</span>
-                            <i class="icon-arrrow-left text-[11px] text-[#fff] transition-3s"></i>
+                            <i class="icon-arrrow-left text-[12px] text-[#fff] transition-3s"></i>
                         </span>
                     </div>
                     <div class="flex items-center gap-2 w-full">
                         <?php if (isset($link_learn_buy) && !empty($link_learn_buy)) { ?>
-                            <?php generate_link($link_learn_buy, 'action-vip-single text-[13px] text-[#233564] font-bold flex items-center gap-2 rounded-[6px] border border-[#e7f2f2] py-2 px-3 m-auto', 'icon-alert text-[13px] text-[#f23248]') ?>
+                            <?php generate_link($link_learn_buy, 'action-vip-single text-[14px] text-[#233564] font-bold flex items-center gap-2 rounded-[6px] border border-[#e7f2f2] py-2 px-3 m-auto', 'icon-alert text-[14px] text-[#f23248]') ?>
                         <?php } ?>
                         <?php if (isset($list_product_best) && !empty($list_product_best)) { ?>
-                            <span class='best-price-tap text-[13px] text-[#ffffff] font-bold action-best-price-single px-2 py-2 flex items-center justify-center gap-4 rounded-[6px] grow cursor-pointer'>
+                            <span class='best-price-tap text-[14px] text-[#ffffff] font-bold action-best-price-single px-2 py-2 flex items-center justify-center gap-4 rounded-[6px] grow cursor-pointer'>
                                 مناسب ترین قیمت محصول
                                 <i class="icon-hot text-[14px]"></i>
                             </span>
@@ -143,7 +143,7 @@ $list_tab = [
                 <?php if ($list_experts_swiper) {
                     $i = 1; ?>
                     <div class="a-lg:order-3">
-                        <span class="title-contact experts-single-title text-[13px] text-[#96b2b2] font-bold flex mb-9 leading-[1] a-sm:mb-4">
+                        <span class="title-contact experts-single-title text-[14px] text-[#96b2b2] font-bold flex mb-9 leading-[1] a-sm:mb-4">
                             <span class="mr-auto pr-7 pl-0">کارشناسان فروش محصول</span>
                         </span>
                         <?php foreach ($list_experts_swiper as $key => $value) {
@@ -166,7 +166,7 @@ $list_tab = [
                                         <div class="mb-3">
                                             <a href="<?= $expert_post_type ? get_the_permalink($expert_post_type) : "#" ?>" class='text-[16px] text-[#3e6c6c] font-bold'><?= @esc_attr($user->display_name) ?></a>
                                             <?php if (isset($categories) && !empty($categories)) { ?>
-                                                <ul class="list-cat-quick flex items-center text-[12px] text-[#809e9e]">
+                                                <ul class="list-cat-quick flex items-center text-[13px] text-[#809e9e]">
                                                     <?php foreach ($categories as $key => $item) {
                                                         $term = get_term($item);
                                                         if ($term->name && $key < 1) {
@@ -179,7 +179,7 @@ $list_tab = [
                                         </div>
                                         <a href="<?= @esc_attr($phone_number['url']) ?>" rel="nofollow" class='text-[22px] text-[#3e6c6c] font-bold'><?= @title_generator($phone_number['title']) ?></a>
                                         <a href="<?= @esc_attr($internal_number['url']) ?>" rel="nofollow" class="bg-[#29cd8d] rounded-[5px] text-[#fff] px-1 leading-[1.4] flex items-center justify-between gap-1 min-w-[83px] max-w-max">
-                                            <span class="text-[11px]">داخلی</span>
+                                            <span class="text-[12px]">داخلی</span>
                                             <span class="text-[17px]"><?= @esc_attr($internal_number['title']) ?></span>
                                         </a>
                                     </div>
@@ -188,7 +188,7 @@ $list_tab = [
                                 <div class="flex items-stretch gap-2 shadow-connection-experts">
                                     <a href="<?= @esc_attr($button_call_number['url']) ?>" class="item rounded-[9px] border border-[#e7f2f2] bg-[#ffffff] h-12 flex items-center gap-3 justify-center grow">
                                         <i class="icon-call1 text-[15px] text-[#23cb83]"></i>
-                                        <span class='text-[13px] text-[#3e6c6c] font-bold'>تماس با کاشناس</span>
+                                        <span class='text-[14px] text-[#3e6c6c] font-bold'>تماس با کاشناس</span>
                                     </a>
                                     <a href="<?= @esc_attr($first_communication['url']) ?>" rel="nofollow" class="item rounded-[9px] border border-[#e7f2f2] bg-[#ffffff] h-12 flex items-center justify-center grow"><i class="icon-telegram1 text-[14px] text-[#49bee9]"></i></a>
                                     <a href="<?= @esc_attr($two_communication['url']) ?>" rel="nofollow" class="item rounded-[9px] border border-[#e7f2f2] bg-[#ffffff] h-12 flex items-center justify-center grow"><i class="icon-whatsapp1 text-[15px] text-[#23cb83]"></i></a>
@@ -209,7 +209,7 @@ $list_tab = [
                 <div class="border border-[#e7f2f2] rounded-[15px] mb-7 ml:mb-4 ml:border-none">
                     <div class="tab-title flex justify-center items-center list-tab-single-pro ml:grid ml:grid-cols-6 ml:gap-2 a-md:grid-cols-3">
                         <?php foreach ($list_tab as $key => $item) { ?>
-                            <span class='item-tab-single text-[14px] text-[#85a2a2] font-bold py-7 px-5 border-b-[3px] border-[#fff] cursor-pointer ml:text-[12px] ml:px-1 ml:py-4 ml:border ml:border-[#e7f2f2] ml:rounded-xl ml:text-center tab-<?= @esc_attr($item['name']) ?> <?= $i == 0  ? 'active' : '' ?>' data-tab="tab-single-product_<?= @esc_attr($item['name']) ?>" data-parent="tab-single-product"><?= @esc_attr($item['lable']) ?></span>
+                            <span class='item-tab-single text-[14px] text-[#85a2a2] font-bold py-7 px-5 border-b-[3px] border-[#fff] cursor-pointer ml:text-[13px] ml:px-1 ml:py-4 ml:border ml:border-[#e7f2f2] ml:rounded-xl ml:text-center tab-<?= @esc_attr($item['name']) ?> <?= $i == 0  ? 'active' : '' ?>' data-tab="tab-single-product_<?= @esc_attr($item['name']) ?>" data-parent="tab-single-product"><?= @esc_attr($item['lable']) ?></span>
                         <?php $i++;
                         } ?>
                     </div>

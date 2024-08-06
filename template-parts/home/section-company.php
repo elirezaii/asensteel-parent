@@ -14,13 +14,13 @@ $tabs = get_sub_field("tabs");
             <?php } ?>
             <div class="border-r border-[#dbeded] pr-4 mr-7 a-md:w-full a-md:pr-0 a-md:mr-0 a-md:border-0 a-md:order-3">
                 <div class="select-vip home">
-                    <div class="select-onclick hidden flex items-center justify-between text-[13px] px-5 py-5 border rounded-lg">
-                        <span class="text text-[13px] text-[#6c8c8c] font-bold"></span>
+                    <div class="select-onclick hidden flex items-center justify-between text-[14px] px-5 py-5 border rounded-lg">
+                        <span class="text text-[14px] text-[#6c8c8c] font-bold"></span>
                         <i class="icon-arrow-btn text-[7px] text-[#233564]"></i>
                     </div>
                     <ul class="tab-title tab-title-select home flex items-center">
                         <?php foreach ($tabs as $key => $value) { ?>
-                            <li class='item tab item-css text-[13px] text-[#233564] font-bold px-4 cursor-pointer <?= $key == 0 ? 'active' : '' ?>' data-tab="producer_<?= @$key ?>" data-parent="producer-tab">
+                            <li class='item tab item-css text-[14px] text-[#233564] font-bold px-4 cursor-pointer <?= $key == 0 ? 'active' : '' ?>' data-tab="producer_<?= @$key ?>" data-parent="producer-tab">
                                 <?= @esc_attr($value['title_tab']) ?>
                             </li>
                         <?php } ?>
@@ -28,7 +28,7 @@ $tabs = get_sub_field("tabs");
                 </div>
             </div>
             <?php if (!empty($link['url']) && !empty($link['title'])) { ?>
-                <a href="<?= @esc_attr($link['url']) ?>" target="<?= @esc_attr($link['target']) ?>" class='text-[13px] text-[#233564] font-bold flex items-center gap-5 mr-auto a-md:order-2'>
+                <a href="<?= @esc_attr($link['url']) ?>" target="<?= @esc_attr($link['target']) ?>" class='text-[14px] text-[#233564] font-bold flex items-center gap-5 mr-auto a-md:order-2'>
                     <span><?= @esc_attr($link['title']) ?></span>
                     <svg width="26" height="15">
                         <use xlink:href="#arrow-ic"></use>
@@ -48,7 +48,7 @@ $tabs = get_sub_field("tabs");
                                         <div class="flex items-center justify-between">
                                             <span class='text-[15px] text-[#233564] font-bold line-clamp-1'><?= @esc_attr($item['title']) ?></span>
                                             <?php if (isset($item['link']['url']) && !empty($item['link']['url'])) { ?>
-                                                <a href="<?= @esc_attr($item['link']['url']) ?>" target="<?= @esc_attr($item['link']['target']) ?>" class='text-[12px] text-[#233564] font-bold flex items-center gap-2 whitespace-nowrap'>
+                                                <a href="<?= @esc_attr($item['link']['url']) ?>" target="<?= @esc_attr($item['link']['target']) ?>" class='text-[13px] text-[#233564] font-bold flex items-center gap-2 whitespace-nowrap'>
                                                     کل محصولات
                                                     <svg width="26" height="15">
                                                         <use xlink:href="#arrow-ic"></use>

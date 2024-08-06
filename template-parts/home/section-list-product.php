@@ -15,12 +15,12 @@ $first_in_chart = null;
                 </span>
             <?php } ?>
             <?php if (isset($des) && !empty($des)) { ?>
-                <p class='text-[12px] text-[#839f9f] font-bold a-lg:order-3 a-lg:w-full'>
+                <p class='text-[13px] text-[#839f9f] font-bold a-lg:order-3 a-lg:w-full'>
                     <?= @esc_attr($des) ?>
                 </p>
             <?php } ?>
             <?php if (!empty($link['url']) && !empty($link['title'])) { ?>
-                <a href="<?= @esc_attr($link['url']) ?>" target="<?= @esc_attr($link['target']) ?>" class='text-[13px] text-[#233564] font-bold flex items-center gap-5 mr-auto a-lg:order-2'>
+                <a href="<?= @esc_attr($link['url']) ?>" target="<?= @esc_attr($link['target']) ?>" class='text-[14px] text-[#233564] font-bold flex items-center gap-5 mr-auto a-lg:order-2'>
                     <span><?= @esc_attr($link['title']) ?></span>
                     <svg width="26" height="15">
                         <use xlink:href="#arrow-ic"></use>
@@ -31,12 +31,12 @@ $first_in_chart = null;
         <div class="gap-5 grid 2xl:grid-cols-12 container-list-tab-p-index">
             <div class="col-shadow bg-white rounded-[20px] px-6 py-4 pb-9 2xl:col-span-3 a-lg:col-span-12">
                 <form action="" class="flex items-center border-b border-[#e9f3f3]">
-                    <input type="text" placeholder="دسته بندی را جستجو نمایید ..." class='search-input text-[12px] text-[#839f9f] font-bold grow focus:outline-none py-4 mb-4'>
-                    <button class='text-[13px] text-[#839f9f]'><i class="icon-search"></i></button>
+                    <input type="text" placeholder="دسته بندی را جستجو نمایید ..." class='search-input text-[13px] text-[#839f9f] font-bold grow focus:outline-none py-4 mb-4'>
+                    <button class='text-[14px] text-[#839f9f]'><i class="icon-search"></i></button>
                 </form>
                 <ul class="tab-title-o list-item-tab-product-index a-lg:grid a-lg:grid-cols-4 a-lg:gap-x-7 a-sm:grid-cols-2">
                     <?php foreach ($list as $key => $value) { ?>
-                        <li data-tab-o="list_tab_product_<?= @esc_attr($key) ?>" data-parent-o="list_tab_product" class="tab-o <?= $key == 0 ? "active" : '' ?> text-[13px] text-[#233564] font-bold flex items-center gap-4 py-[10px] border-b border-[#e9f3f3]">
+                        <li data-tab-o="list_tab_product_<?= @esc_attr($key) ?>" data-parent-o="list_tab_product" class="tab-o <?= $key == 0 ? "active" : '' ?> text-[14px] text-[#233564] font-bold flex items-center gap-4 py-[10px] border-b border-[#e9f3f3]">
                             <?= @wp_get_attachment_image($value['pic'], 'full', false, ['class' => 'w-3 h-3 object-contain']) ?>
                             <?= @esc_attr($value['title']) ?>
                             <i class="icon-arrrow-left text-[7px] text-[#b8cece] mr-auto"></i>
@@ -58,7 +58,7 @@ $first_in_chart = null;
                         <?php if ($query_post->have_posts()) { ?>
                             <div class="items-tab-content opacity-0 h-0 invisible w-full overflow-hidden active" data-name="<?= @esc_attr($value['title']) ?>" data-tabc-o="list_tab_product_<?= @esc_attr($key) ?>" data-parent-o="list_tab_product">
                                 <div class="flex items-center justify-between mx-9 py-7 border-b border-[#ebf5f5] a-md:px-3 a-md:mx-0 tab:py-5">
-                                    <span class='text-[12px] text-[#708e8e] font-bold flex items-center gap-2'>
+                                    <span class='text-[13px] text-[#708e8e] font-bold flex items-center gap-2'>
                                         بروزرسانی های قیمت
                                         <span class='text-[16px] text-[#233564] font-bold'><?= @esc_attr($value['title']) ?></span>
                                     </span>
@@ -69,7 +69,7 @@ $first_in_chart = null;
                                 </div>
                                 <table class="table-product-index product-list w-full" style="width: 100%;">
                                     <thead>
-                                        <tr class="text-[12px] text-[#708e8e] text-center">
+                                        <tr class="text-[13px] text-[#708e8e] text-center">
                                             <th class="py-7 tab:py-4">عنوان محصول</th>
                                             <?php foreach ($list_tax_head_table as $key => $value) { ?>
                                                 <th class="whitespace-nowrap"><?= get_post_by_slug($value['taxonomy']) ?></th>
@@ -107,9 +107,9 @@ $first_in_chart = null;
                                                 $title_custom = get_the_title();
                                             }
                                         ?>
-                                            <tr class="text-[13px] text-[#233564] font-bold text-center row-product item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>">
+                                            <tr class="text-[14px] text-[#233564] font-bold text-center row-product item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>">
                                                 <td class="py-[19px] text-right tab:py-4">
-                                                    <a href="<?php the_permalink() ?>" class="title line-clamp-1 text-[13px] max-w-[140px] min-w-[110px] tab:text-[12px]">
+                                                    <a href="<?php the_permalink() ?>" class="title line-clamp-1 text-[14px] max-w-[140px] min-w-[110px] tab:text-[13px]">
                                                         <span class="line-clamp-1">
                                                             <?= title_generator($title_custom, 'text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[3px] pb-[1px] leading-[0.7] mx-[2px]') ?>
                                                         </span>
@@ -137,10 +137,10 @@ $first_in_chart = null;
                                                 <td class="">
                                                     <div class="flex items-center justify-center gap-1">
                                                         <?php if ($get_price_change_info->latest_price != 0) { ?>
-                                                            <span class="text-[15px] text-[#1f4983] price tab:text-[13px]"><?= @number_format($get_price_change_info->latest_price) ?></span>
-                                                            <span class="text-[11px] text-[#7f92ab] tab:hidden">تـــومـان</span>
+                                                            <span class="text-[15px] text-[#1f4983] price tab:text-[14px]"><?= @number_format($get_price_change_info->latest_price) ?></span>
+                                                            <span class="text-[12px] text-[#7f92ab] tab:hidden">تـــومـان</span>
                                                         <?php } else { ?>
-                                                            <span class='text-[13px] text-[#7f92ab] whitespace-nowrap tab:text-[11px]'>تماس بگیرید</span>
+                                                            <span class='text-[14px] text-[#7f92ab] whitespace-nowrap tab:text-[12px]'>تماس بگیرید</span>
                                                         <?php } ?>
                                                     </div>
                                                 </td>
@@ -149,23 +149,23 @@ $first_in_chart = null;
                                                         <?php if ($get_price_change_info->percentage_change != 0) { ?>
                                                             <div class="flex items-center gap-[2px] color tab:hidden">
                                                                 <i class="icon-arrow-top-s text-[6px]"></i>
-                                                                <span class="text-[16px] tab:text-[13px]"><?= @$get_price_change_info->percentage_change ?></span>
+                                                                <span class="text-[16px] tab:text-[14px]"><?= @$get_price_change_info->percentage_change ?></span>
                                                                 <span class="text-[10px]">%</span>
                                                             </div>
                                                             <div class="flex items-center gap-1 price_difference color">
-                                                                <span class="text-[16px] tab:text-[13px]"><?= @$get_price_change_info->price_difference ?></span>
+                                                                <span class="text-[16px] tab:text-[14px]"><?= @$get_price_change_info->price_difference ?></span>
                                                                 <?php if ($get_price_change_info->price_difference != "ثابت") { ?>
-                                                                    <span class='text-[11px] tab:text-[10px]'>تـــومـان</span>
+                                                                    <span class='text-[12px] tab:text-[10px]'>تـــومـان</span>
                                                                 <?php } ?>
                                                             </div>
                                                         <?php } else { ?>
-                                                            <span class="text-[13px] text-[#acb6bd]">ثابت</span>
+                                                            <span class="text-[14px] text-[#acb6bd]">ثابت</span>
                                                         <?php } ?>
                                                     </div>
                                                 </td>
                                                 <td class="">
                                                     <div class="flex items-center justify-center gap-4 tab:gap-1">
-                                                        <span data-price="<?= @(int)($get_price_change_info->latest_price) ?>" data-description="<?= @esc_attr($description_unit) ?>" data-units='<?= $list_unit_product ? json_encode($list_unit_product) : '' ?>' class='text-[12px] text-[#233564] font-bold flex items-center gap-2 cursor-pointer whitespace-nowrap openPoupupAddToCart'>
+                                                        <span data-price="<?= @(int)($get_price_change_info->latest_price) ?>" data-description="<?= @esc_attr($description_unit) ?>" data-units='<?= $list_unit_product ? json_encode($list_unit_product) : '' ?>' class='text-[13px] text-[#233564] font-bold flex items-center gap-2 cursor-pointer whitespace-nowrap openPoupupAddToCart'>
                                                             <span class="tab:hidden"> ثبت سفارش</span>
                                                             <i class="icon-cart1 text-[17px] text-[#0de692]"></i>
                                                         </span>
@@ -184,10 +184,10 @@ $first_in_chart = null;
                     } ?>
                 </div>
             </div>
-            <div class="col-shadow flex flex-col bg-white rounded-[20px] p-[2px] px-7 py-9 2xl:col-span-12 tab:px-4 tab:py-6">
-                <span class='text-[12px] text-[#839f9f] font-bold flex mb-2'>نمودار تغییر قیمت</span>
+            <div class="col-shadow flex flex-col bg-white rounded-[20px] p-[2px] px-7 py-9 2xl:col-span-12 tab:px-4 tab:py-6 a-sxl:max-h-[400px]">
+                <span class='text-[13px] text-[#839f9f] font-bold flex mb-2'>نمودار تغییر قیمت</span>
                 <div class="flex items-center justify-between mb-9">
-                    <span class='title-chart text-[13px] text-[#233564] font-bold flex items-center gap-2'>
+                    <span class='title-chart text-[14px] text-[#233564] font-bold flex items-center gap-2'>
                         <?= get_the_title($first_in_chart) ?>
                     </span>
                     <i class="icon-full text-[14px] text-[#233564]"></i>
@@ -196,15 +196,15 @@ $first_in_chart = null;
                     <canvas class="w-full ChangePriceChart ChangePriceChart-js" data-product-id="<?= @$first_in_chart ?>"></canvas>
                 </div>
                 <!-- <ul class="flex flex-col gap-3 mb-7 mt-11 2xl:grid 2xl:grid-cols-4 2xl:gap-x-16 lx:grid-cols-2 a-md:grid-cols-1">
-                    <li class='text-[12px] text-[#233564] font-bold flex items-center gap-3 mb-2'>
+                    <li class='text-[13px] text-[#233564] font-bold flex items-center gap-3 mb-2'>
                         <span class="rounded-[2px] w-2 h-1 bg-[#f23248] inline-block"></span>
                         فولاد مبارکه نیشابور
-                        <span class='text-[12px] text-[#ffffff] font-bold bg-[#233564] rounded-[3px] px-1'>ارزان
+                        <span class='text-[13px] text-[#ffffff] font-bold bg-[#233564] rounded-[3px] px-1'>ارزان
                             ترین</span>
-                        <ins class='text-[13px] text-[#233564] font-bold no-underline mr-auto'>85,530</ins>
+                        <ins class='text-[14px] text-[#233564] font-bold no-underline mr-auto'>85,530</ins>
                     </li>
                 </ul>
-                <a href="#" class='text-[12px] text-[#233564] font-bold flex items-center gap-3'>
+                <a href="#" class='text-[13px] text-[#233564] font-bold flex items-center gap-3'>
                     <i class="icon-menu3 text-[10px] text-[#233564]"></i>
                     مشاهده محصول
                     <i class="icon-arrrow-left text-[7px] text-[#233564] mr-auto"></i>

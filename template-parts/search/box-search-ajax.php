@@ -9,11 +9,11 @@ $list_vip_search = get_field("list_vip_search", 'option');
             <div class="ml:hidden">
                 <div class="flex items-center justify-between py-7 close-box-search cursor-pointer ml:py-3">
                     <span class='text-[14px] text-[#233564] font-bold'><?= $search ? @esc_attr($search) : "بستن" ?></span>
-                    <i class='icon-close text-[12px] text-[#233564]'></i>
+                    <i class='icon-close text-[13px] text-[#233564]'></i>
                 </div>
                 <?php if (isset($list_vip_search) && !empty($list_vip_search)) { ?>
                     <div class="flex items-center gap-3 mb-6">
-                        <span class="text-[13px] text-[#233564] font-bold flex items-center gap-5 whitespace-nowrap">
+                        <span class="text-[14px] text-[#233564] font-bold flex items-center gap-5 whitespace-nowrap">
                             <div class="hot-box">
                                 <i class="icon-hot text-[17px] text-white"></i>
                             </div>
@@ -25,7 +25,7 @@ $list_vip_search = get_field("list_vip_search", 'option');
                             <div class="swiper-wrapper" aria-live="polite">
                                 <?php foreach ($list_vip_search as $key => $value) { ?>
                                     <div class="swiper-slide w-max">
-                                        <span class="bg-[#f4f8f8] text-[13px] text-[#233564] font-bold rounded-[10px] px-3 py-1 flex items-center gap-2 cursor-pointer">
+                                        <span class="bg-[#f4f8f8] text-[14px] text-[#233564] font-bold rounded-[10px] px-3 py-1 flex items-center gap-2 cursor-pointer">
                                             <?= @$value['text'] ?>
                                         </span>
                                     </div>

@@ -14,12 +14,12 @@ $cats = get_sub_field("cats");
             </div>
         <?php } ?>
         <?php if (isset($des) && !empty($des)) { ?>
-            <p class='text-[12px] text-[#839f9f] font-bold ml:order-3 ml:w-full'>
+            <p class='text-[13px] text-[#839f9f] font-bold ml:order-3 ml:w-full'>
                 <?= @esc_attr($des) ?>
             </p>
         <?php } ?>
         <?php if (!empty($link['title']) && !empty($link['url'])) { ?>
-            <a href="<?= @esc_attr($link['url']) ?>" target="<?= @esc_attr($link['target']) ?>" class='text-[13px] text-[#233564] font-bold flex items-center gap-4 mr-auto ml:order-2'>
+            <a href="<?= @esc_attr($link['url']) ?>" target="<?= @esc_attr($link['target']) ?>" class='text-[14px] text-[#233564] font-bold flex items-center gap-4 mr-auto ml:order-2'>
                 <?= @esc_attr($link['title']) ?>
                 <svg width="26" height="15">
                     <use xlink:href="#arrow-ic"></use>

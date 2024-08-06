@@ -24,12 +24,12 @@ $factor = get_field("factor", $order_id);
     </div>
     <div class="flex items-center flex-wrap gap-8 pb-9 mx-11 tab:mx-4 a-sxl:gap-4 ">
         <div class="flex flex-col gap-2">
-            <span class='text-[13px] text-[#86a4a4] font-bold'>شماره سفارش</span>
+            <span class='text-[14px] text-[#86a4a4] font-bold'>شماره سفارش</span>
             <span class='text-[15px] text-[#233564] font-bold'><?= $order_id ?></span>
         </div>
         <?php if (!empty($list_cat) && is_array($list_cat)) { ?>
             <div class="flex flex-col gap-2 ml-28 tab:ml-0">
-                <span class='text-[13px] text-[#86a4a4] font-bold'>محصولات</span>
+                <span class='text-[14px] text-[#86a4a4] font-bold'>محصولات</span>
                 <ul class="text-[14px] text-[#233564] font-bold flex items-center list-cat-quick">
                     <?php foreach ($list_cat as $key => $value) {
                     ?>
@@ -39,18 +39,18 @@ $factor = get_field("factor", $order_id);
             </div>
         <?php } ?>
         <div class="flex flex-col gap-2 ml-20 tab:ml-0">
-            <span class='text-[13px] text-[#86a4a4] font-bold'>مبلغ</span>
+            <span class='text-[14px] text-[#86a4a4] font-bold'>مبلغ</span>
             <span class='flex items-center gap-1'>
                 <span class='text-[15px] text-[#233564] font-bold'><?= @number_format($total_order) ?></span>
-                <span class='text-[12px] text-[#233564] font-bold'>تومان</span>
+                <span class='text-[13px] text-[#233564] font-bold'>تومان</span>
             </span>
         </div>
         <div class="flex flex-col gap-2">
-            <span class='text-[13px] text-[#86a4a4] font-bold'>تاریخ ثبت سفارش</span>
+            <span class='text-[14px] text-[#86a4a4] font-bold'>تاریخ ثبت سفارش</span>
             <span class='text-[15px] text-[#233564] font-bold'><?= get_the_date('d . m . Y', $order_id) ?></span>
         </div>
         <div class="flex flex-col gap-2 mr-auto tab:mr-0">
-            <span class='text-[13px] text-[#86a4a4] font-bold'>وضعیت</span>
+            <span class='text-[14px] text-[#86a4a4] font-bold'>وضعیت</span>
             <span class='text-[14px] text-[#233564] font-bold'><?= @$get_list_order_status[get_post_status($order_id)]['label'] ?></span>
         </div>
     </div>
@@ -58,12 +58,12 @@ $factor = get_field("factor", $order_id);
         <div class="step-by-step-cart grid grid-cols-8 border-y border-[#d5e6e6] mb-16 a-sxl:mb-5 a-sxl:grid-cols-4 a-sxl:grid-flow-dense tab:grid-cols-3">
             <div class="item flex flex-col items-center justify-start gap-5 border-x border-[#d5e6e6]">
                 <i class="icon-document text-[20px]"></i>
-                <span class='text-[13px] font-bold text-center'>بررسی قیمت و
+                <span class='text-[14px] font-bold text-center'>بررسی قیمت و
                     موجــــودی کالا</span>
             </div>
             <div class="item flex flex-col items-center justify-start gap-5 border-l border-[#d5e6e6]">
                 <i class="icon-document text-[20px]"></i>
-                <span class='text-[13px] font-bold text-center'>
+                <span class='text-[14px] font-bold text-center'>
                     ثبت درخواست اسـتعلام
                     سبــــد خرید
                 </span>
@@ -72,7 +72,7 @@ $factor = get_field("factor", $order_id);
             ?>
                 <div class="item flex flex-col items-center justify-start gap-5 border-l border-[#d5e6e6] <?= $key == get_post_status($order_id) ? "active" : "" ?>">
                     <i class="icon-<?= @esc_attr($value['icon']) ?> text-[20px]"></i>
-                    <span class='text-[13px] font-bold text-center'>
+                    <span class='text-[14px] font-bold text-center'>
                         <?= @esc_attr($value['step']) ?>
                     </span>
                 </div>
@@ -81,7 +81,7 @@ $factor = get_field("factor", $order_id);
     <?php } ?>
     <div class="flex items-center justify-between pl-28 lx:pl-10 a-md:flex-col a-md:pl-0 mb-9">
         <table class="table-product-panel" style="width: 100%;">
-            <thead class='text-[13px] text-[#86a4a4] font-bold'>
+            <thead class='text-[14px] text-[#86a4a4] font-bold'>
                 <th class="py-3 px-12 whitespace-nowrap">لیست محصولات</th>
                 <th class="px-12 whitespace-nowrap">مبلغ سفارش</th>
                 <th class="px-12 whitespace-nowrap">مقدار سفارش</th>

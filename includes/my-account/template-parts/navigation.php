@@ -51,14 +51,14 @@ $user_phone_number = get_user_meta(get_current_user_id(), USER_PHONE_NUMBER, tru
             <?php foreach ($list_navigation as $key => $item) {
             ?>
                 <li>
-                    <a href="<?= home_url() ?>/my-account/<?= @$key ?>" class="flex items-center text-[13px] text-[#749797] font-bold py-3 <?= strpos($request_uri, $key) !== false ? 'active' : '' ?>">
+                    <a href="<?= home_url() ?>/my-account/<?= @$key ?>" class="flex items-center text-[14px] text-[#749797] font-bold py-3 <?= strpos($request_uri, $key) !== false ? 'active' : '' ?>">
                         <?= @$item['title'] ?>
                         <i class="<?= @$item['icon'] ?> text-[#b4c9c9] mr-auto transition-3s"></i>
                     </a>
                 </li>
             <?php } ?>
             <li>
-                <a href="<?= wp_logout_url(home_url()) ?>" class="flex items-center text-[13px] text-[#749797] font-bold py-3">
+                <a href="<?= wp_logout_url(home_url()) ?>" class="flex items-center text-[14px] text-[#749797] font-bold py-3">
                     خروج از حساب
                     <i class="icon-power text-[#b4c9c9] text-[16px] mr-auto transition-3s"></i>
                 </a>

@@ -9,7 +9,7 @@ $list_link_bottom_main_menu = get_field("list_link_bottom_main_menu", 'option');
                 <ul class="min-w-[175px] max-w-[175px] menu-tab-list">
                     <?php foreach ($main_menu as $key => $value) { ?>
                         <li data-item="<?= $key ?>">
-                            <a href="<?= @esc_attr($value['link']['url']) ?>" class='text-[13px] text-[#233564] font-bold py-[10px] flex items-center gap-3 rounded-[8px] transition-3s'>
+                            <a href="<?= @esc_attr($value['link']['url']) ?>" class='text-[14px] text-[#233564] font-bold py-[10px] flex items-center gap-3 rounded-[8px] transition-3s'>
                                 <?= @wp_get_attachment_image($value['pic'], 'full', false, ['class' => 'w-3 h-3 object-contain mix-blend-darken']) ?>
                                 <span class="line-clamp-1 grow"><?= @esc_attr($value['link']['title']) ?></span>
                                 <i class="icon-arrrow-left text-[7px] text-[#b8cece] transition-3s"></i>
@@ -24,7 +24,7 @@ $list_link_bottom_main_menu = get_field("list_link_bottom_main_menu", 'option');
                                 <ul class="ListMegaMenu flex flex-col flex-wrap gap-x-12 grow min-h-[350px]">
                                     <?php foreach ($item['list'] as $key => $value) { ?>
                                         <li class="<?= $value['main'] == true ? "active" : '' ?>">
-                                            <a href="<?= @esc_attr($value['link']['url']) ?>" target="<?= @esc_attr($value['link']['target']) ?>" class='text-[13px] text-[#233564] font-bold py-[7px] line-clamp-1'>
+                                            <a href="<?= @esc_attr($value['link']['url']) ?>" target="<?= @esc_attr($value['link']['target']) ?>" class='text-[14px] text-[#233564] font-bold py-[7px] line-clamp-1'>
                                                 <?= @esc_attr($value['link']['title']) ?>
                                             </a>
                                         </li>
@@ -34,7 +34,7 @@ $list_link_bottom_main_menu = get_field("list_link_bottom_main_menu", 'option');
                             <div class="min-w-[155px]">
                                 <?php if (isset($item['list_size']) && !empty($item['list_size'])) { ?>
                                     <div class="mb-9">
-                                        <span class='text-[13px] text-[#233564] font-bold mb-4 flex'><?= @esc_attr($item['title_size']) ?></span>
+                                        <span class='text-[14px] text-[#233564] font-bold mb-4 flex'><?= @esc_attr($item['title_size']) ?></span>
                                         <div class="grid grid-cols-4 gap-2">
                                             <?php foreach ($item['list_size'] as $key => $value) {
                                             ?>
@@ -55,7 +55,7 @@ $list_link_bottom_main_menu = get_field("list_link_bottom_main_menu", 'option');
                                 ?>
                                     <div>
                                         <?php if (isset($item['title_expert']) && !empty($item['title_expert'])) { ?>
-                                            <span class='text-[13px] text-[#233564] font-bold mb-4 flex'>
+                                            <span class='text-[14px] text-[#233564] font-bold mb-4 flex'>
                                                 <?= @esc_attr($item['title_expert']) ?>
                                             </span>
                                         <?php } ?>
@@ -88,7 +88,7 @@ $list_link_bottom_main_menu = get_field("list_link_bottom_main_menu", 'option');
                         <?php foreach ($list_link_bottom_main_menu as $key => $value) {
                         ?>
                             <div class="swiper-slide w-max">
-                                <a href="<?= $value['link']['url'] ? esc_attr($value['link']['url']) : "#" ?>" target="<?= $value['link']['target'] ? esc_attr($value['link']['target']) : "#" ?>" class='text-[13px] text-[#233564] font-bold flex items-center gap-3'>
+                                <a href="<?= $value['link']['url'] ? esc_attr($value['link']['url']) : "#" ?>" target="<?= $value['link']['target'] ? esc_attr($value['link']['target']) : "#" ?>" class='text-[14px] text-[#233564] font-bold flex items-center gap-3'>
                                     <?= @wp_get_attachment_image($value['pic'], 'full', false, ['class' => 'w-6 h-6 object-contain']) ?>
                                     <span><?= @esc_attr($value['link']['title']) ?></span>
                                 </a>

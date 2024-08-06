@@ -14,13 +14,13 @@ $list_tab = get_sub_field("list_tab");
             <?php } ?>
             <div class="border-r border-[#dbeded] pr-4 mr-7 a-md:w-full a-md:pr-0 a-md:mr-0 a-md:border-0 a-md:order-3">
                 <div class="select-vip home">
-                    <div class="select-onclick hidden flex items-center justify-between text-[13px] px-5 py-5 border rounded-lg">
-                        <span class="text text-[13px] text-[#6c8c8c] font-bold"></span>
+                    <div class="select-onclick hidden flex items-center justify-between text-[14px] px-5 py-5 border rounded-lg">
+                        <span class="text text-[14px] text-[#6c8c8c] font-bold"></span>
                         <i class="icon-arrow-btn text-[7px] text-[#233564]"></i>
                     </div>
                     <ul class="tab-title tab-title-select home flex items-center">
                         <?php foreach ($list_tab as $key => $value) { ?>
-                            <li class='item tab item-css text-[13px] text-[#233564] font-bold px-4 cursor-pointer <?= $key == 0 ? 'active' : '' ?>' data-tab="experts_<?= @$key ?>" data-parent="expert-tab">
+                            <li class='item tab item-css text-[14px] text-[#233564] font-bold px-4 cursor-pointer <?= $key == 0 ? 'active' : '' ?>' data-tab="experts_<?= @$key ?>" data-parent="expert-tab">
                                 <?= @esc_attr($value['tab']) ?>
                             </li>
                         <?php } ?>
@@ -28,7 +28,7 @@ $list_tab = get_sub_field("list_tab");
                 </div>
             </div>
             <?php if (isset($count_expert) && !empty($count_expert)) { ?>
-                <span class='text-[12px] text-[#233564] font-bold mr-auto flex items-center gap-2 a-md:order-2'>
+                <span class='text-[13px] text-[#233564] font-bold mr-auto flex items-center gap-2 a-md:order-2'>
                     کارشناس
                     <ins class='text-[18px] text-[#233564] font-bold no-underline'><?= @esc_attr($count_expert) ?></ins>
                 </span>
@@ -63,7 +63,7 @@ $list_tab = get_sub_field("list_tab");
                                                         if ($term->name && $key <= 2) {
                                                     ?>
                                                             <li>
-                                                                <a href="<?= get_term_link($item) ?>" class='text-[12px] text-[#839f9f] font-bold line-clamp-1'><?= @esc_attr($term->name); ?></a>
+                                                                <a href="<?= get_term_link($item) ?>" class='text-[13px] text-[#839f9f] font-bold line-clamp-1'><?= @esc_attr($term->name); ?></a>
                                                             </li>
                                                     <?php }
                                                     } ?>
@@ -73,7 +73,7 @@ $list_tab = get_sub_field("list_tab");
                                                 <?= @title_generator($phone_number['title']) ?>
                                             </a>
                                             <a href="<?= @esc_attr($internal_number['url']) ?>" rel="nofollow" class='text-[17px] text-[#ffffff] font-bold bg-[#29cd8d] rounded-md flex items-center justify-between px-1 min-w-[83px] leading-[1] pt-[3px] pb-[2px]'>
-                                                <span class='text-[11px]'>داخلی</span>
+                                                <span class='text-[12px]'>داخلی</span>
                                                 <span><?= @esc_attr($internal_number['title']) ?></span>
                                             </a>
                                         </div>

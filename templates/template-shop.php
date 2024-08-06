@@ -40,17 +40,17 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
             <?php custom_display_breadcrumb() ?>
         </nav>
         <!-- <div class="flex items-center gap-1 a-md:hidden">
-            <span class='text-[12px] text-[#9fb8b8] font-bold'>محصول شاخص</span>
+            <span class='text-[13px] text-[#9fb8b8] font-bold'>محصول شاخص</span>
             <span class='text-[15px] text-[#9fb8b8] font-bold'>0</span>
         </div> -->
         <div class="flex items-center gap-1 a-md:hidden grow justify-end">
-            <span class='text-[12px] text-[#9fb8b8] font-bold'>کارخـــانــه</span>
+            <span class='text-[13px] text-[#9fb8b8] font-bold'>کارخـــانــه</span>
             <span class='text-[15px] text-[#9fb8b8] font-bold'><?= @count($list_producer) ?></span>
         </div>
     </div>
-    <div class="inline-flex items-center gap-6 text-white bg-[#f23248] rounded-[13px] px-6 py-4 mb-7 drop-title-tax tab:mb-4">
-        <span class='text-[13px] font-bold'>در حال مشاهده</span>
-        <span class='text-[15px] font-bold'><?= @esc_attr($term_head_name) ?></span>
+    <div class="inline-flex items-center gap-6 text-white bg-[#f23248] rounded-[13px] px-6 py-3 mb-7 drop-title-tax tab:mb-4">
+        <span class='text-[14px] font-bold'>در حال مشاهده</span>
+        <span class='text-[25px] font-bold'><?= @esc_attr($term_head_name) ?></span>
     </div>
     <?php if (!empty($list_category_swiper) || !empty($list_producer_swiper)) {
         $title_list_category_default_shop = get_field("title_list_category_default_shop", 'option');
@@ -70,7 +70,7 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
                                 <?php foreach ($list_category_swiper as $item) {
                                 ?>
                                     <div class="swiper-slide w-max">
-                                        <a href="<?= !empty($item['link']['url']) ? @esc_attr($item['link']['url']) : "#" ?>" target="<?= !empty($item['link']['target']) ? @esc_attr($item['link']['target']) : "" ?>" class='item text-[13px] text-[#6c8c8c] font-bold border border-[#e9f2f2] rounded-[10px] px-6 py-3 flex a-md:px-4 tab:py-2 <?= compare_urls($item['link']['url']) ? 'active' : '' ?>'>
+                                        <a href="<?= !empty($item['link']['url']) ? @esc_attr($item['link']['url']) : "#" ?>" target="<?= !empty($item['link']['target']) ? @esc_attr($item['link']['target']) : "" ?>" class='item text-[14px] text-[#233564] font-bold border border-[#e9f2f2] rounded-[10px] px-6 py-3 flex a-md:px-4 tab:py-2 <?= compare_urls($item['link']['url']) ? 'active' : '' ?>'>
                                             <?= !empty($item['link']['title']) ? @esc_attr($item['link']['title']) : "" ?>
                                         </a>
                                     </div>
@@ -97,7 +97,7 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
                                 <?php foreach ($list_producer_swiper as $key => $item) {
                                 ?>
                                     <div class="swiper-slide w-max">
-                                        <a href="<?= !empty($item['link']['url']) ? @esc_attr($item['link']['url']) : "#" ?>" target="<?= !empty($item['link']['target']) ? @esc_attr($item['link']['target']) : "" ?>" class='item text-[13px] text-[#6c8c8c] font-bold border border-[#e9f2f2] rounded-[10px] px-6 py-3 flex a-md:px-4 tab:py-2 <?= compare_urls($item['link']['url']) ? 'active' : '' ?>'>
+                                        <a href="<?= !empty($item['link']['url']) ? @esc_attr($item['link']['url']) : "#" ?>" target="<?= !empty($item['link']['target']) ? @esc_attr($item['link']['target']) : "" ?>" class='item text-[14px] text-[#233564] font-bold border border-[#e9f2f2] rounded-[10px] px-6 py-3 flex a-md:px-4 tab:py-2 <?= compare_urls($item['link']['url']) ? 'active' : '' ?>'>
                                             <?= !empty($item['link']['title']) ? @esc_attr($item['link']['title']) : "" ?>
                                         </a>
                                     </div>
@@ -113,7 +113,7 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
     <div class="flex items-start gap-7 a-xl:gap-3 lx:flex-col">
         <div class="box-fillter-sidebar min-w-[238px] max-w-[238px] sticky top-2 2xl:min-w-[0px] 2xl:z-[99999]">
             <label class="switch-button-wrap flex items-center justify-between mb-4 2xl:hidden" for="ShowPriceTax">
-                <span class='text-[13px] text-[#6c8c8c] font-bold'>نمایش قیمت با ارزش افزوده</span>
+                <span class='text-[14px] text-[#6c8c8c] font-bold'>نمایش قیمت با ارزش افزوده</span>
                 <div class="button-s ">
                     <span class="circle"></span>
                 </div>
@@ -131,21 +131,21 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
                 <div class="list-scroll 2xl:overflow-scroll 2xl:h-[90%]">
                     <div class="item-fillter-tax item-fillter-tax-producer rounded-[20px] bg-white border border-[#e8f1f1] mb-4 px-7 2xl:border-0 2xl:px-2 2xl:border-b 2xl:border-[#e0e0e0] 2xl:rounded-[0px] 2xl:mb-0">
                         <div class="widget-title flex items-center justify-between cursor-pointer py-4 border-b border-[#eaf3f3] 2xl:py-5 2xl:border-0">
-                            <span class='text-[13px] text-[#6c8c8c] font-bold'> کارخانه ها</span>
+                            <span class='text-[14px] text-[#6c8c8c] font-bold'> کارخانه ها</span>
                             <i class="arrow-fillter icon-arrow-btn text-[#9cb5b5] text-[6px] transition-3s"></i>
                         </div>
                         <ul class="list-filter-item mb-7 mt-8 max-h-[195px] overflow-y-scroll hidden producer-fillter">
                             <li>
                                 <input name="brand_filter" type="radio" id="producer_0" class="hidden" value="0" checked>
                                 <label for="producer_0" class="item line-clamp-1 flex items-center">
-                                    <span class="line-clamp-1 text-[12px] text-[#6c8c8c]">همه</span>
+                                    <span class="line-clamp-1 text-[13px] text-[#6c8c8c]">همه</span>
                                 </label>
                             </li>
                             <?php foreach ($list_producer as $key => $value) { ?>
                                 <li>
                                     <input name="brand_filter" type="radio" id="producer_<?= @$value->producer_id ?>" class="hidden" value="<?= @$value->producer_id ?>">
                                     <label for="producer_<?= @$value->producer_id ?>" class="item line-clamp-1 flex items-center">
-                                        <span class="line-clamp-1 text-[12px] text-[#6c8c8c]"><?= @$value->producer_name ?></span>
+                                        <span class="line-clamp-1 text-[13px] text-[#6c8c8c]"><?= @$value->producer_name ?></span>
                                     </label>
                                 </li>
                             <?php }  ?>
@@ -175,10 +175,10 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
                         <?= single_term_title() ?>
                     </span>
 
-                    <div class="text-[12px] text-[#84a2a2] leading-[2] mb-11 des-js overflow-hidden transition-3s content-post landing-content" data-height="400">
+                    <div class="text-[13px] text-[#84a2a2] leading-[2] mb-11 des-js overflow-hidden transition-3s content-post landing-content" data-height="400">
                         <?= tag_description() ?>
                     </div>
-                    <span class="text-[11px] text-[#84a2a2] cursor-pointer flex items-center gap-4 show-more-js ">
+                    <span class="text-[12px] text-[#84a2a2] cursor-pointer flex items-center gap-4 show-more-js ">
                         <i class="icon-arrow-btn1 text-[8px] text-[#ffffff] bg-[#bed6d6] w-4 h-4 rounded-[6px] flex items-center justify-center"></i>
                         <span>مشاهده بیشتر</span>
                     </span>
@@ -207,7 +207,7 @@ $list_experts_swiper = get_info_shop_page($current_term->term_id, 'list_experts'
         </svg>
     </div>
     <label class="tax-responsive switch-button-wrap hidden fixed right-[15px] bottom-[174px] z-[999] bg-slate-100 w-10 h-14 flex-col items-center justify-center rounded-[10px] 2xl:flex" for="ShowPriceTax">
-        <span class="text-[13px] text-[#233564] font-bold">TAX</span>
+        <span class="text-[14px] text-[#233564] font-bold">TAX</span>
         <div class="button-s">
             <span class="circle"></span>
         </div>

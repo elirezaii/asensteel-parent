@@ -154,11 +154,11 @@ function print_msg($msg, $type = 'error') {
     if (!empty($msg)) {
         if ($type == 'error') {
             echo '<p
-    class="p-3 mb-3  bg-white text-gray-600 font-medium text-[13px]  border-solid border-t-2 border-red-500  list-none w-auto break-words shadow-[0px_0px_1px_1px_#e9ebed] rounded-lg">
+    class="p-3 mb-3  bg-white text-gray-600 font-medium text-[14px]  border-solid border-t-2 border-red-500  list-none w-auto break-words shadow-[0px_0px_1px_1px_#e9ebed] rounded-lg">
     ' . $msg . '</p>';
         } else {
             echo '<p
-        class="p-3 mb-3  bg-white text-gray-600 font-medium text-[13px]  border-solid border-t-2 border-green-500  list-none w-auto break-words shadow-[0px_0px_1px_1px_#e9ebed] rounded-lg">
+        class="p-3 mb-3  bg-white text-gray-600 font-medium text-[14px]  border-solid border-t-2 border-green-500  list-none w-auto break-words shadow-[0px_0px_1px_1px_#e9ebed] rounded-lg">
         ' . $msg . '</p>';
         }
     }

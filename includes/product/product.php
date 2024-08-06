@@ -312,7 +312,7 @@ function insert_product_price($product_id, $user_id, $price) {
     $table_name = $wpdb->prefix . PRODUCTPRICING;
     $now = current_time('mysql');
     $today = current_time('Y-m-d'); // Get current date
-
+    $price = calculatePriceWithoutTax($price, 10);
     // Check if a record for the same product, user and date exists
     $existing_record = $wpdb->get_var($wpdb->prepare(
         "
@@ -818,3 +818,12 @@ function func_show_more_lahzei() {
 
 add_action("wp_ajax_{$action_show_more_lahzei}", 'func_show_more_lahzei');
 add_action("wp_ajax_nopriv_{$action_show_more_lahzei}", 'func_show_more_lahzei');
+
+
+
+function calculatePriceWithoutTax($priceWithTax, $taxRate) {
+    // taxRate should be given as a percentage, e.g., 9 for 9%
+    $taxMultiplier = 1 + ($taxRate / 100);
+    $priceWithoutTax = $priceWithTax / $taxMultiplier;
+    return $priceWithoutTax;
+}

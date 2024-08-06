@@ -25,9 +25,9 @@ function get_result_search_best_price() {
                     $query_product->the_post();
                 ?>
                     <li>
-                        <a href="<?= add_query_arg('add', get_the_ID(), get_the_permalink($page_id)) ?>" class="bg-white border border-[#e5e8f0] text-[13px] text-[#717f94] font-bold px-5 py-3 rounded-[15px] flex items-center justify-between">
+                        <a href="<?= add_query_arg('add', get_the_ID(), get_the_permalink($page_id)) ?>" class="bg-white border border-[#e5e8f0] text-[14px] text-[#717f94] font-bold px-5 py-3 rounded-[15px] flex items-center justify-between">
                             <?= the_title() ?>
-                            <span class="opacity-0 text-[13px] text-[#f03147] transition-s">
+                            <span class="opacity-0 text-[14px] text-[#f03147] transition-s">
                                 انتخاب
                             </span>
                         </a>

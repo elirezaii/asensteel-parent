@@ -16,7 +16,7 @@ $podcast_media = get_field("podcast_media", $post_id);
 <div class="box-audio-index archive relative mb-12 ml:mb-3">
     <div class="flex flex-col absolute -top-[3px] z-10">
         <?php if (isset($parts_post_first) && !empty($parts_post_first)) { ?>
-            <span class='text-[12px] text-[#4e6b6b] font-bold'>پادکست شماره
+            <span class='text-[13px] text-[#4e6b6b] font-bold'>پادکست شماره
                 <?= @esc_attr($parts_post_first) ?></span>
         <?php } ?>
         <span class='text-[16px] text-[#4e6b6b] font-bold line-clamp-1 ml:text-[14px]'>
@@ -27,16 +27,16 @@ $podcast_media = get_field("podcast_media", $post_id);
         <source src="<?= @$podcast_media['url'] ?>" type="<?= @$podcast_media['mime_type'] ?>" />
     </audio>
 </div>
-<div class='text-[12px] text-[#4f7272] font-bold leading-[2.1] text-justify mb-12 ml:mb-3 ml:line-clamp-4 ml:leading-[1.8]'>
+<div class='text-[13px] text-[#4f7272] font-bold leading-[2.1] text-justify mb-12 ml:mb-3 ml:line-clamp-4 ml:leading-[1.8]'>
     <?= get_the_excerpt($post_id) ?>
 </div>
 <div class="rating-post">
     <div class="flex items-center gap-7 mb-11 ml:mb-3">
-        <span class='share-single-event text-[12px] text-[#233564] font-bold flex items-center gap-2 cursor-pointer' data-title="<?= @get_the_title($post_id) ?>" data-url="<?= get_the_permalink($post_id) ?>" data-homeurl="<?php home_url() ?>">
+        <span class='share-single-event text-[13px] text-[#233564] font-bold flex items-center gap-2 cursor-pointer' data-title="<?= @get_the_title($post_id) ?>" data-url="<?= get_the_permalink($post_id) ?>" data-homeurl="<?php home_url() ?>">
             <i class="icon-share text-[15px]"></i>
             اشتراک
         </span>
-        <a href="<?= @esc_attr($podcast_media['url']) ?>" class='text-[12px] text-[#233564] font-bold flex items-center gap-2' rel="noreferrer nofollow noopener" download="">
+        <a href="<?= @esc_attr($podcast_media['url']) ?>" class='text-[13px] text-[#233564] font-bold flex items-center gap-2' rel="noreferrer nofollow noopener" download="">
             <i class="icon-save text-[15px]"></i>
             دانلود
         </a>
@@ -48,7 +48,7 @@ $podcast_media = get_field("podcast_media", $post_id);
         </div>
     </div>
     <div>
-        <span class="title-contact text-[13px] text-[#6e8d8d] flex mb-8 ml:mb-3">
+        <span class="title-contact text-[14px] text-[#6e8d8d] flex mb-8 ml:mb-3">
             <span>چه امتیازی به این پست و محتوای آن میدهید</span>
         </span>
         <div class="grid grid-cols-3 gap-4 list-item-rating-podcast ml:gap-2 rating-list-text" data-id="<?= @esc_attr($post_id) ?>">

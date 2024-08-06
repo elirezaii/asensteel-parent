@@ -8,16 +8,16 @@ $parts = get_field("parts", get_the_ID());
     <div class="flex flex-col justify-between">
         <div class="flex items-center gap-8 ml:gap-4">
             <?php if (isset($parts) && !empty($parts)) { ?>
-                <span class='text-[12px] text-[#97b6b6] font-bold'>پادکست شماره
+                <span class='text-[13px] text-[#97b6b6] font-bold'>پادکست شماره
                     <?= @esc_attr($parts) ?></span>
             <?php } ?>
-            <span class='text-[12px] text-[#97b6b6] font-bold'><?= get_the_date('d . m . Y', get_the_ID()) ?></span>
+            <span class='text-[13px] text-[#97b6b6] font-bold'><?= get_the_date('d . m . Y', get_the_ID()) ?></span>
         </div>
-        <span class='text-[16px] text-[#233564] font-bold line-clamp-1 ml:text-[13px]'>
+        <span class='text-[16px] text-[#233564] font-bold line-clamp-1 ml:text-[14px]'>
             <?php the_title() ?>
         </span>
     </div>
-    <a href="<?= add_query_arg('post_id', get_the_ID()) ?>" class="mr-auto text-[14px] text-[#9eb6b6] flex items-center gap-6 cursor-pointer ml:text-[13px]">
+    <a href="<?= add_query_arg('post_id', get_the_ID()) ?>" class="mr-auto text-[14px] text-[#9eb6b6] flex items-center gap-6 cursor-pointer ml:text-[14px]">
         <span class="ml:hidden">پخش پادکست</span>
         <i class="icon-play text-[17px] text-[#c2d8d8]"></i>
     </a>

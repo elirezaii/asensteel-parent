@@ -31,8 +31,8 @@ $banner = get_field("banner");
                                         </span>
                                     <?php } ?>
                                     <?php if (isset($barcode['des']) && !empty($barcode['des'])) { ?>
-                                        <span class='text-[13px] text-[#f23248] font-bold flex items-center gap-2'>
-                                            <i class='icon-alert text-[13px]'></i>
+                                        <span class='text-[14px] text-[#f23248] font-bold flex items-center gap-2'>
+                                            <i class='icon-alert text-[14px]'></i>
                                             <?= @esc_attr($barcode['des']) ?>
                                         </span>
                                     <?php } ?>
@@ -43,13 +43,13 @@ $banner = get_field("banner");
                         <ul class="flex flex-col gap-5">
                             <li class="flex items-center gap-4 tab:flex-wrap tab:bg-[#fafafa] tab:p-3 tab:rounded-xl">
                                 <?php if (isset($adress['title']) && !empty($adress['title'])) { ?>
-                                    <span class='text-[12px] text-[#233564] font-bold flex items-center gap-4 grow tab:w-full tab:text-[13px]'>
+                                    <span class='text-[13px] text-[#233564] font-bold flex items-center gap-4 grow tab:w-full tab:text-[14px]'>
                                         <i class="icon-map text-[14px] text-[#f23248]"></i>
                                         <?= @esc_attr($adress['title']) ?>
                                     </span>
                                 <?php } ?>
                                 <?php if (isset($adress['link']) && !empty($adress['link']['url']) && !empty($adress['link']['title'])) { ?>
-                                    <a href="<?= @esc_attr($adress['link']['url']) ?>" target="_blank" rel="noreferrer nofollow noopener" class='text-[12px] text-[#233564] font-bold tab:text-[13px]'>
+                                    <a href="<?= @esc_attr($adress['link']['url']) ?>" target="_blank" rel="noreferrer nofollow noopener" class='text-[13px] text-[#233564] font-bold tab:text-[14px]'>
                                         <?= @esc_attr($adress['link']['title']) ?>
                                     </a>
                                 <?php } ?>
@@ -57,7 +57,7 @@ $banner = get_field("banner");
                             <?php if (isset($call_center['list']) && !empty($call_center['list'])) { ?>
                                 <li class="flex items-center gap-4 leading-[1] tab:flex-wrap tab:bg-[#fafafa] tab:p-3 tab:rounded-xl">
                                     <?php if (isset($call_center['title']) && !empty($call_center['title'])) { ?>
-                                        <span class='text-[12px] text-[#233564] font-bold flex items-center gap-4 grow tab:w-full tab:text-[13px]'>
+                                        <span class='text-[13px] text-[#233564] font-bold flex items-center gap-4 grow tab:w-full tab:text-[14px]'>
                                             <i class="icon-call1 text-[14px] text-[#f23248]"></i>
                                             <?= @esc_attr($call_center['title']) ?>
                                         </span>
@@ -73,14 +73,14 @@ $banner = get_field("banner");
                             <?php if (isset($email['list']) && !empty($email['list'])) { ?>
                                 <li class="flex items-center gap-4 tab:flex-wrap tab:bg-[#fafafa] tab:p-3 tab:rounded-xl">
                                     <?php if (isset($email['title']) && !empty($email['title'])) { ?>
-                                        <span class='text-[12px] text-[#233564] font-bold flex items-center gap-4 grow tab:w-full tab:text-[13px]'>
+                                        <span class='text-[13px] text-[#233564] font-bold flex items-center gap-4 grow tab:w-full tab:text-[14px]'>
                                             <i class="icon-email text-[14px] text-[#f23248]"></i>
                                             <?= @esc_attr($email['title']) ?>
                                         </span>
                                     <?php } ?>
                                     <?php foreach ($email['list'] as $key => $value) {
                                     ?>
-                                        <a href="<?= @esc_attr($value['link']['url']) ?>" rel="noreferrer nofollow noopener" class='text-[12px] text-[#233564] font-bold '>
+                                        <a href="<?= @esc_attr($value['link']['url']) ?>" rel="noreferrer nofollow noopener" class='text-[13px] text-[#233564] font-bold '>
                                             <?= @esc_attr($value['link']['title']) ?>
                                         </a>
                                     <?php } ?>
@@ -89,14 +89,14 @@ $banner = get_field("banner");
                             <?php if (isset($social['list']) && !empty($social['list'])) { ?>
                                 <li class="flex items-center gap-4 tab:flex-wrap tab:bg-[#fafafa] tab:p-3 tab:rounded-xl">
                                     <?php if (isset($social['title']) && !empty($social['title'])) { ?>
-                                        <span class='text-[12px] text-[#233564] font-bold flex items-center gap-4 grow tab:w-full tab:text-[13px]'>
+                                        <span class='text-[13px] text-[#233564] font-bold flex items-center gap-4 grow tab:w-full tab:text-[14px]'>
                                             <i class="icon-chat1 text-[14px] text-[#f23248]"></i>
                                             <?= @esc_attr($social['title']) ?>
                                         </span>
                                     <?php } ?>
                                     <?php foreach ($social['list'] as $key => $value) {
                                     ?>
-                                        <a href="<?= @esc_attr($value['link']['url']) ?>" rel="noreferrer nofollow noopener" class='text-[12px] text-[#233564] font-bold'>
+                                        <a href="<?= @esc_attr($value['link']['url']) ?>" rel="noreferrer nofollow noopener" class='text-[13px] text-[#233564] font-bold'>
                                             <?= @esc_attr($value['link']['title']) ?>
                                         </a>
                                     <?php } ?>
@@ -198,7 +198,7 @@ $banner = get_field("banner");
                             </svg>
                         </a>
                         <div class="flex items-center rounded-xl bg-white grow box-select-location tab:w-full">
-                            <span class="text-[13px] text-[#8ea9a9] font-bold whitespace-nowrap pr-5 border-r border-[#e4e8ef]">
+                            <span class="text-[14px] text-[#8ea9a9] font-bold whitespace-nowrap pr-5 border-r border-[#e4e8ef]">
                                 مشاهده آدرس
                             </span>
                             <select class="select2">
