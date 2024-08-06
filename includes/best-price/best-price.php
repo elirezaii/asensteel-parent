@@ -106,3 +106,38 @@ function get_list_best_price($product_id) {
         }
     }
 }
+
+
+
+
+function get_list_best_price_cat($product_id, $tax = 'product_category', $per_page = 8) {
+    $product_tax = get_first_taxonomy_term($product_id, $tax);
+    $product_category = get_first_taxonomy_term($product_id, 'product_category');
+    $parameters_best_price = get_field("parameters_best_price", 'term_' . $product_category->term_id);
+    if ($product_category) {
+        $args = array(
+            'post_type' => 'product',
+            'tax_query' => array(
+                'relation' => 'AND'
+            ),
+            'posts_per_page' => $per_page
+        );
+        if (!empty($parameters_best_price)) {
+            $args['tax_query'][] = array(
+                'taxonomy' => $tax,
+                'field' => 'term_id',
+                'terms' => $product_tax->term_id,
+            );
+            foreach ($parameters_best_price as $key => $value) {
+                $product_term = get_first_taxonomy_term($product_id, $value->post_name);
+                $args['tax_query'][] = array(
+                    'taxonomy' => $value->post_name,
+                    'field' => 'term_id',
+                    'terms' => $product_term->term_id,
+                );
+            }
+            $query = new WP_Query($args);
+            return $query;
+        }
+    }
+}

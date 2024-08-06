@@ -117,12 +117,12 @@ $table_feature_archive = get_field("table_feature_archive", 'option') ?? [];
                 $title_custom = get_the_title(get_the_ID());
             }
         ?>
-            <tr class="text-[14px] text-[#233564] font-bold text-center row-product item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>">
+            <tr class="text-[13px] text-[#233564] font-bold text-center row-product item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>">
                 <td class="py-[19px] text-right tab:py-3">
                     <span class="flex items-center gap-2 tab:gap-1">
                         <i class="icon-arrow-down-title-tr icon-arrow-btn w-6 h-6 flex items-center justify-center border rounded-full text-[6px] transition-s bg-white cursor-pointer"></i>
-                        <a href="<?php the_permalink() ?>" class="title line-clamp-1 text-[14px] max-w-[200px] min-w-[200px] tab:text-[13px] tab:max-w-[140px] tab:min-w-[140px]">
-                            <span class="line-clamp-1">
+                        <a href="<?php the_permalink() ?>" class="title block text-[14px] max-w-[200px] min-w-[200px] tab:text-[13px] tab:max-w-[140px] tab:min-w-[140px]">
+                            <span class="truncate block">
                                 <?= title_generator($title_custom, 'text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[2px] pb-[1px] leading-[0.7]') ?>
                             </span>
                         </a>
@@ -157,7 +157,7 @@ $table_feature_archive = get_field("table_feature_archive", 'option') ?? [];
                             <span class="text-[15px] text-[#1f4983] price tab:text-[14px]"><?= @number_format($get_price_change_info->latest_price) ?></span>
                             <span class="text-[12px] text-[#7f92ab] tab:hidden">تـــومـان</span>
                         <?php } else { ?>
-                            <span class='text-[14px] text-[#7f92ab] whitespace-nowrap tab:text-[12px]'>تماس بگیرید</span>
+                            <span class='text-[13px] text-[#7f92ab] whitespace-nowrap tab:text-[12px]'>تماس بگیرید</span>
                         <?php } ?>
                     </div>
                 </td>
@@ -169,7 +169,7 @@ $table_feature_archive = get_field("table_feature_archive", 'option') ?? [];
                             <span class="text-[10px]">%</span>
                         </div>
                         <div class="flex items-center gap-1 price_difference color">
-                            <span class="text-[16px] tab:text-[14px]"><?= @$get_price_change_info->price_difference ?></span>
+                            <span class="text-[14px] tab:text-[14px]"><?= @$get_price_change_info->price_difference ?></span>
                             <?php if ($get_price_change_info->price_difference != "ثابت") { ?>
                                 <span class='text-[12px] tab:text-[10px]'>تـــومـان</span>
                             <?php } ?>

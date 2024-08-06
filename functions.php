@@ -295,3 +295,15 @@ function custom_menu_item_image($title, $item, $args, $depth) {
     return $title;
 }
 add_filter('nav_menu_item_title', 'custom_menu_item_image', 10, 4);
+
+
+function send_ticket_notification($ticket_id) {
+    $admin_email = get_option('admin_email');
+    $subject = 'تیکت جدید ثبت شد';
+    $ticket_link = home_url() . '/my-account/tickets/' . $ticket_id;
+    $message = 'تیکت جدیدی با شماره ' . $ticket_id . ' ثبت شد. لطفاً آن را بررسی کنید.<br>';
+    $message .= 'لینک تیکت: <a href="' . $ticket_link . '">' . $ticket_link . '</a>';
+    $headers = array('Content-Type: text/html; charset=UTF-8');
+
+    wp_mail($admin_email, $subject, $message, $headers);
+}

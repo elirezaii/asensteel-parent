@@ -3107,21 +3107,25 @@ $(".head-weight-table").click(function () {
 
 $(".box-header-sticky").ready(function () {
     $(".box-header-sticky").ready(function () {
+        var documentHeight = $(document).height();
+        var windowHeight = $(window).height() + 500;
+        console.log(windowHeight < documentHeight);
         $(document).scroll(function () {
             let scrollTop = $(document).scrollTop();
             let box_search_sticky = $(".box-header-sticky");
             let header_top = $(".header-top");
 
-
-            if (scrollTop > header_top.height()) {
-                if (!box_search_sticky.hasClass("sticky")) {
-                    $(".box-header-sticky").addClass("sticky");
-                    $(".box-menu-absolute").addClass("menu-sticky");
-                }
-            } else {
-                if (box_search_sticky.hasClass("sticky")) {
-                    $(".box-header-sticky").removeClass("sticky");
-                    $(".box-menu-absolute").removeClass("menu-sticky");
+            if (windowHeight < documentHeight) {
+                if (scrollTop > header_top.height()) {
+                    if (!box_search_sticky.hasClass("sticky")) {
+                        $(".box-header-sticky").addClass("sticky");
+                        $(".box-menu-absolute").addClass("menu-sticky");
+                    }
+                } else {
+                    if (box_search_sticky.hasClass("sticky")) {
+                        $(".box-header-sticky").removeClass("sticky");
+                        $(".box-menu-absolute").removeClass("menu-sticky");
+                    }
                 }
             }
         });

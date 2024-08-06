@@ -177,27 +177,9 @@ if (isset($_GET['add_compare']) && !empty($_GET['add_compare']) && is_numeric($_
     </main>
     <?php
     if (!empty($list)) {
-        $terms = wp_get_post_terms(reset($list), 'product_category');
-        $args = array(
-            'post_type'      => 'product',
-            'posts_per_page' => 8,
-            'meta_key'       => 'sales_number',
-            'orderby'        => 'meta_value_num',
-            'order'          => 'DESC',
-            'tax_query'      => array(),
-        );
-        if (!empty($terms)) {
-            foreach ($terms as $key => $value) {
-                $args['tax_query'][] = array(
-                    'taxonomy' => $value->taxonomy,
-                    'field'    => 'term_id',
-                    'terms'    => $value->term_id,
-                );
-            }
-        }
-        $products_query = new WP_Query($args);
+        $products_query = get_list_best_price_cat(reset($list), 'product_category', 8);
     ?>
-        <?php if ($products_query->have_posts()) { ?>
+        <?php if ($products_query && $products_query->have_posts()) { ?>
             <div class="overflow-hidden mb-11">
                 <main class="container 2xl m-auto">
                     <div class="">
@@ -230,34 +212,10 @@ if (isset($_GET['add_compare']) && !empty($_GET['add_compare']) && is_numeric($_
     $taxonomy_related_product_2 = get_field("taxonomy_related_product_2", 'option');
     if (!empty($list) && isset($taxonomy_related_product_2) && !empty($taxonomy_related_product_2)) {
         $title_related_product_2 = get_field("title_related_product_2", 'option');
-        $terms = wp_get_post_terms(reset($list), $taxonomy_related_product_2);
-        $get_first_taxonomy_term = get_first_taxonomy_term(reset($list), 'product_category');
-        $args = array(
-            'post_type'      => 'product',
-            'posts_per_page' => 8,
-            'order'          => 'DESC',
-            'tax_query'      => array(),
-        );
-        if (!empty($terms)) {
-            foreach ($terms as $key => $value) {
-                $args['tax_query'][] = array(
-                    'taxonomy' => $value->taxonomy,
-                    'field'    => 'term_id',
-                    'terms'    => $value->term_id,
-                );
-            }
-        }
-        if (isset($get_first_taxonomy_term) && !empty($get_first_taxonomy_term)) {
-            $args['tax_query'][] = array(
-                'taxonomy' => $get_first_taxonomy_term->taxonomy,
-                'field'    => 'term_id',
-                'terms'    => $get_first_taxonomy_term->term_id,
-            );
-        }
-        $products_query = new WP_Query($args);
+        $products_query = get_list_best_price_cat(reset($list), $taxonomy_related_product_2, 8);
     ?>
         <?php if ($products_query->have_posts()) { ?>
-            <div class="overflow-hidden">
+            <div class="overflow-hidden custom_related">
                 <main class="container 2xl m-auto">
                     <div class="">
                         <?php if (isset($title_related_product_2) && !empty($title_related_product_2)) { ?>

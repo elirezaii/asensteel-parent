@@ -109,8 +109,8 @@ $first_in_chart = null;
                                         ?>
                                             <tr class="text-[14px] text-[#233564] font-bold text-center row-product item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>">
                                                 <td class="py-[19px] text-right tab:py-4">
-                                                    <a href="<?php the_permalink() ?>" class="title line-clamp-1 text-[14px] max-w-[140px] min-w-[110px] tab:text-[13px]">
-                                                        <span class="line-clamp-1">
+                                                    <a href="<?php the_permalink() ?>" class="title block text-[14px] max-w-[200px] min-w-[200px] tab:text-[13px]">
+                                                        <span class="truncate block">
                                                             <?= title_generator($title_custom, 'text-[14px] text-[#fff] font-bold bg-[#f23248] rounded-md px-[6px] inline-block pt-[3px] pb-[1px] leading-[0.7] mx-[2px]') ?>
                                                         </span>
                                                     </a>

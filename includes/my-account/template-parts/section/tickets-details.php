@@ -34,6 +34,7 @@ if ($ticket_id != 00) {
                 $insert_ticket_database = Hsupport_Admin::insert_ticket_answer_database($ticket_id, $user_id, $ticket_content);
                 Hsupport_Admin::update_ticket_status_database($ticket_id, $status);
                 Hsupport_Admin::update_ticket_visit_database($ticket_id, 0);
+                send_ticket_notification($ticket_id);
                 wp_redirect(home_url() . "/my-account/tickets/" . @$ticket_id);
             } else {
                 $errors[] = "تعداد کلمات توضیحات نمی تواند بیشتر 1000 کلمه باشد";
@@ -67,6 +68,7 @@ if ($ticket_id != 00) {
                 }
                 $ticket_id = Hsupport_Admin::insert_ticket_database($ticket_subject, $user_id, $status, $ticket_section);
                 $insert_ticket_database = Hsupport_Admin::insert_ticket_answer_database($ticket_id, $user_id, $ticket_content);
+                send_ticket_notification($ticket_id);
                 wp_redirect(home_url() . "/my-account/tickets/" . @$ticket_id);
             } else {
                 $errors[] = "تعداد کلمات عنوان تیکت نمی تواند بیشتر از 200 کلمه و تعداد کلمات توضیحات نمی تواند بیشتر 1000 کلمه باشد";

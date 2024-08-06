@@ -29,8 +29,8 @@ if ($enable_fluctuations_header) {
                                                 <?= @title_generator($item->post_title, 'text-[14px] text-[#FFFFFF] font-bold bg-[#f23248] rounded-md px-[6px] leading-[1] pt-[2px]') ?>
                                             </span>
                                             <span class="flex items-center gap-1">
-                                                <ins class="text-[15px] text-[#cedede] font-bold no-underline"><?= @number_format($get_price_change_info->latest_price) ?></ins>
-                                                <span class="text-[12px] text-[#cedede] font-bold">تومان</span>
+                                                <ins class="text-[15px] text-[#3e6868] font-bold no-underline"><?= @number_format($get_price_change_info->latest_price) ?></ins>
+                                                <span class="text-[12px] text-[#3e6868] font-bold">تومان</span>
                                             </span>
                                             <span class="bg text-[#ffffff] rounded-md px-1 leading-[1] flex items-center gap-[2px]  pt-[2px]">
                                                 <i class="icon-arrow-top-s text-[5px]"></i>
@@ -179,7 +179,7 @@ if ($enable_fluctuations_header) {
                         </svg>
                     </a>
                     <span class="absolute text-[13px] translate-x-1/2 whitespace-nowrap transition-3s bg-[#f9f9f9] text-[#233564] rounded-[3px] py-[2px] px-3 z-0">
-                        حساب کاربری
+                        سبد خرید
                     </span>
                 </div>
                 <div class="relative">
@@ -188,7 +188,7 @@ if ($enable_fluctuations_header) {
                         <i class="icon-user text-[18px] text-[#839f9f]"></i>
                     </a>
                     <span class="absolute  text-[13px] translate-x-1/2 whitespace-nowrap transition-3s bg-[#f9f9f9] text-[#233564] rounded-[3px] py-[2px] px-3 z-0">
-                        سبد خرید
+                        حساب کاربری
                     </span>
                 </div>
                 <span class='quick-inquiry quick-inquiry-js text-[16px] text-[#0b1838] font-bold rounded-xl cursor-pointer px-9 py-4 lx:px-3'>
