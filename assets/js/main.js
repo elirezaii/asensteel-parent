@@ -1997,7 +1997,7 @@ function calculate_add_to_cart() {
     let weight;
     let total;
     //calculate weight , total
-    if (unit_on != null) {
+    if (unit_on == 'true') {
         weight = kg;
         total = price * count;
     } else {
@@ -2045,6 +2045,8 @@ $("body").on("click", '.openPoupupAddToCart', function () {
             let unit_one = units[0].unit_one;
             if (unit_one) {
                 poupup.find(".unit").text(units[0].name)
+            } else {
+                poupup.find(".unit").text('کیلو')
             }
 
             poupup.find(".tab-title-select").hide()
