@@ -40,7 +40,7 @@
     <div class="flex items-center justify-between gap-3 mt-auto">
         <div>
             <span class='text-[14px] text-[#233564] font-bold'>
-                قیمت هر کیلو :
+                قیمت هر <span class="unit"></span> :
             </span>
             <div class="flex items-center gap-1">
                 <ins class='text-[23px] text-[#233564] font-bold per_unit'>0</ins>

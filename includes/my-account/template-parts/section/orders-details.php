@@ -92,6 +92,12 @@ $factor = get_field("factor", $order_id);
                     $count = $item->count ?? 1;
                     $kg = $item->kg ?? 1;
                     $price = $item->price ?? 0;
+                    if ($item->unit_one == true) {
+                        $total = $item->count * $item->price;
+                    } else {
+                        $total = $item->count * $item->kg * $item->price;
+                    }
+
                 ?>
                     <tr>
                         <td class="px-12 py-2">
@@ -101,7 +107,7 @@ $factor = get_field("factor", $order_id);
                         </td>
                         <td class="px-12">
                             <div class="flex items-center gap-1">
-                                <span class='text-[15px] text-[#233564] font-bold'><?= @number_format(($item->count * $item->kg * $item->price)) ?></span>
+                                <span class='text-[15px] text-[#233564] font-bold'><?= @number_format(($total)) ?></span>
                                 <span class='text-[15px] text-[#233564] font-bold'>تومان</span>
                             </div>
                         </td>

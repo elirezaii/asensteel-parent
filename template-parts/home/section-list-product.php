@@ -99,7 +99,9 @@ $first_in_chart = null;
                                                 isset($list_unit_product) && !empty($list_unit_product)
                                             ) {
                                                 foreach ($list_unit_product as $key => $value) {
-                                                    $list_unit_product[$key]["name"] = get_term($value['unit'])->name;
+                                                    $term = get_term($value['unit']);
+                                                    $list_unit_product[$key]["name"] = $term->name;
+                                                    $list_unit_product[$key]["unit_one"] = get_field("unit_one", "term_" . $term->term_id);
                                                 }
                                             }
                                             $title_custom = get_field("title_custom");

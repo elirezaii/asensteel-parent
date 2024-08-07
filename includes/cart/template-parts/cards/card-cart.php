@@ -11,7 +11,7 @@ if (isset($get_info_product_item['term_id']) && !empty($get_info_product_item['t
     if (!empty($list_unit_product)) {
         $found_key = array_search($get_info_product_item['term_id'], array_column($list_unit_product, 'unit'));
         $kg = $list_unit_product[$found_key]['kg'];
-
+        $unit_one = get_field("unit_one", "term_" . $get_info_product_item['term_id']);
         if (isset($list_unit_product) && !empty($list_unit_product)) {
             foreach ($list_unit_product as $key => $value) {
                 $list_unit_product[$key]["name"] = get_term($value['unit'])->name;
@@ -23,7 +23,7 @@ $get_price_change_info = get_price_change_info(get_the_ID());
 $term_first = get_first_taxonomy_term(get_the_ID(), 'product_category');
 $pic = get_info_shop_page($term_first->term_id, 'cart_pic', '');
 ?>
-<li class="item-cart flex items-center rounded-2xl border border-[#e7f2f2] p-8 drop-shadow-cart a-sxl:flex-wrap tab:py-4 item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>" data-kg="<?= $kg ? @esc_attr($kg) : 1 ?>" data-price="<?= @esc_attr($get_price_change_info->latest_price) ?>">
+<li class="item-cart flex items-center rounded-2xl border border-[#e7f2f2] p-8 drop-shadow-cart a-sxl:flex-wrap tab:py-4 item-navasan <?= @$get_price_change_info->price_change ?>" data-id="<?php the_ID() ?>" data-kg="<?= $kg ? @esc_attr($kg) : 1 ?>" data-price="<?= @esc_attr($get_price_change_info->latest_price) ?>" data-unit-one="<?= "$unit_one" ?>">
     <?= @wp_get_attachment_image($pic, 'full', false, ['class' => 'w-20 h-20 object-contain ml-14 tab:m-auto tab:mb-3']) ?>
     <div class="tab:w-full">
         <a href="<?= the_permalink() ?>" class="text-[21px] text-[#233564] font-black flex mb-5 tab:text-[18px] tab:mb-3">

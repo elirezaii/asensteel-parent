@@ -75,7 +75,11 @@ $active_address = (object)json_decode(get_post_meta($post->ID, 'active_address',
         <tbody>
             <?php foreach ($order_items as $item) {
                 $id = $item->ID;
-                $total = $item->price * $item->count * $item->kg;
+                if ($item->unit_one) {
+                    $total = $item->price * $item->count;
+                } else {
+                    $total = $item->price * $item->count * $item->kg;
+                }
             ?>
                 <tr>
                     <td>

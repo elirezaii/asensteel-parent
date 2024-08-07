@@ -159,6 +159,7 @@ class OrderManager {
                     $found_key = array_search($get_info_product_item['term_id'], array_column($list_unit_product, 'unit'));
                     $kg = $list_unit_product[$found_key]['kg'];
                 }
+                $unit_one = get_field("unit_one", "term_" . $term_unit->term_id);
 
                 $results_final[$value->ID] = [
                     'ID' => $value->ID,
@@ -168,6 +169,7 @@ class OrderManager {
                     'price' => @$get_price_change_info->latest_price,
                     'count' => self::GetCountProductCartItem($value->ID),
                     'name_unit' => $term_unit->name,
+                    'unit_one' => $unit_one,
                     'kg' => $kg,
                     'category' => [
                         'name' => $product_category->name,
@@ -180,7 +182,11 @@ class OrderManager {
                         'name' => $product_cat->name,
                     ];
                 }
-                $item_total = self::GetCountProductCartItem($value->ID) * floor($get_price_change_info->latest_price) * $kg;
+                if ($unit_one == true) {
+                    $item_total = self::GetCountProductCartItem($value->ID) * floor($get_price_change_info->latest_price);
+                } else {
+                    $item_total = self::GetCountProductCartItem($value->ID) * floor($get_price_change_info->latest_price) * $kg;
+                }
                 self::$total_cart += $item_total;
 
                 if ($update_count) {
@@ -290,3 +296,5 @@ class OrderManager {
         return $count_list_product;
     }
 }
+
+$list_product = isset($_COOKIE[LIST_PRODUCT_CART]) && !empty($_COOKIE[LIST_PRODUCT_CART]) ? json_decode(stripslashes($_COOKIE[LIST_PRODUCT_CART]), true) : [];

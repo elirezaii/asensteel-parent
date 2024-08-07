@@ -708,13 +708,10 @@ $(".box-password i").click(function () {
 
 function showCurrentLocation(marker, map) {
     if (navigator.geolocation) {
-        console.log(navigator.geolocation);;
         navigator.geolocation.getCurrentPosition(function (position) {
             var lat = position.coords.latitude;
             var lng = position.coords.longitude;
             marker.setLatLng([lat, lng]);
-            console.log(lat);;
-            console.log(lng);;
 
             map.setView([lat, lng], 16);
             $("input[name='lat']").val(lat)
@@ -1529,7 +1526,6 @@ $('input[name=ShowPriceTax]').on('change', function () {
 
 function extractColumnData() {
     let count = $(".ItemTableCatLevel:not(.hidden) .table-product-archive").first().find("thead th.tax-item").length;
-    console.log(count);
     if (count >= 5) {
         count = 5;
     }
@@ -1987,21 +1983,27 @@ function calculate_add_to_cart() {
     let price = poupup.attr("data-price")
     let post_id = poupup.attr("data-id")
     let count = poupup.find("input").val()
-
+    let unit_on = null;
     if (!(poupup.find(".select-vip").hasClass("hidden"))) {
         let item_unit = poupup.find(".tab-title-select li.active")
         unit_term_id = item_unit.attr("data-id");
         kg = item_unit.attr("data-kg");
+        unit_on = item_unit.attr("data-unit-one");
         if (isNaN(kg)) {
             kg = 1;
         }
     }
 
-
-
+    let weight;
+    let total;
     //calculate weight , total
-    let weight = kg * count;
-    let total = price * weight;
+    if (unit_on != null) {
+        weight = kg;
+        total = price * count;
+    } else {
+        weight = kg * count;
+        total = price * weight;
+    }
 
     //set data in poupup
     poupup.find(".total").text(total.toLocaleString())
@@ -2020,7 +2022,7 @@ $("body").on("click", '.openPoupupAddToCart', function () {
     let element = $(this)
     let price = element.attr("data-price")
     let id_product = element.parents(".row-product").attr("data-id")
-    let units = element.attr("data-units")
+    let units = element.attr("data-units");
     if (units.length) {
         let poupup = $(".box-add-to-cart")
         let description = element.attr("data-description")
@@ -2040,13 +2042,18 @@ $("body").on("click", '.openPoupupAddToCart', function () {
 
         if (units.length) {
             units = JSON.parse(units);
+            let unit_one = units[0].unit_one;
+            if (unit_one) {
+                poupup.find(".unit").text(units[0].name)
+            }
+
             poupup.find(".tab-title-select").hide()
             poupup.find(".select-onclick").removeClass('active')
 
             poupup.find(".tab-title-select").empty()
             units.map(function (value, key) {
                 poupup.find(".tab-title-select").append(`
-                <li class="item tab item-css ${key == 0 ? "active" : ''}" data-id="${value.unit}" data-name="${value.name}" data-kg="${value.kg}">
+                <li class="item tab item-css ${key == 0 ? "active" : ''}" data-id="${value.unit}" data-name="${value.name}" data-kg="${value.kg}" data-unit-one="${value.unit_one}">
                    ${value.name}
                 </li>
             `)
@@ -2157,8 +2164,14 @@ if ($(".cart-page").length) {
         list_summary.each(function (key, item) {
             let kg = parseInt($(item).attr('data-kg'));
             let price = parseInt($(item).attr("data-price"));
+            let unit_one = parseInt($(item).attr("data-unit-one"));
             let count = parseInt($(this).find("input").val());
-            let total_item = kg * count * price;
+            let total_item;
+            if (isNaN(unit_one)) {
+                total_item = count * price;
+            } else {
+                total_item = kg * count * price;
+            }
             total_price = total_item + total_price;
             total_weight += kg * count;
 
@@ -3109,7 +3122,6 @@ $(".box-header-sticky").ready(function () {
     $(".box-header-sticky").ready(function () {
         var documentHeight = $(document).height();
         var windowHeight = $(window).height() + 500;
-        console.log(windowHeight < documentHeight);
         $(document).scroll(function () {
             let scrollTop = $(document).scrollTop();
             let box_search_sticky = $(".box-header-sticky");

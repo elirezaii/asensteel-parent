@@ -23,6 +23,26 @@
             "step": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_66b31f23aa0c0",
+            "label": "تک واحد",
+            "name": "unit_one",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
         }
     ],
     "location": [
@@ -43,5 +63,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1700128843
+    "modified": 1723015004
 }
